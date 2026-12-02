@@ -19,11 +19,11 @@ const FPS = Number(arg('fps') || 30), SUF = FPS === 30 ? '' : `_${FPS}fps`;
 mkdirSync('out', { recursive: true });
 const DUR = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', 'narracion.mp3']).toString());
 const gato = readFileSync(R + 'personaje/gato.mjs', 'utf8').replace(/^export /gm, '');
-const libs = ['base.js', 'escenarios.js', 'utileria.js', 'utileria_hd.js', 'episodio.js', 'kit_v3.js', 'escenarios_v4.js', 'utileria_v4.js', 'vehiculos.js', 'kit_v4.js', 'kit_v5.js'].map(f => readFileSync(R + 'compartido/' + f, 'utf8')).join('\n');
+const libs = ['base.js', 'escenarios.js', 'utileria.js', 'utileria_hd.js', 'episodio.js', 'kit_v3.js', 'escenarios_v4.js', 'utileria_v4.js', 'vehiculos.js', 'kit_v4.js', 'kit_v5.js', 'kit_v6.js'].map(f => readFileSync(R + 'compartido/' + f, 'utf8')).join('\n');
 const b64 = f => readFileSync(R + 'compartido/' + f).toString('base64');
 const html = `<html><body style="margin:0;background:#000"><svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
 <image id="bg" href="data:image/png;base64,${b64('bg.png')}" width="${W}" height="${H}"/><g id="s"></g><image href="data:image/png;base64,${b64('grain.png')}" width="${W}" height="${H}"/></svg>
-<script>window.AMP=${readFileSync('amp.json', 'utf8')};window.DUR=${DUR};window.SUBS=${existsSync('subs.json') ? readFileSync('subs.json', 'utf8') : '[]'};</script><script>${gato}</script><script>${libs}</script><script>${readFileSync('escenas.js', 'utf8')}</script></body></html>`;
+<script>window.AMP=${readFileSync('amp.json', 'utf8')};window.DUR=${DUR};window.SUBS=${existsSync('subs.json') ? readFileSync('subs.json', 'utf8') : '[]'};window.TURNOS=${existsSync('turnos.json') ? readFileSync('turnos.json', 'utf8') : '[]'};</script><script>${gato}</script><script>${libs}</script><script>${readFileSync('escenas.js', 'utf8')}</script></body></html>`;
 async function newPage(browser) {
   const p = await browser.newPage(); await p.setViewport({ width: W, height: H });
   p.on('pageerror', e => { console.error('ERROR página:', e.message); process.exit(1); });

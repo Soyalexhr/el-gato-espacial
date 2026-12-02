@@ -101,6 +101,12 @@ Se carga solo con `render_ep.mjs` (orden: …kit_v3 → `escenarios_v4.js` → `
 - **Reacciones exageradas:** `REACCION.sorpresa|mente|risa|asco|susto|duda|orgullo|amor` (gestos para `mood` o `reacciones`), `efectoReaccion(t, t0, tipo, x, y)` (¡¿QUÉ?!, ¡BOOM!, JA JA, ¡GUÁCALA!, ¡AAAH!, ¿EH?, brillos, corazones) y `EP.sacudidas = [[t, dur]]` (el gato tiembla).
 - **Credibilidad y series:** `fuente(t, a, b, 'NASA')` (pastilla «Fuente: …» unos 2 s antes del cierre) y `etiquetaMision(t, a, b, 'MISIÓN: ESPACIO', 17, color)` → «MISIÓN: ESPACIO #17» (y en la portada: `portadaBase(fondo, 'MISIÓN: ESPACIO #17', …)`).
 
+## Kit v6 (ep19+): sincronía comprobada y episodios por configuración — USAR EN TODO VIDEO NUEVO
+- **Tiempos:** desde la carpeta del episodio, `node ../../herramientas/analizar_audio.mjs narracion.mp3` y luego **`python3 ../../herramientas/alinear_turnos.py`** (en lugar de llamar a `subtitulos.mjs` directo). Reparte cada renglón del guion sobre los tramos de voz reales comparando sílabas con duración, corta las frases en la pausa más cercana y llama a `subtitulos.mjs` por frase. Deja `turnos.json` por renglón y `subs.json` por frase. Imprime la velocidad de cada renglón (lo normal es 4–8 sílabas/s; revisa los marcados con «!»). Probado contra el ep18 verificado a mano: los 10 cortes coinciden.
+- **Revisa el cierre:** en el ep20, el ep24 y el ep28, «¡Miau y fuera!» quedó en el último tramo cuando en realidad empezaba antes (tiene una pausa en medio). Se detecta comparando el sonido del final con el «¡Miau y fuera!» de otro episodio (distancia DTW-MFCC; la mejor coincidencia gana con margen claro) y se corrige a mano en `subs.json`.
+- **`compartido/kit_v6.js`** (se carga solo; `render_ep.mjs` ahora también pasa `window.TURNOS`): `tPal('frase', n, desde)` = segundo en que se dice una palabra o frase; `tRen(i)`/`fRen(i)` = inicio/fin del renglón i (0 = gancho). `episodioV6(C)` arma `EP` y `portada` a partir de `tramos` (fondo, traje, posición, gesto y dibujo de cada parte), con gancho, etiqueta de serie, barridos, efectos, fuente, cierre y bucle automáticos. `mitoV6(t, m)` dibuja un mito completo de ¿Verdad o mentira? (tarjeta, pregunta, «¡Comenta tu respuesta!», sello y explicación). Ejemplos: ep19–ep28 (`escenas.js` de 40–80 líneas cada uno).
+- Avisos de `tPal` (palabra no encontrada) salen en el render como «AVISO».
+
 ### Personalidad del gato (para guiones)
 - Curioso, exagerado y entusiasta; explica como amigo, no como maestro. Le encanta el atún.
 - Frases fijas: saludo «¡Hola, terrícolas! Aquí el Gato Espacial» · sorpresa **«¡Por mis bigotes!»** · dato clave **«Dato miau-ravilloso:»** · cierre «¡Miau y fuera!».
@@ -171,7 +177,6 @@ Los MP4 finales no van en el repositorio (unos 60 MB cada uno): Señor Alex ya l
 - **Episodios 4+:** `node ../../herramientas/render_ep.mjs --video` (también `--stills=` y `--portada`). Usan `compartido/episodio.js` y un `escenas.js` por episodio que define `window.EP` y `window.portada`. Para un episodio nuevo, copia el `escenas.js` del que más se parezca.
 
 ## Ideas pendientes
-- **Guiones listos, falta el audio (solo el gato):** ep19 dedos arrugados · ep20 ¿Verdad o mentira? animales 2 · ep21 gatos en la oscuridad · ep22 cosquillas · ep23 astronautas más altos · ep24 ¿Verdad o mentira? mitos de casa · ep25 dato rápido nutrias · ep26 la panza suena · ep27 la cola del perro · ep28 congelamiento cerebral. Todos en `guiones/GUIONES_EP19-EP28.md`; fuentes y descripciones en `descripciones_tiktok.md`.
 - Verdad o mentira: sangre azul, leer con poca luz (el chicle, los huesos del bebé y rasurarse ya salieron en el ep16).
 - Dentro del cuerpo: estornudos, bostezos, sueños.
 - Espacio: agujeros negros, auroras, ¿Verdad o mentira? espacial.
