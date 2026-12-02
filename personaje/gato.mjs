@@ -95,10 +95,11 @@ function arm(side, angle, col, paw) {
   const sx = side * 46, sy = 26;
   return `<g transform="translate(${sx},${sy}) rotate(${angle})">${E(0, 22, 13, 25, col, 4)}${E(0, 44, 11, 10, paw, 3.5)}</g>`;
 }
-const ARMS = { down: [30, -30], up: [150, -150], chin: [30, -205], wave: [30, -145], hips: [60, -60], shrug: [115, -115] };
+const ARMS = { down: [30, -30], up: [150, -150], chin: [30, -205], wave: [30, -145], hips: [60, -60], shrug: [115, -115], point: [30, -128], pointL: [128, -30] };
 
 // ---------- Personaje ----------
-// look: 'astro', 'doctor', 'cosmic', 'explorer' (animales), 'scientist' (ciencia), 'pajamas' (sueño)
+// look: 'astro', 'doctor', 'cosmic', 'explorer' (animales), 'scientist' (ciencia), 'pajamas' (sueño),
+//       'detective' (mitos), 'diver' (mar), 'chef' (comida), 'sport' (ejercicio), 'winter' (frío y clima)
 export function cat({ look = 'astro', eye = 'open', mouthT = 'w', brow = '', arms = 'down', emoteT = '', tilt = 0, filter = 'wob1', helmet, fur, steth = false } = {}) {
   const L_ = {
     astro: { fur: PAL.orange, furDk: PAL.orangeDk, suit: PAL.cream, suitDk: '#DCCFB8', boot: PAL.teal, helmet: true },
@@ -107,6 +108,11 @@ export function cat({ look = 'astro', eye = 'open', mouthT = 'w', brow = '', arm
     explorer: { fur: PAL.orange, furDk: PAL.orangeDk, suit: '#C9B27C', suitDk: '#A8915E', boot: '#7A5A3A', helmet: false },
     scientist: { fur: PAL.orange, furDk: PAL.orangeDk, suit: '#F4F1EA', suitDk: '#D9D3C6', boot: '#5E6475', helmet: false },
     pajamas: { fur: PAL.orange, furDk: PAL.orangeDk, suit: '#9CC8E6', suitDk: '#7FAFD3', boot: PAL.pink, helmet: false },
+    detective: { fur: PAL.orange, furDk: PAL.orangeDk, suit: '#B98B5A', suitDk: '#8A6A40', boot: '#5E4A3A', helmet: false },
+    diver: { fur: PAL.orange, furDk: PAL.orangeDk, suit: '#2F6F7A', suitDk: '#22525B', boot: '#F2C14E', helmet: false },
+    chef: { fur: PAL.orange, furDk: PAL.orangeDk, suit: '#F4F1EA', suitDk: '#D9D3C6', boot: '#5E6475', helmet: false },
+    sport: { fur: PAL.orange, furDk: PAL.orangeDk, suit: '#D9645A', suitDk: '#B04A44', boot: '#FBF4E6', helmet: false },
+    winter: { fur: PAL.orange, furDk: PAL.orangeDk, suit: '#4F8FD6', suitDk: '#3A6FAE', boot: '#5E4A3A', helmet: false },
   }[look];
   const FUR = { orange: [PAL.orange, PAL.orangeDk], bluegrey: [PAL.blueGrey, PAL.blueGreyDk], indigo: [PAL.indigo, PAL.indigoDk] };
   const furKey = fur || { astro: 'orange', doctor: 'bluegrey', cosmic: 'indigo' }[look] || 'orange';
@@ -131,7 +137,8 @@ export function cat({ look = 'astro', eye = 'open', mouthT = 'w', brow = '', arm
   if (aL <= 90) g += arm(-1, aL, armCol, paw);
 
   // piernas / botas
-  g += E(-25, 100, 20, 12, L_.boot, 4) + E(25, 100, 20, 12, L_.boot, 4);
+  if (look === 'diver') g += S('M-50,92 Q-25,84 -6,96 L-4,118 Q-30,126 -58,116Z', L_.boot, 4) + S('M50,92 Q25,84 6,96 L4,118 Q30,126 58,116Z', L_.boot, 4); // aletas
+  else g += E(-25, 100, 20, 12, L_.boot, 4) + E(25, 100, 20, 12, L_.boot, 4);
   // cuerpo
   g += S('M-50,42 Q-54,4 0,2 Q54,4 50,42 Q52,96 0,98 Q-52,96 -50,42Z', L_.suit, 4);
   g += `<path d="M-44,62 Q0,100 44,62 Q42,92 0,94 Q-42,92 -44,62Z" fill="${L_.suitDk}" opacity=".55"/>`; // sombreado
@@ -164,6 +171,26 @@ export function cat({ look = 'astro', eye = 'open', mouthT = 'w', brow = '', arm
     g += L('M26,44 L26,66', 9, PAL.ink) + L('M26,44 L26,66', 5, '#DDEFFF') + L('M26,56 L26,66', 5, '#7CC26A');
     g += `<rect x="16" y="58" width="22" height="16" rx="3" fill="#D9D3C6" stroke="${PAL.ink}" stroke-width="3"/>`;
     g += L('M-26,58 L-26,50', 3, PAL.red);
+  }
+  if (look === 'detective') { // gabardina con cinturón y solapas
+    g += S('M-30,8 L-8,50 L-14,96', 'none', 3.5) + S('M30,8 L8,50 L14,96', 'none', 3.5);
+    g += `<rect x="-50" y="60" width="100" height="12" fill="#5E4A3A" stroke="${PAL.ink}" stroke-width="3"/><rect x="-9" y="57" width="18" height="18" rx="3" fill="${PAL.gold}" stroke="${PAL.ink}" stroke-width="3"/>`;
+    for (const y of [30, 46, 84]) g += `<circle cx="-22" cy="${y}" r="3.5" fill="#5E4A3A"/><circle cx="22" cy="${y}" r="3.5" fill="#5E4A3A"/>`;
+  }
+  if (look === 'diver') { // traje de neopreno con franjas
+    g += L('M-46,40 Q0,30 46,40', 6, PAL.gold) + L('M-48,70 Q0,60 48,70', 6, PAL.gold);
+  }
+  if (look === 'chef') { // filipina cruzada y pañuelo
+    for (const y of [36, 56, 76]) g += `<circle cx="-14" cy="${y}" r="4.5" fill="${PAL.ink}"/><circle cx="14" cy="${y}" r="4.5" fill="${PAL.ink}"/>`;
+    g += S('M-26,6 L0,22 L26,6 L18,24 L0,30 L-18,24Z', PAL.red, 3);
+  }
+  if (look === 'sport') { // playera con número y franja
+    g += L('M-44,34 L44,34', 6, PAL.cream) + `<text x="0" y="78" text-anchor="middle" font-family="Archivo Black" font-size="34" fill="${PAL.cream}" stroke="${PAL.ink}" stroke-width="3" paint-order="stroke">1</text>`;
+  }
+  if (look === 'winter') { // chamarra acolchada y bufanda
+    for (const y of [34, 56, 78]) g += L(`M-46,${y} Q0,${y + 6} 46,${y}`, 3, '#3A6FAE');
+    g += S('M-40,6 Q0,24 40,6 L40,20 Q0,38 -40,20Z', PAL.red, 3.5) + S('M18,22 L30,66 L14,68 L8,28Z', PAL.red, 3);
+    g += L('M20,40 L28,40 M22,52 L30,52', 3, PAL.cream);
   }
   if (look === 'pajamas') {
     // pijama con estrellitas y botones
@@ -237,6 +264,28 @@ export function cat({ look = 'astro', eye = 'open', mouthT = 'w', brow = '', arm
     g += `<path d="M-74,-84 Q-60,-150 10,-156 Q90,-150 128,-60 Q96,-100 66,-104 Q0,-112 -74,-84Z" fill="#7FAFD3" stroke="${PAL.ink}" stroke-width="4" stroke-linejoin="round"/>`;
     g += `<path d="M-78,-80 Q0,-112 72,-98" stroke="${PAL.ink}" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M-78,-80 Q0,-112 72,-98" stroke="${PAL.cream}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
     g += E(130, -54, 16, 16, PAL.cream, 4);
+  }
+  if (look === 'detective') { // gorra de detective con viseras al frente y atrás
+    g += `<path d="M-74,-90 Q-60,-158 0,-160 Q60,-158 74,-90 Q0,-112 -74,-90Z" fill="#B98B5A" stroke="${PAL.ink}" stroke-width="4" stroke-linejoin="round"/>`;
+    g += `<path d="M-74,-90 Q-104,-80 -112,-64 Q-80,-74 -60,-86Z M74,-90 Q104,-80 112,-64 Q80,-74 60,-86Z" fill="#8A6A40" stroke="${PAL.ink}" stroke-width="4"/>`;
+    g += L('M-40,-150 L-30,-100 M0,-160 L0,-106 M40,-150 L30,-100', 3, '#8A6A40') + L('M-60,-122 Q0,-140 60,-122', 3, '#8A6A40') + E(0, -160, 9, 7, '#8A6A40', 3);
+  }
+  if (look === 'diver') { // visor de buceo y snorkel
+    g += `<path d="M-64,-74 Q0,-90 64,-74 Q70,-40 40,-30 Q14,-28 0,-40 Q-14,-28 -40,-30 Q-70,-40 -64,-74Z" fill="${PAL.glass}" fill-opacity=".35" stroke="${PAL.ink}" stroke-width="5"/>`;
+    g += L('M-64,-62 L-80,-58 M64,-62 L80,-58', 8, '#22525B') + L('M80,-58 Q92,-90 86,-150', 12, PAL.ink) + L('M80,-58 Q92,-90 86,-150', 7, PAL.gold);
+    g += `<path d="M-52,-70 Q-44,-80 -30,-80" stroke="${PAL.cream}" stroke-width="4" fill="none"/>`;
+  }
+  if (look === 'chef') { // gorro de chef esponjado
+    g += `<rect x="-52" y="-122" width="104" height="30" rx="6" fill="#F4F1EA" stroke="${PAL.ink}" stroke-width="4"/>`;
+    g += `<path d="M-52,-118 Q-90,-150 -60,-182 Q-40,-214 -6,-196 Q20,-226 52,-196 Q90,-190 76,-150 Q70,-126 52,-118Z" fill="#FBF8F0" stroke="${PAL.ink}" stroke-width="4" stroke-linejoin="round"/>`;
+    g += L('M-20,-150 Q-16,-134 -20,-120 M20,-152 Q24,-134 20,-120', 3, '#D9D3C6');
+  }
+  if (look === 'sport') { // banda en la frente
+    g += L('M-78,-84 Q0,-112 78,-84', 16, PAL.ink) + L('M-78,-84 Q0,-112 78,-84', 10, PAL.gold) + L('M-12,-100 L12,-100', 4, PAL.red);
+  }
+  if (look === 'winter') { // gorro tejido con pompón
+    g += `<path d="M-70,-86 Q-66,-160 0,-164 Q66,-160 70,-86 Q0,-104 -70,-86Z" fill="${PAL.red}" stroke="${PAL.ink}" stroke-width="4" stroke-linejoin="round"/>`;
+    g += `<path d="M-72,-88 Q0,-108 72,-88 L74,-74 Q0,-94 -74,-74Z" fill="${PAL.cream}" stroke="${PAL.ink}" stroke-width="4"/>` + L('M-50,-130 Q0,-142 50,-130', 6, PAL.cream) + E(0, -170, 18, 18, PAL.cream, 4);
   }
   if (look === 'cosmic') {
     // pequeño planeta flotante en órbita

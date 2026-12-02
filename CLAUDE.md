@@ -11,11 +11,11 @@ Canal de TikTok **@el_gatoespacial**: videos verticales de 60 a 90 s donde un ga
 ## Personaje (`personaje/gato.mjs`)
 - Gatito atigrado **naranja** (`#E9914F`), estilo pintado a mano: contorno de tinta `#2B2530` que "hierve" (filtros `wob1`–`wob4`, que cambian 10 veces por segundo), colores planos y nada de negro o blanco puros.
 - `cat({ look, fur:'orange', eye, mouthT, brow, arms, emoteT, steth, tilt, filter })`
-  - **look**: `astro` (traje base con casco de burbuja), `doctor` (bata, espejo frontal y estetoscopio), `cosmic` (sin traje, con pelaje de estrellas), `explorer` (salacot, chaleco y binoculares → Misión: animales), `scientist` (bata blanca, goggles y tubo de ensayo → ciencia) o `pajamas` (pijama de estrellas y gorro de dormir → sueño y noche). `steth:true` añade el estetoscopio al astronauta («misión médica»). Usa `fur:'orange'` con `doctor` y `cosmic`.
+  - **look**: `astro` (traje base con casco de burbuja), `doctor` (bata, espejo frontal y estetoscopio), `cosmic` (sin traje, con pelaje de estrellas), `explorer` (salacot, chaleco y binoculares → Misión: animales), `scientist` (bata blanca, goggles y tubo de ensayo → ciencia) o `pajamas` (pijama de estrellas y gorro de dormir → sueño y noche). `steth:true` añade el estetoscopio al astronauta («misión médica»). Usa `fur:'orange'` con `doctor` y `cosmic`. Nuevos (kit v2): `detective` (gorra de cazador y gabardina → ¿Verdad o mentira?), `diver` (visor, snorkel y aletas → océano), `chef` (gorro y filipina → comida), `sport` (cinta y camiseta 1 → músculos y ejercicio) y `winter` (gorro de pompón, bufanda y chamarra → frío y polos).
   - **eye**: open, happy, closed, big, up, wink, star, half
   - **mouthT**: w, open, o, flat, sad, smirk, wavy, tongue
   - **brow**: angry, sad, raised, skeptic
-  - **arms**: down, up, chin, wave, hips, shrug
+  - **arms**: down, up, chin, wave, hips, shrug, point (señala hacia arriba a la derecha), pointL (señala a la izquierda)
   - **emoteT**: sparkles, idea, question, exclaim, dots, sweat, hearts, zzz, check, cross, half
 - Siempre es el **mismo gato naranja**; solo cambia el traje según el tema. El gato gris azulado del diseño B queda reservado como posible personaje secundario.
 - Para demostraciones peligrosas se usa un **maniquí de prueba**, nunca el gato sufriendo (ver `dummy()` en el episodio 3).
@@ -27,10 +27,10 @@ Canal de TikTok **@el_gatoespacial**: videos verticales de 60 a 90 s donde un ga
 - Cierre fijo: «¿Qué otra misión quieres ver? Déjalo en los comentarios. ¡Miau y fuera!» con el gato saliendo volando.
 
 ## Escenarios y utilería listos (`compartido/`)
-- `escenarios.js` tiene fondos de 1080x1920 que son funciones del tiempo: `selva(t)`, `oceano(t)`, `dormitorio(t)`, `marte(t, atardecer0a1)`, `venus(t)` y `cieloTierra(t, atardecer0a1)`. El fondo espacial y el del cuerpo están en `base.js` y en `episodios/ep02.../ep02.js` (`cuerpo(t)`).
-- `utileria.js` tiene: `gatoPerfil(t,pose)`, `pez(col,t)`, `avestruz(t,cabezaEnTierra)`, `pulpo(t,corazones)`, `pulmonesDiafragma(inflado,hipo)`, `termometro(nivel)`, `termostatoCerebro(valor)`, `despertador(hora,t,sonando)`, `cama()`, `regla(marca)`, `columna(comprimida)`, `planeta('tierra'|'venus'|'marte'|'sol'|'luna', r, t)`, `filete(t)`, `nariz(t)` y `lupa()`.
+- `escenarios.js` tiene fondos de 1080x1920 que son funciones del tiempo: `selva(t)`, `oceano(t)`, `dormitorio(t)`, `marte(t, atardecer0a1)`, `venus(t)`, `cieloTierra(t, atardecer0a1)`, `laboratorio(t)`, `cocina(t)`, `nieve(t)`, `sistemaSolar(t)` y `consultorio(t)` (cruz verde de primeros auxilios: no usar la cruz roja, es un emblema protegido). El fondo espacial y el del cuerpo están en `base.js` (`fondo(t)`) y en `compartido/episodio.js` (`cuerpo(t)`).
+- `utileria.js` tiene: `gatoPerfil(t,pose)`, `pez(col,t)`, `avestruz(t,cabezaEnTierra)`, `pulpo(t,corazones)`, `pulmonesDiafragma(inflado,hipo)`, `termometro(nivel)`, `termostatoCerebro(valor)`, `despertador(hora,t,sonando)`, `cama()`, `regla(marca)`, `columna(comprimida)`, `planeta('tierra'|'venus'|'marte'|'sol'|'luna', r, t)`, `filete(t)`, `nariz(t)` y `lupa()`. Nuevos: cuerpo → `globuloRojo(r)`, `plaqueta(r,seed)`, `globuloBlanco(r,t)`, `bacteriaProp(r,t)`, `cerebroProp(brillo)`, `corazonProp(latido)`, `estomagoProp(lleno)`, `ojoProp(mirada)`, `diente(sano)`, `hueso()`, `estornudo(t,k)`; ciencia → `microscopio()`, `matraz(col,t)`, `adn(t,h)`, `celula()`, `iman()`, `foco(encendido)`; espacio → `cohete(t,fuego)`, `agujeroNegro(t)`, `aurora(t,w)`, `estacionEspacial()`, `satelite(t)`; objetos → `relojProp(t,vel)`, `celularProp()`, `libro(col)`, `manzana()`, `vasoAgua(nivel)`. Los nombres con «Prop» evitan choques con funciones de episodios anteriores: **no declares en un episodio un `const` con el nombre de una función compartida** (da SyntaxError).
 - Para usarlos en un episodio, carga en el HTML de `render.mjs`, en este orden: `gato.mjs` (sin export) → `base.js` → `escenarios.js` → `utileria.js` → `epNN.js`.
-- Catálogo visual: `node herramientas/catalogo.mjs` (desde la raíz) regenera `personaje/out/05_vestuario_completo.png`, `compartido/muestras/00_escenarios.png`, `00_utileria.png` y un escenario de muestra por fondo.
+- Catálogo visual: `node herramientas/catalogo.mjs` (desde la raíz) regenera `personaje/out/05_vestuario_completo.png` (11 trajes), `personaje/out/06_tamanos_del_gato.png` (posiciones POS), `compartido/muestras/00_escenarios.png` (11 fondos), `00_utileria.png`, `00_utileria_2.png` y un escenario de muestra por fondo.
 
 | Idea | Escenario | Traje | Utilería |
 |---|---|---|---|
@@ -45,12 +45,25 @@ Canal de TikTok **@el_gatoespacial**: videos verticales de 60 a 90 s donde un ga
 | Cielo azul / atardecer azul en Marte | cieloTierra + marte | scientist → astro | planeta(sol/marte) |
 | Más alto en la mañana | dormitorio | pajamas | columna, regla |
 
+## Kit v2 (desde el ep14): `episodios/_plantilla/escenas.js`
+Copia `episodios/_plantilla/` como `episodios/epNN_tema/` y rellena lo marcado con ►. Con `v2: true` el episodio activa:
+- **Tamaños del gato** con `POS` (`compartido/episodio.js`): `intro` [540,1090,2.0] gancho/presentación · `primerPlano` [540,1110,2.7] reacción fuerte · `centro` [540,1140,1.6] preguntas y cierre · `presentador` [205,1560,1.05] junto a un diagrama · `esquina` [190,1610,.9] diagrama enorme · `asomado` [880,1840,1.7] · `fuera`. En `stage`: `[t, ...POS.presentador]`.
+- **Gestos naturales**: parpadeo irregular, cejas arriba cuando el subtítulo es pregunta, saltito en los picos de voz, brazo `point`.
+- **Subtítulos quemados**: `node ../../herramientas/subtitulos.mjs` (desde la carpeta; encuentra solo `guiones/epNN_*.txt`) escribe `subs.json` (bloques de ≤6 palabras alineados a las pausas reales) y `frases.txt` (tiempo de cada frase, úsalo para llenar `T`). `subtitulos(t)` los dibuja en Archivo Black, en 2 renglones si hace falta, y se colocan solos: y≈1500 con el gato grande, y≈1230 cuando explica pequeño.
+- **Gancho del primer cuadro**: `gancho(t, fin, línea1, línea2)` ya visible en t=0.
+- **Cámara**: `conCamara(t, [[t, zoom, x, y], ...], escena)` (empujes y paneos suaves; aplícala al fondo y al gato, no a los textos). **Transición**: `barrido(t, tCambio, color)`.
+- **Contraste**: `panel(t, a, b, y0, y1)` detrás de cada diagrama. `etiqueta` se encoge sola si no cabe (mínimo 48 px; si no alcanza, el render imprime «AVISO: Texto demasiado largo»). Regla: 56 px o más y ~5 palabras por etiqueta.
+- **Progreso**: `progreso(t)` (barra arriba) y `contador(t, a, b, n, 3)` para ¿Verdad o mentira?. `etiquetaSerie` sale más grande en v2.
+- **Efectos de sonido**: `EP.sfx = [[t, 'nombre', volumen], ...]` con `compartido/sfx/`: pop, whoosh, sello, ding, brillo, boing, tic, acierto, error (sintetizados, sin licencias). `render_ep.mjs` los mezcla por debajo de la voz.
+- **Vista previa rápida**: `node ../../herramientas/render_ep.mjs --hasta=15` → `out/preview.mp4` (con subtítulos y efectos) antes del render completo.
+Los ep04–13 no usan v2 y se ven igual que antes.
+
 ## Flujo de cada episodio
 1. **Tema y datos.** Verifica cada dato con fuentes (web) antes de escribir. Nada de consejos de tratamiento. Si una cifra varía entre fuentes, usa una formulación prudente.
 2. **Guion para ElevenLabs** (`guiones/epNN_..._eleven_v3_v4.txt`): **solo la versión v3/v4** con etiquetas de expresión en inglés (`[excited]`, `[curious]`, `[serious]`, `[playful]`, `[laughs]`, `[whispers]`, `[short pause]`, `[pause]`). Números escritos con letra. Unas 200–215 palabras para durar 80–90 s (la voz va a unas 2.55 palabras/s).
    - **Estructura obligatoria (desde el ep14): primero el GANCHO, después la presentación.** Los primeros 2–3 s son una frase que atrape: un dato sorprendente, una pregunta directa o una contradicción («Tu cerebro se limpia solo... pero solo si haces esto.», «En Venus cumplirías años antes de que termine el día.»). Justo después va la presentación corta: «¡Hola, terrícolas! Aquí el Gato Espacial» y la misión. El gancho no debe revelar la respuesta completa: la promete.
 3. **Audio.** Señor Alex genera el MP3 en ElevenLabs y lo pasa. Cópialo como `episodios/epNN_.../narracion.mp3`. **Los audios y los videos no se suben a Git** (`.gitignore` los excluye); se guardan en Drive u OneDrive. `amp.json` sí se versiona, así que las escenas y las portadas se pueden regenerar sin el audio, pero para el MP4 final hace falta volver a poner `narracion.mp3`.
-4. **Tiempos.** Desde la carpeta del episodio: `node ../../herramientas/analizar_audio.mjs narracion.mp3`. Escribe `amp.json` (boca sincronizada) e imprime las pausas. Asigna cada frase del guion a su tramo entre pausas.
+4. **Tiempos.** Desde la carpeta del episodio: `node ../../herramientas/analizar_audio.mjs narracion.mp3` y luego `node ../../herramientas/subtitulos.mjs`. Escribe `amp.json` (boca sincronizada) e imprime las pausas. Asigna cada frase del guion a su tramo entre pausas.
 5. **Escenas** (`epNN.js`): copia la estructura de un episodio anterior. `STAGE` (posición y escala del gato en el tiempo), `MOOD` (emoción por tramo) y `draw(t)` como **función pura del tiempo**. **El primer cuadro (t=0) ya muestra al gato y el texto del gancho en grande**: nada de pantalla vacía ni gato entrando desde abajo, porque TikTok decide en el primer segundo. El gato va al centro en el gancho, las preguntas y el cierre, y abajo a la izquierda `(190,1610,.9)` durante los diagramas. Los textos clave deben quedar dentro de la zona segura de TikTok (y entre 200 y 1400, lejos del borde derecho bajo).
 6. **Revisión.** `node render.mjs --stills=t1,t2,...` en los momentos con más elementos; mira los cuadros y corrige encimados o cosas pequeñas.
 7. **Render.** `node render.mjs --video --chunks=6 --workers=1`. Sale `out/gato_espacial_epNN_....mp4` en 1080x1920, 30 fps, H.264 + AAC. Verifica con ffprobe (duración igual al audio, número de cuadros) y que se decodifique completo (`ffmpeg -v error -i X -f null -`). Revisa una tira de cuadros del MP4 final.
@@ -60,7 +73,10 @@ Canal de TikTok **@el_gatoespacial**: videos verticales de 60 a 90 s donde un ga
 ## Estructura
 ```
 lib/chrome.mjs           localiza puppeteer-core y Chrome (o la variable de entorno CHROME_PATH)
-herramientas/            analizar_audio.mjs, catalogo.mjs
+herramientas/            analizar_audio.mjs, subtitulos.mjs, render_ep.mjs, catalogo.mjs
+lib/audio.mjs            lectura del MP3 (amplitud por cuadro y pausas)
+compartido/sfx/          efectos de sonido .wav (sí se versionan)
+episodios/_plantilla/    plantilla del kit v2
 personaje/               gato.mjs, hojas.mjs (propuestas y emociones), vestuario.mjs, perfil.mjs, out/
 compartido/              base.js, escenarios.js, utileria.js, bg.png, grain.png, muestras/
 guiones/                 guiones v3/v4 de cada episodio

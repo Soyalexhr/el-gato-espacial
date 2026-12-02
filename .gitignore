@@ -12,3 +12,4 @@ episodios/*/out/still_*
 episodios/*/out/lista.txt
 *.log
 .en_cola_hecho
+!compartido/sfx/*.wav

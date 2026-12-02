@@ -102,3 +102,65 @@ function cieloTierra(t, atardecer = 0) {
   s += _colina(1300, 80, '#6FAE6C', 5.1) + `<rect x="-20" y="1420" width="${W + 40}" height="520" fill="#5E9E5B"/>`;
   return s;
 }
+
+// ================= Escenarios nuevos (para ep14+) =================
+// ---- Laboratorio (ciencia, experimentos) ----
+function laboratorio(t) {
+  let s = `<rect width="${W}" height="${H}" fill="#DCE8E4"/>` + `<rect y="1460" width="${W}" height="460" fill="#9FB8B2"/><path d="M0,1460 L${W},1460" stroke="${INK}" stroke-width="6"/>`;
+  for (let x = 0; x < W; x += 120) s += `<path d="M${x},0 L${x},1460" stroke="#CBDCD7" stroke-width="4"/>`; // azulejos
+  for (let y = 0; y < 1460; y += 120) s += `<path d="M0,${y} L${W},${y}" stroke="#CBDCD7" stroke-width="4"/>`;
+  for (const y of [360, 640]) { s += `<rect x="40" y="${y}" width="400" height="24" rx="6" fill="#8A6A40" stroke="${INK}" stroke-width="5"/>`;
+    [['#7CC26A', 90], ['#9CC8E6', 180], ['#EE9AA6', 270], ['#F2C14E', 360]].forEach(([c, x], i) => { const h = 70 + (i % 2) * 30;
+      s += `<rect x="${x - 22}" y="${y - h}" width="44" height="${h}" rx="10" fill="#FBF4E6" fill-opacity=".7" stroke="${INK}" stroke-width="4"/><rect x="${x - 18}" y="${y - h * .55}" width="36" height="${h * .55 - 4}" rx="8" fill="${c}"/>`; }); }
+  s += `<rect x="40" y="1250" width="1000" height="40" rx="10" fill="#5E6475" stroke="${INK}" stroke-width="6"/><rect x="80" y="1290" width="30" height="170" fill="#5E6475" stroke="${INK}" stroke-width="5"/><rect x="970" y="1290" width="30" height="170" fill="#5E6475" stroke="${INK}" stroke-width="5"/>`;
+  // matraces burbujeantes sobre la mesa
+  for (const [x, c] of [[760, '#7CC26A'], [900, '#B079C9']]) { s += `<path d="M${x - 20},1110 L${x - 20},1160 L${x - 70},1250 L${x + 70},1250 L${x + 20},1160 L${x + 20},1110Z" fill="#FBF4E6" fill-opacity=".7" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M${x - 50},1215 L${x + 50},1215 L${x + 70},1250 L${x - 70},1250Z" fill="${c}"/>`;
+    for (let i = 0; i < 3; i++) { const p = (t * .7 + i / 3 + x) % 1; s += `<circle cx="${x + Math.sin(p * 8 + i) * 10}" cy="${1100 - p * 120}" r="${8 + i * 2}" fill="none" stroke="${c}" stroke-width="4" opacity="${(1 - p).toFixed(2)}"/>`; } }
+  s += `<rect x="620" y="200" width="380" height="260" rx="16" fill="#FBF4E6" stroke="${INK}" stroke-width="7"/><path d="M660,400 Q720,260 780,340 T900,260 T960,300" stroke="#D9645A" stroke-width="7" fill="none"/>`; // pizarrón con gráfica
+  return s;
+}
+// ---- Cocina (comida, ciencia de la cocina) ----
+function cocina(t) {
+  let s = `<rect width="${W}" height="${H}" fill="#F3E2C7"/>`;
+  for (let y = 700; y < 1250; y += 70) for (let x = (y / 70) % 2 ? 0 : -60; x < W; x += 120) s += `<rect x="${x}" y="${y}" width="112" height="62" rx="6" fill="#FBF4E6" stroke="#E0CBA8" stroke-width="3"/>`;
+  s += `<rect x="0" y="120" width="${W}" height="300" fill="#C66A33" stroke="${INK}" stroke-width="7"/>` + [120, 480, 840].map(x => `<rect x="${x}" y="150" width="300" height="240" rx="10" fill="#D98345" stroke="${INK}" stroke-width="5"/><circle cx="${x + 150}" cy="370" r="10" fill="${INK}"/>`).join('');
+  s += `<rect x="0" y="1250" width="${W}" height="60" fill="#8A6A40" stroke="${INK}" stroke-width="7"/><rect x="0" y="1310" width="${W}" height="610" fill="#C66A33" stroke="${INK}" stroke-width="7"/>`;
+  s += [60, 400, 740].map(x => `<rect x="${x}" y="1360" width="280" height="460" rx="12" fill="#D98345" stroke="${INK}" stroke-width="5"/><rect x="${x + 110}" y="1400" width="60" height="14" rx="7" fill="${INK}"/>`).join('');
+  // olla con vapor sobre la barra
+  s += `<path d="M640,1110 L920,1110 L900,1250 L660,1250Z" fill="#B9B4C8" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><rect x="620" y="1095" width="320" height="22" rx="10" fill="#8F96A8" stroke="${INK}" stroke-width="5"/>`;
+  for (let i = 0; i < 3; i++) { const p = (t * .5 + i / 3) % 1; s += `<path d="M${700 + i * 80},${1080 - p * 160} q22,-24 0,-48 q-22,-24 0,-48" stroke="#FBF4E6" stroke-width="9" fill="none" stroke-linecap="round" opacity="${Math.sin(p * Math.PI).toFixed(2)}"/>`; }
+  return s;
+}
+// ---- Nieve / polo (frío, clima, animales del ártico) ----
+function nieve(t) {
+  let s = _bandas(['#A9C7E8', '#B7D1EC', '#C6DBF0', '#D5E5F4', '#E3EEF8'], 0, 1300);
+  s += _colina(1150, 160, '#EEF4FB', 2.2) + _colina(1320, 110, '#F7FAFD', 4.1) + `<rect x="-20" y="1450" width="${W + 40}" height="490" fill="#FFFFFF"/>`;
+  for (const [x, y, k] of [[180, 1300, 1], [900, 1260, .8]]) s += G(x, y, k, `<path d="M0,-260 L-110,0 L110,0Z" fill="#5E9E8B" stroke="${INK}" stroke-width="5"/><path d="M0,-260 L-40,-170 L40,-170Z" fill="#FFFFFF"/><rect x="-14" y="0" width="28" height="40" fill="#7A5A3A" stroke="${INK}" stroke-width="4"/>`);
+  const r = rnd(31); for (let i = 0; i < 50; i++) { const x0 = r() * W, sp = 50 + r() * 70, sz = 4 + r() * 7, ph = r() * H; const y = (ph + t * sp) % (H + 40) - 20;
+    s += `<circle cx="${(x0 + Math.sin(t + i) * 20).toFixed(1)}" cy="${y.toFixed(1)}" r="${sz.toFixed(1)}" fill="#FFFFFF" opacity=".9"/>`; }
+  return s;
+}
+// ---- Sistema solar (panorama del espacio) ----
+function sistemaSolar(t) {
+  let s = `<rect width="${W}" height="${H}" fill="#1E2242"/>` + fondo(t);
+  s += `<circle cx="-120" cy="960" r="420" fill="url(#glow)" opacity=".55"/><circle cx="-120" cy="960" r="300" fill="#F7D774" stroke="${INK}" stroke-width="8"/>`;
+  [[260, 90, 'luna', 14, .9], [400, 300, 'venus', 30, .5], [560, 1500, 'tierra', 34, .35], [720, 700, 'marte', 26, .25]].forEach(([d, ang, tipo, r, w]) => {
+    const a = ang * Math.PI / 180 + t * w * .2, x = -120 + Math.cos(a) * (d + 200), y = 960 + Math.sin(a) * (d + 200) * .9;
+    s += `<ellipse cx="-120" cy="960" rx="${d + 200}" ry="${(d + 200) * .9}" fill="none" stroke="#FBF4E6" stroke-width="3" stroke-dasharray="10 14" opacity=".35"/>` + G(x, y, 1, planeta(tipo, r, t)); });
+  s += G(930, 300, 1, `${planeta('venus', 70)}<ellipse rx="130" ry="26" fill="none" stroke="${INK}" stroke-width="10" transform="rotate(-18)"/><ellipse rx="130" ry="26" fill="none" stroke="#F7DC9C" stroke-width="5" transform="rotate(-18)"/>`); // Saturno
+  return s;
+}
+// ---- Consultorio (salud, médico) ----
+function consultorio(t) {
+  let s = `<rect width="${W}" height="${H}" fill="#DCEBF0"/><rect y="1480" width="${W}" height="440" fill="#B7CED6"/><path d="M0,1480 L${W},1480" stroke="${INK}" stroke-width="6"/>`;
+  s += `<rect x="0" y="900" width="${W}" height="20" fill="#9CC8E6"/>`;
+  // camilla
+  s += `<rect x="80" y="1250" width="520" height="70" rx="20" fill="#5FA8A0" stroke="${INK}" stroke-width="6"/><rect x="80" y="1250" width="520" height="22" rx="10" fill="#FBF4E6" stroke="${INK}" stroke-width="5"/><rect x="120" y="1320" width="24" height="160" fill="#8F96A8" stroke="${INK}" stroke-width="5"/><rect x="540" y="1320" width="24" height="160" fill="#8F96A8" stroke="${INK}" stroke-width="5"/>`;
+  // tabla de la vista y cruz de primeros auxilios (cruz verde para no usar el emblema de la Cruz Roja)
+  s += `<rect x="700" y="260" width="260" height="380" rx="12" fill="#FBF4E6" stroke="${INK}" stroke-width="7"/>` + ['E', 'F P', 'T O Z', 'L P E D'].map((r, i) => big(r, 830, 360 + i * 80, 60 - i * 10, INK, 0)).join('');
+  s += `<rect x="120" y="300" width="200" height="200" rx="30" fill="#FBF4E6" stroke="${INK}" stroke-width="7"/><path d="M220,340 L220,460 M160,400 L280,400" stroke="#6DB37A" stroke-width="34" stroke-linecap="round"/>`;
+  // pantalla de latidos
+  const ph = (t * .6) % 1; let p = 'M760,1150'; for (let x = 0; x <= 220; x += 10) { const k = ((x / 220) + ph) % 1; p += ` L${760 + x},${(1150 - (k > .45 && k < .55 ? Math.sin((k - .45) / .1 * Math.PI * 2) * 50 : 0)).toFixed(1)}`; }
+  s += `<rect x="740" y="1060" width="260" height="180" rx="16" fill="#2E3250" stroke="${INK}" stroke-width="7"/><path d="${p}" stroke="#7CC26A" stroke-width="6" fill="none"/>`;
+  return s;
+}

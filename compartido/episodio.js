@@ -16,10 +16,17 @@ function gatoEp(t, E) {
   const f = Math.round(t * FPS), amp = (window.AMP[f] || 0);
   const o = { look: E.look ? E.look(t) : 'astro', fur: 'orange', steth: E.steth ? E.steth(t) : false, filter: boil(t), ...moodAt(E.mood, t) };
   if (amp > .14) o.mouthT = amp > .62 ? 'open' : amp > .36 ? 'o' : 'w';
-  if (['open', 'big', 'up'].includes(o.eye) && (t % 3.7) < .11) o.eye = 'closed';
   const st = E._st || (E._st = makeStage(E.stage));
   let [x, y, s] = st(t);
+  window._gatoS = s; // los subtítulos se acomodan según el tamaño del gato
   y += Math.sin(t * 2.1) * 9 * s;
+  if (E.v2) {
+    // parpadeo a intervalos irregulares (2.4–5.4 s), cejas arriba en las preguntas y saltito en los énfasis
+    const k = Math.floor(t / 3.9), ph = (k * 7919 % 100) / 100 * 2.4, local = t - k * 3.9 - ph;
+    if (['open', 'big', 'up'].includes(o.eye) && local > 0 && local < .12) o.eye = 'closed';
+    const sub = subActual(t); if (sub && sub.includes('?') && !o.brow) o.brow = 'raised';
+    const pico = Math.max(0, ((window.AMP[f] || 0) + (window.AMP[f - 1] || 0)) / 2 - .78); y -= pico * 90 * s;
+  } else if (['open', 'big', 'up'].includes(o.eye) && (t % 3.7) < .11) o.eye = 'closed';
   if (E.shiver && E.shiver.some(([a, b]) => t > a && t < b)) x += Math.sin(t * 70) * 4 * s;
   let out = G(x, y, s, cat(o), Math.sin(t * 1.3) * 2.5 + (o.tilt || 0));
   for (const tp of (E.poofs || [])) out += poofAt(t, tp, x, y, s);
@@ -29,7 +36,11 @@ function gatoEp(t, E) {
 
 // ---- Textos y piezas de interfaz ----
 const titulo = (t, a, b, txt, y, size = 110, col = '#FBF4E6', rot = -2) => G(540, y, pop(t, a, b), big(txt, 0, 0, size, col, Math.round(size / 9)), rot);
-const etiqueta = (t, a, b, txt, y, size = 60, col = '#FBF4E6') => G(540, y, pop(t, a, b), hand(txt, 0, 0, size, col));
+// etiqueta: en episodios v2 se encoge sola si no cabe en 960 px (sin bajar de 48 px; si no alcanza, avisa en consola para acortar el texto).
+// Los ep04–13 la dibujan igual que antes.
+const etiqueta = (t, a, b, txt, y, size = 60, col = '#FBF4E6') => { const v2 = window.EP && window.EP.v2, max = Math.floor(960 / (txt.length * .52)); let z = v2 ? Math.min(size, max) : size;
+  if (v2 && z < 48 && size >= 48) { if (!window._avisos) window._avisos = new Set(); if (!window._avisos.has(txt)) { window._avisos.add(txt); console.warn('Texto demasiado largo, acórtalo:', txt); } z = 48; }
+  return G(540, y, pop(t, a, b), hand(txt, 0, 0, z, col)); };
 function sello(t, ts, te, txt, col, y = 740, w = 820) {
   if (t < ts || t > te) return ''; const k = lin(t, ts, ts + .22);
   return G(540, y, mix(2.6, 1, eo(k)) * pop(t, ts, te, .01, .3), stamp(txt, col, w), -8, cl(k * 3));
@@ -45,6 +56,8 @@ function pasoCard(t, a, b, n, title, col) {
   <circle cx="-360" cy="0" r="62" fill="${col}" stroke="${INK}" stroke-width="6"/>${big(String(n), -360, 30, 84, '#FBF4E6', 9)}${hand(title, 60, 20, 56, INK)}`, -1);
 }
 function etiquetaSerie(t, a, b, txt, col = '#5FA8A0', y = 230) {
+  if (window.EP && window.EP.v2) // kit v2: etiqueta más grande y legible (los ep04–13 conservan la original)
+    return G(540, y + 60, pop(t, a, b), `<rect x="-440" y="-62" width="880" height="124" rx="62" fill="${col}" stroke="${INK}" stroke-width="7"/>${big(txt, 0, 21, Math.min(60, Math.floor(820 / (txt.length * .72))), '#FBF4E6', 8)}`, -2);
   return G(540, y, pop(t, a, b), `<rect x="-370" y="-46" width="740" height="92" rx="46" fill="${col}" stroke="${INK}" stroke-width="6"/>${hand(txt, 0, 13, 37, '#FBF4E6')}`, -2);
 }
 function aviso(t, a, b, l1, l2, grande, tg) {
@@ -77,4 +90,51 @@ function portadaBase(fondoSvg, serie, colSerie, l1, l2, l3, gatoOpts, extra = ''
     + G(540, 500, 1, big(l1, 0, 0, _tam(l1, 130), '#FBF4E6', 15), -2) + G(540, 640, 1, big(l2, 0, 0, _tam(l2, 130), '#FBF4E6', 15), 1)
     + G(540, 805, 1, big(l3, 0, 0, _tam(l3, 150), '#F2C14E', 16), -2)
     + G(540, 1400, 2.25, cat({ fur: 'orange', filter: 'wob1', ...gatoOpts }), -3);
+}
+
+// ================= Kit v2 (ep14+): tamaños del gato, subtítulos, cámara, transiciones, progreso, panel =================
+// ---- Tamaños y posiciones del gato: úsalos en stage como [t, ...POS.presentador] ----
+const POS = {
+  intro: [540, 1090, 2.0],        // gancho y presentación: grande y al centro
+  primerPlano: [540, 1110, 2.7],  // reacción fuerte, casi en cámara
+  centro: [540, 1140, 1.6],       // preguntas y cierre
+  presentador: [205, 1560, 1.05], // explicando junto a un diagrama (deja libres el centro y los subtítulos)
+  esquina: [190, 1610, .9],       // diagrama muy grande (formato de los ep04–13)
+  asomado: [880, 1840, 1.7],      // se asoma desde abajo a la derecha
+  fuera: [540, 2350, 2.3],        // fuera de cuadro (abajo)
+};
+// ---- Subtítulos: lee window.SUBS ([[t0, t1, 'texto'], ...]) generado por herramientas/subtitulos.mjs ----
+function subActual(t) { const S = window.SUBS || []; for (const [a, b, x] of S) if (t >= a && t < b + .25) return x; return null; }
+// y por defecto: debajo del gato cuando está grande (1490) y a media pantalla cuando explica pequeño (1230).
+// Frases largas se parten en dos renglones para no bajar de ~56 px.
+function subtitulos(t, y) {
+  const S = window.SUBS || []; let cur = null; for (const it of S) if (t >= it[0] && t < it[1] + .25) cur = it; if (!cur) return '';
+  if (y == null) y = mix(1230, 1500, cl(((window._gatoS || 1) - 1.2) / .4));
+  const [a, , txt] = cur, k = eo(lin(t, a, a + .12)); let lines = [txt];
+  if (txt.length > 22) { const w = txt.split(' '); let best = 1, bd = 1e9; for (let i = 1; i < w.length; i++) { const d = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (d < bd) { bd = d; best = i; } } lines = [w.slice(0, best).join(' '), w.slice(best).join(' ')]; }
+  const L = Math.max(...lines.map(l => l.length)), z = Math.min(68, Math.floor(960 / (L * .62))), h = z * 1.18, wd = L * z * .62 + 70, top = -z * .95 - (lines.length - 1) * h;
+  return G(540, y + (1 - k) * 16, 1, `<rect x="${-wd / 2}" y="${top}" width="${wd}" height="${z * 1.45 + (lines.length - 1) * h}" rx="${z * .5}" fill="#1E2242" fill-opacity=".72"/>`
+    + lines.map((l, i) => big(l, 0, z * .1 - (lines.length - 1 - i) * h, z, i === lines.length - 1 && lines.length > 1 ? '#FBF4E6' : '#FBF4E6', 8)).join(''), 0, k);
+}
+// ---- Barra de progreso (arriba, discreta) y contador para ¿Verdad o mentira? ----
+function progreso(t, y = 205) { const k = cl(t / (window.DUR || 60)); return `<rect x="140" y="${y}" width="800" height="14" rx="7" fill="#1E2242" fill-opacity=".55"/><rect x="140" y="${y}" width="${(800 * k).toFixed(1)}" height="14" rx="7" fill="#F2C14E"/>`; }
+function contador(t, a, b, n, total = 3) { return G(900, 400, pop(t, a, b), `<rect x="-70" y="-40" width="140" height="80" rx="40" fill="#F2C14E" stroke="${INK}" stroke-width="6"/>${big(`${n}/${total}`, 0, 18, 46, '#FBF4E6', 6)}`, 6); }
+// ---- Panel oscuro detrás de diagramas (contraste sobre fondos claros) ----
+function panel(t, a, b, y0 = 420, y1 = 1150) { const p = Math.min(lin(t, a, a + .35), 1 - lin(t, b - .3, b)); return p > 0 ? `<rect x="60" y="${y0}" width="960" height="${y1 - y0}" rx="50" fill="#232848" fill-opacity="${(.86 * p).toFixed(2)}" stroke="${INK}" stroke-width="7" stroke-opacity="${p.toFixed(2)}"/>` : ''; }
+// ---- Cámara: acercamientos y paneos suaves. K = [[t, zoom, cx, cy], ...] (cx, cy = punto que queda al centro) ----
+function conCamara(t, K, inner) {
+  if (!K || !K.length) return inner; let z = K[0][1], cx = K[0][2], cy = K[0][3];
+  for (let i = 0; i < K.length - 1; i++) { const [a, z0, x0, y0] = K[i], [b, z1, x1, y1] = K[i + 1]; if (t >= a && t <= b) { const k = eio(lin(t, a, b)); z = mix(z0, z1, k); cx = mix(x0, x1, k); cy = mix(y0, y1, k); break; } if (t > b) { z = z1; cx = x1; cy = y1; } }
+  return `<g transform="translate(540,960) scale(${z.toFixed(4)}) translate(${(-cx).toFixed(1)},${(-cy).toFixed(1)})">${inner}</g>`;
+}
+// ---- Transición de barrido con pincelada (cubre la pantalla 0.35 s antes y después de tc) ----
+function barrido(t, tc, col = '#F2C14E') {
+  const k = lin(t, tc - .35, tc + .35); if (k <= 0 || k >= 1) return '';
+  const x = mix(-1500, 1500, eio(k));
+  return `<g transform="translate(${x.toFixed(1)},960) rotate(-12)"><path d="M-760,-1300 Q-700,-1340 -600,-1300 L600,-1300 Q700,-1340 760,-1300 L760,1300 Q700,1340 600,1300 L-600,1300 Q-700,1340 -760,1300Z" fill="${col}" stroke="${INK}" stroke-width="12"/></g>`;
+}
+// ---- Gancho del primer cuadro: texto grande ya visible en t = 0 (sin animación de entrada) ----
+function gancho(t, fin, l1, l2, c2 = '#F2C14E') {
+  const o = 1 - lin(t, fin - .25, fin); if (o <= 0) return '';
+  return G(540, 380, 1, `${big(l1, 0, 0, _tam(l1, 110), '#FBF4E6', 14)}${l2 ? big(l2, 0, 125, _tam(l2, 120), c2, 14) : ''}`, -2, o);
 }
