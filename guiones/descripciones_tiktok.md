@@ -63,3 +63,14 @@ El 10 de mayo de 2024 el cielo de México se pintó de rojo… ¿y el culpable? 
 ## EP17 · ¿Por qué bostezamos? (descripción)
 ¿Bostezamos porque nos falta oxígeno? 🥱 ¡Mentira! El Gato Espacial y Cometa te explican para qué sirve el bostezo… y por qué se contagia hasta a los perros. ¿Ya bostezaste? Comenta «sí» 👇
 #ElGatoEspacial #DentroDelCuerpo #Bostezo #CuerpoHumano #DatosCuriosos
+
+## EP18 · ¿Verdad o mentira? Edición estornudos — fuentes del guion
+- El corazón no se detiene al estornudar (la presión del pecho cambia el flujo un instante; la actividad eléctrica sigue): NPR (2016): https://www.npr.org/sections/health-shots/2016/08/23/491082028/heres-looking-achoo-debunking-the-sneeze · Medical News Today: https://www.medicalnewstoday.com/articles/does-your-heart-stop-when-you-sneeze · Live Science: https://www.livescience.com/32306-does-your-heart-really-stop-when-you-sneeze.html
+- Los ojos no se salen al estornudar con los ojos abiertos (cerrarlos es reflejo): Sciencing: https://www.sciencing.com/2244971/sneezing-myths-debunked-science/
+- Reflejo fótico (síndrome ACHOO), hereditario y dominante; 18–35 % según Cleveland Clinic y Scientific American, 10–35 % según PBS (por eso «hasta una de cada tres personas»): https://health.clevelandclinic.org/why-does-the-sun-cause-me-to-sneeze · https://www.scientificamerican.com/article/why-does-bright-light-cau/ · https://www.pbs.org/newshour/science/does-the-sun-make-you-sneeze
+- Aristóteles ya lo preguntaba (siglo IV a. C.): Live Science: https://www.livescience.com/health/why-does-the-sun-make-people-sneeze
+- Fuente para mostrar en pantalla: «Cleveland Clinic».
+
+## EP18 · ¿Verdad o mentira? Edición estornudos (descripción)
+¿Tu corazón se detiene cuando estornudas? 🤧❤️ ¿Y si estornudas con los ojos abiertos? El Gato Espacial resuelve 3 mitos del estornudo… y uno es VERDAD. ¿A ti el sol te hace estornudar? 👇
+#ElGatoEspacial #VerdadOMentira #Estornudo #ReflejoFotico #DatosCuriosos

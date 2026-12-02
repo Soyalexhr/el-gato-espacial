@@ -1,0 +1,11 @@
+[excited] ¿Tu corazón se detiene cada vez que estornudas? [short pause] Hoy lo descubrimos.
+[playful] ¡Hola, terrícolas! Aquí el Gato Espacial, con un ¿Verdad o mentira? de estornudos.
+[curious] Primero: cuando estornudas, tu corazón se detiene.
+[serious] ¡Mentira! La presión en tu pecho cambia un instante y el latido se puede sentir raro, pero tu corazón sigue latiendo.
+[curious] Segundo: si estornudas con los ojos abiertos, se te salen.
+[laughs] ¡Mentira! Cerrarlos es un reflejo, pero tus ojos no van a salir volando.
+[curious] Tercero: el sol puede hacerte estornudar. [short pause] ¿Verdad o mentira? Comenta tu respuesta.
+[pause]
+[excited] ¡Por mis bigotes, es verdad! Se llama reflejo fótico y se hereda. Hasta una de cada tres personas estornuda al salir a la luz del sol.
+[playful] Dato miau-ravilloso: Aristóteles ya se preguntaba esto hace más de dos mil años.
+[curious] ¿A ti te pasa con el sol? Déjalo en los comentarios. [excited] ¡Miau y fuera!
