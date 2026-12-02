@@ -97,9 +97,93 @@ function arm(side, angle, col, paw) {
 }
 const ARMS = { down: [30, -30], up: [150, -150], chin: [30, -205], wave: [30, -145], hips: [60, -60], shrug: [115, -115], point: [30, -128], pointL: [128, -30] };
 
+// ---------- Trajes v4 (21 nuevos). Cada uno: pal (colores), atras (detrás del cuerpo), cuerpo (sobre el torso), cabeza (sobre la cabeza) ----------
+const _capucha = (fill, ext = { cy: -45, rx: 84, ry: 68 }) => // capucha/casco con hueco para la cara (ojos, hocico y boca quedan visibles)
+  `<path d="M${-ext.rx},${ext.cy} A${ext.rx},${ext.ry} 0 1 1 ${ext.rx},${ext.cy} A${ext.rx},${ext.ry} 0 1 1 ${-ext.rx},${ext.cy}Z M-64,-36 A64,40 0 1 0 64,-36 A64,40 0 1 0 -64,-36Z" fill="${fill}" fill-rule="evenodd" stroke="${PAL.ink}" stroke-width="4" stroke-linejoin="round"/>`;
+const _chaleco = col => S('M-50,40 Q-54,8 -30,4 L-16,40 L-14,96 Q-50,94 -50,60Z', col, 4) + S('M50,40 Q54,8 30,4 L16,40 L14,96 Q50,94 50,60Z', col, 4);
+const _capaAtras = col => S('M-44,8 Q-120,60 -104,116 Q-60,104 0,114 Q60,104 104,116 Q120,60 44,8Z', col, 4) + `<path d="M-90,108 Q-60,60 -30,20 M90,108 Q60,60 30,20" stroke="${PAL.ink}" stroke-width="3" fill="none" opacity=".35"/>`;
+const _florHaw = (x, y, r, col) => [0, 72, 144, 216, 288].map(a => E(x + Math.cos(a / 57.3) * r * .6, y + Math.sin(a / 57.3) * r * .6, r * .5, r * .5, col, 2)).join('') + E(x, y, r * .3, r * .3, PAL.gold, 1.5);
+export const TRAJES2 = {
+  pirata: { pal: { suit: '#F4F1EA', suitDk: '#D9D3C6', boot: '#3A3046' },
+    cuerpo: () => [[24, 44], [46, 50], [68, 50], [88, 40]].map(([y, w]) => L(`M${-w},${y} Q0,${y + 5} ${w},${y}`, 7, PAL.red)).join('') + _chaleco('#3A3046') + `<rect x="-50" y="72" width="100" height="10" fill="#6B4A32" stroke="${PAL.ink}" stroke-width="3"/><rect x="-9" y="69" width="18" height="16" rx="3" fill="${PAL.gold}" stroke="${PAL.ink}" stroke-width="3"/>`,
+    cabeza: () => S('M-112,-100 Q-64,-196 0,-168 Q64,-196 112,-100 Q0,-124 -112,-100Z', '#3A3046', 4) + L('M-104,-105 Q0,-126 104,-105', 5, PAL.gold) + sparkle(0, -146, 15, PAL.cream) + E(-84, -16, 7, 7, PAL.gold, 3) },
+  bombero: { pal: { suit: '#C9534A', suitDk: '#A93D37', boot: '#3A3046' },
+    cuerpo: () => L('M-48,52 Q0,58 48,52', 12, PAL.gold) + L('M-48,52 Q0,58 48,52', 4, '#E6E8EE') + L('M-46,80 Q0,86 46,80', 12, PAL.gold) + L('M-46,80 Q0,86 46,80', 4, '#E6E8EE') + L('M0,6 L0,96', 4, '#7A2A2A') + [20, 36].map(y => `<rect x="-14" y="${y}" width="10" height="6" fill="#3A3046"/><rect x="4" y="${y}" width="10" height="6" fill="#3A3046"/>`).join(''),
+    cabeza: () => E(0, -88, 108, 18, '#A93D37', 4) + S('M-80,-86 Q-80,-172 0,-174 Q80,-172 80,-86 Q0,-104 -80,-86Z', '#C9534A', 4) + L('M0,-172 L0,-100', 9, '#A93D37') + S('M-22,-146 L22,-146 L22,-118 Q0,-100 -22,-118Z', PAL.gold, 3.5) + `<circle cx="0" cy="-126" r="7" fill="${PAL.red}"/>` + `<path d="M-60,-150 Q-40,-166 -14,-168" stroke="${PAL.cream}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/>` },
+  mago: { pal: { suit: '#4A3E8A', suitDk: '#382E70', boot: '#382E70' },
+    cuerpo: () => [[-28, 44, 7], [24, 34, 5], [10, 74, 6], [-18, 84, 4], [34, 66, 4]].map(([x, y, r]) => sparkle(x, y, r, PAL.gold)).join('') + S('M-30,6 L0,28 L30,6 L22,4 L0,18 L-22,4Z', PAL.gold, 3) + S('M-40,62 Q-30,52 -22,62 Q-30,58 -40,62Z', PAL.cream, 2),
+    cabeza: () => E(0, -94, 114, 20, '#4A3E8A', 4) + S('M-66,-98 Q-40,-190 28,-262 Q54,-262 44,-232 Q70,-170 66,-98 Q0,-112 -66,-98Z', '#4A3E8A', 4) + L('M-64,-112 Q0,-126 64,-112', 9, PAL.gold) + sparkle(-14, -170, 12, PAL.gold) + sparkle(22, -210, 8, PAL.cream) + sparkle(-34, -136, 7, PAL.cream) + E(36, -262, 10, 10, PAL.gold, 3) },
+  vaquero: { pal: { suit: '#4F8FD6', suitDk: '#3A6FAE', boot: '#7A5A3A' },
+    cuerpo: () => [-30, -10, 10, 30].map(x => L(`M${x},6 L${x},96`, 3, '#3A6FAE')).join('') + [30, 55, 80].map(y => L(`M-48,${y} L48,${y}`, 3, '#3A6FAE')).join('') + _chaleco('#8E6440') + sparkle(-32, 50, 10, PAL.gold)
+      + S('M-36,6 L0,34 L36,6 Q0,18 -36,6Z', PAL.red, 3) + `<circle cx="-10" cy="14" r="3" fill="${PAL.cream}"/><circle cx="12" cy="16" r="3" fill="${PAL.cream}"/>`,
+    cabeza: () => S('M-134,-98 Q-124,-70 -82,-88 Q0,-102 82,-88 Q124,-70 134,-98 Q104,-114 70,-106 L64,-162 Q40,-184 0,-164 Q-40,-184 -64,-162 L-70,-106 Q-104,-114 -134,-98Z', '#A8794E', 4) + L('M-66,-114 Q0,-124 66,-114', 9, '#6B4A32') + L('M-40,-168 Q-30,-150 -36,-130', 4, '#C9955E') },
+  ninja: { pal: { suit: '#3A3046', suitDk: '#2B2530', boot: '#3A3046' },
+    cuerpo: () => L('M-30,6 L10,60 M30,6 L-6,40', 5, '#5E5A70') + L('M-50,64 Q0,72 50,64', 11, PAL.red) + S('M24,66 L46,96 L34,98 L16,70Z', PAL.red, 3),
+    cabeza: () => _capucha('#3A3046') + L('M-82,-74 Q0,-100 82,-74', 10, PAL.red) + S('M80,-76 Q120,-80 140,-56 Q110,-60 86,-64Z', PAL.red, 3) + S('M80,-70 Q116,-56 124,-30 Q100,-46 82,-58Z', PAL.red, 3) },
+  rey: { pal: { suit: '#9B3A4A', suitDk: '#7A2A3A', boot: PAL.gold },
+    atras: () => _capaAtras('#B04A44'),
+    cuerpo: () => L('M0,10 L0,96', 16, PAL.cream) + [24, 48, 72].map(y => `<path d="M-3,${y} l3,-6 l3,6Z" fill="#3A3046"/>`).join('') + S('M-46,12 Q0,34 46,12 Q46,0 0,12 Q-46,0 -46,12Z', PAL.cream, 3.5) + [-30, -10, 12, 32].map(x => `<circle cx="${x}" cy="${16 + Math.abs(x) * .1}" r="2.5" fill="#3A3046"/>`).join(''),
+    cabeza: () => S('M-58,-100 L-64,-166 L-32,-134 L0,-178 L32,-134 L64,-166 L58,-100 Q0,-114 -58,-100Z', PAL.gold, 4) + E(0, -120, 9, 9, PAL.red, 3) + E(-36, -116, 7, 7, '#4F8FD6', 3) + E(36, -116, 7, 7, '#6DB37A', 3) + [-64, 0, 64].map((x, i) => E(x, [-170, -182, -170][i], 7, 7, PAL.cream, 3)).join('') },
+  caballero: { pal: { suit: '#C9CBD3', suitDk: '#9EA3B5', boot: '#9EA3B5' },
+    cuerpo: () => L('M-42,30 Q0,20 42,30 M-46,54 Q0,44 46,54 M-46,78 Q0,68 46,78', 4, '#9EA3B5') + S('M-16,32 L16,32 L16,54 Q0,68 -16,54Z', '#4F8FD6', 3) + L('M-10,38 L0,50 L10,38', 4, PAL.gold) + E(-46, 20, 14, 12, '#9EA3B5', 3) + E(46, 20, 14, 12, '#9EA3B5', 3),
+    cabeza: () => _capucha('#C9CBD3', { cy: -56, rx: 90, ry: 92 }) + L('M0,-146 L0,-80', 6, '#9EA3B5') + S('M-74,-94 Q0,-122 74,-94 L70,-78 Q0,-104 -70,-78Z', '#9EA3B5', 4) + [-40, -20, 20, 40].map(x => L(`M${x},-96 l0,-10`, 3)).join('') + S('M6,-146 Q40,-220 110,-200 Q70,-186 54,-150 Q30,-140 6,-146Z', PAL.red, 4) },
+  superheroe: { pal: { suit: '#4F8FD6', suitDk: '#3A6FAE', boot: PAL.red },
+    atras: () => _capaAtras(PAL.red),
+    cuerpo: () => E(0, 46, 22, 22, PAL.gold, 3.5) + sparkle(0, 46, 14, PAL.red) + L('M-50,74 Q0,80 50,74', 9, PAL.gold),
+    cabeza: () => `<path d="M-76,-60 Q-44,-84 0,-64 Q44,-84 76,-60 Q80,-30 44,-28 Q14,-28 0,-42 Q-14,-28 -44,-28 Q-80,-30 -76,-60Z M-50,-50 A20,21 0 1 0 -10,-50 A20,21 0 1 0 -50,-50Z M10,-50 A20,21 0 1 0 50,-50 A20,21 0 1 0 10,-50Z" fill="${PAL.red}" fill-rule="evenodd" stroke="${PAL.ink}" stroke-width="4"/>` },
+  piloto: { pal: { suit: '#8E6440', suitDk: '#6B4A32', boot: '#5E4A3A' },
+    cuerpo: () => S('M-42,6 Q-22,32 0,20 Q22,32 42,6 Q20,0 0,8 Q-20,0 -42,6Z', '#F4EBD5', 3.5) + L('M0,24 L0,96', 4, '#5E4A3A') + `<rect x="-38" y="56" width="22" height="18" rx="3" fill="#6B4A32" stroke="${PAL.ink}" stroke-width="3"/><rect x="16" y="56" width="22" height="18" rx="3" fill="#6B4A32" stroke="${PAL.ink}" stroke-width="3"/>` + S('M22,16 Q70,22 104,0 Q96,32 54,38Z', '#FBF8F0', 3.5),
+    cabeza: () => S('M-80,-56 Q-88,-152 0,-160 Q88,-152 80,-56 L64,-44 Q62,-100 0,-106 Q-62,-100 -64,-44Z', '#8E6440', 4) + L('M0,-160 L0,-108', 4, '#6B4A32') + L('M-82,-92 Q0,-120 82,-92', 8, '#5E4A3A') + E(-28, -108, 20, 17, '#F2C14E', 4) + E(28, -108, 20, 17, '#F2C14E', 4) + L('M-8,-108 L8,-108', 4) + `<path d="M-38,-114 Q-34,-120 -26,-120" stroke="${PAL.cream}" stroke-width="3" fill="none"/>` },
+  mecanico: { pal: { suit: '#4F6FC9', suitDk: '#3A57A8', boot: '#5E4A3A' },
+    cuerpo: () => L('M-34,6 L-26,40 M34,6 L26,40', 7, '#3A57A8') + `<rect x="-26" y="36" width="52" height="30" rx="4" fill="#3A57A8" stroke="${PAL.ink}" stroke-width="3"/>` + L('M14,30 L14,56', 6) + L('M14,30 L14,56', 3, '#C9CBD3') + S('M6,24 Q14,16 22,24 L18,30 L10,30Z', '#C9CBD3', 2.5) + E(-30, 80, 9, 6, '#5E5A70', 0, 'opacity=".6"') + `<circle cx="-26" cy="40" r="4" fill="${PAL.gold}"/><circle cx="26" cy="40" r="4" fill="${PAL.gold}"/>`,
+    cabeza: () => S('M-72,-92 Q-66,-160 0,-162 Q66,-160 72,-92 Q0,-112 -72,-92Z', PAL.red, 4) + S('M-70,-94 Q-120,-100 -132,-82 Q-104,-74 -64,-86Z', '#B04A44', 4) + E(0, -162, 8, 6, '#B04A44', 3) + E(42, -16, 9, 5, '#5E5A70', 0, 'opacity=".55"') },
+  granjero: { pal: { suit: '#5E86C9', suitDk: '#46689F', boot: '#7A5A3A', arm: PAL.red },
+    cuerpo: () => S('M-50,40 Q-54,4 0,2 Q54,4 50,40 L30,40 L30,28 L-30,28 L-30,40Z', PAL.red, 4) + L('M-30,4 L-30,28 M-10,2 L-10,28 M10,2 L10,28 M30,4 L30,28 M-48,18 L48,18', 3, '#B04A44') + `<rect x="-30" y="28" width="60" height="34" rx="4" fill="#5E86C9" stroke="${PAL.ink}" stroke-width="3"/>` + L('M-30,30 L-42,6 M30,30 L42,6', 7, '#46689F') + `<circle cx="-24" cy="34" r="4" fill="${PAL.gold}"/><circle cx="24" cy="34" r="4" fill="${PAL.gold}"/><rect x="-12" y="40" width="24" height="16" rx="3" fill="#46689F" stroke="${PAL.ink}" stroke-width="2.5"/>`,
+    cabeza: () => E(0, -96, 124, 22, '#E8C27A', 4) + S('M-62,-100 Q-58,-162 0,-164 Q58,-162 62,-100Z', '#E8C27A', 4) + L('M-60,-110 Q0,-122 60,-110', 8, PAL.red) + L('M-100,-98 L-80,-94 M-40,-92 L-20,-90 M20,-90 L40,-92 M80,-94 L100,-98 M-30,-150 L-24,-130 M10,-158 L12,-136', 3, '#C9A050') },
+  profesor: { pal: { suit: '#8E6A9A', suitDk: '#6E4A7A', boot: '#5E4A3A', arm: '#F4F1EA' },
+    cuerpo: () => S('M-30,6 L0,46 L30,6Z', '#F4F1EA', 3.5) + S('M-26,6 L-6,26 L-16,30Z M26,6 L6,26 L16,30Z', '#FBF8F0', 3) + S('M0,20 L-20,10 L-20,32Z', PAL.red, 3) + S('M0,20 L20,10 L20,32Z', PAL.red, 3) + E(0, 21, 5, 5, '#B04A44', 2.5) + L('M-30,6 L0,46 L30,6', 4) + [56, 74].map(y => `<circle cx="0" cy="${y}" r="3.5" fill="${PAL.cream}"/>`).join(''),
+    cabeza: () => `<circle cx="-30" cy="-50" r="24" fill="#CFEAF3" fill-opacity=".22" stroke="${PAL.ink}" stroke-width="4.5"/><circle cx="30" cy="-50" r="24" fill="#CFEAF3" fill-opacity=".22" stroke="${PAL.ink}" stroke-width="4.5"/>` + L('M-6,-52 Q0,-58 6,-52 M-54,-54 L-80,-60 M54,-54 L80,-60', 4) + `<path d="M-44,-62 Q-38,-68 -30,-68 M16,-62 Q22,-68 30,-68" stroke="${PAL.cream}" stroke-width="3" fill="none"/>` + S('M-30,-104 Q-10,-128 10,-108 Q20,-124 34,-106', '#C9CBD3', 3) },
+  arqueologo: { pal: { suit: '#C9B27C', suitDk: '#A8915E', boot: '#7A5A3A' },
+    cuerpo: () => L('M-38,8 L36,86', 8, '#7A5A3A') + S('M22,70 L56,70 L54,100 L24,100Z', '#8E6440', 3.5) + L('M22,80 L56,80', 3, '#6B4A32') + L('M-26,56 L-26,40', 4, '#C9955E') + S('M-31,40 L-21,40 L-22,32 L-30,32Z', '#F4EBD5', 2.5) + S('M-26,6 L-8,30 L-16,34Z M26,6 L8,30 L16,34Z', '#A8915E', 3),
+    cabeza: () => S('M-116,-92 Q0,-122 116,-92 Q92,-76 60,-86 Q0,-98 -60,-86 Q-92,-76 -116,-92Z', '#8E6440', 4) + S('M-62,-98 Q-62,-160 -22,-152 Q0,-140 22,-152 Q62,-160 62,-98Z', '#8E6440', 4) + L('M-60,-106 Q0,-116 60,-106', 9, '#3A3046') + L('M-10,-148 Q0,-132 10,-148', 3, '#6B4A32') },
+  obrero: { pal: { suit: '#E8843A', suitDk: '#C96A2A', boot: '#7A5A3A', arm: '#5E86C9' },
+    cuerpo: () => L('M-48,50 Q0,56 48,50', 9, '#E6E8EE') + L('M-46,76 Q0,82 46,76', 9, '#E6E8EE') + L('M-26,6 L-26,96 M26,6 L26,96', 8, '#E6E8EE') + L('M0,8 L0,96', 3, '#C96A2A') + L('M-38,28 L-38,46', 4, PAL.red) + `<rect x="-44" y="34" width="14" height="14" rx="2" fill="#C96A2A" stroke="${PAL.ink}" stroke-width="2.5"/>`,
+    cabeza: () => E(0, -88, 98, 13, PAL.gold, 4) + S('M-78,-90 Q-74,-168 0,-170 Q74,-168 78,-90Z', PAL.gold, 4) + L('M0,-168 L0,-96', 11, '#D9A030') + L('M-40,-148 L-36,-96 M40,-148 L36,-96', 5, '#D9A030') + `<path d="M-60,-130 Q-50,-152 -24,-160" stroke="${PAL.cream}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/>` },
+  artista: { pal: { suit: '#F4F1EA', suitDk: '#D9D3C6', boot: '#5E4A3A' },
+    cuerpo: () => [[-30, 40, PAL.red, 8], [20, 30, '#4F8FD6', 7], [-10, 74, PAL.gold, 9], [30, 70, '#6DB37A', 6], [-38, 64, '#9B7AD9', 5]].map(([x, y, c, r]) => S(`M${x - r},${y} Q${x - r},${y - r} ${x},${y - r} Q${x + r * 1.3},${y - r * .8} ${x + r},${y} Q${x + r * .6},${y + r} ${x},${y + r} Q${x - r * 1.2},${y + r * 1.2} ${x - r},${y}Z`, c, 2.5)).join('')
+      + `<rect x="10" y="50" width="26" height="20" rx="3" fill="#D9D3C6" stroke="${PAL.ink}" stroke-width="3"/>` + L('M16,50 L12,30 M24,50 L26,28 M32,50 L38,32', 4, '#C9955E') + E(12, 28, 4, 4, PAL.red, 2) + E(26, 26, 4, 4, '#4F8FD6', 2) + E(38, 30, 4, 4, PAL.gold, 2) + S('M-34,6 L0,26 L34,6 Q0,16 -34,6Z', '#9B7AD9', 3),
+    cabeza: () => S('M-82,-96 Q-96,-152 -20,-162 Q74,-170 92,-122 Q88,-98 60,-96 Q0,-110 -82,-96Z', PAL.red, 4) + L('M8,-162 L12,-180', 6) + `<path d="M-40,-140 Q-10,-154 30,-150" stroke="${PAL.cream}" stroke-width="5" fill="none" opacity=".45" stroke-linecap="round"/>` },
+  mariachi: { pal: { suit: '#3A3046', suitDk: '#2B2530', boot: '#3A3046' },
+    cuerpo: () => [-40, 40].map(x => [26, 42, 58, 74, 90].map(y => `<circle cx="${x * (y < 50 ? .9 : 1) * (y > 80 ? .85 : 1)}" cy="${y}" r="4" fill="#C9CBD3" stroke="${PAL.ink}" stroke-width="1.5"/>`).join('')).join('')
+      + L('M-24,36 Q-12,30 -14,46 Q-16,60 -4,56 M24,36 Q12,30 14,46 Q16,60 4,56', 3, '#C9CBD3') + S('M0,18 L-36,2 L-34,34Z', PAL.red, 3) + S('M0,18 L36,2 L34,34Z', PAL.red, 3) + E(0, 18, 8, 8, '#B04A44', 3),
+    cabeza: () => E(0, -96, 152, 30, '#3A3046', 4) + `<ellipse cx="0" cy="-96" rx="134" ry="22" fill="none" stroke="${PAL.gold}" stroke-width="4" stroke-dasharray="10 6"/>` + S('M-58,-102 Q-52,-196 0,-200 Q52,-196 58,-102 Q0,-114 -58,-102Z', '#3A3046', 4)
+      + L('M-56,-114 Q0,-126 56,-114', 9, PAL.gold) + L('M-30,-150 Q0,-170 30,-150 M-36,-176 Q0,-190 36,-176', 3, PAL.gold) + [-110, -70, 70, 110].map(x => `<circle cx="${x}" cy="${-96 + Math.abs(x) * .06}" r="4" fill="${PAL.gold}"/>`).join('') },
+  luchador: { pal: { suit: '#4F8FD6', suitDk: '#3A6FAE', boot: PAL.red, arm: PAL.orange },
+    cuerpo: () => S('M-28,4 L-20,40 L20,40 L28,4 Q0,14 -28,4Z', PAL.orange, 0) + L('M-30,4 L-20,40 M30,4 L20,40', 6, '#3A6FAE') + L('M-50,66 Q0,74 50,66', 16, PAL.gold) + E(0, 70, 20, 14, PAL.gold, 3.5) + E(0, 70, 7, 7, PAL.red, 2.5) + sparkle(-34, 68, 5, PAL.cream) + sparkle(34, 68, 5, PAL.cream),
+    cabeza: () => `<path d="M-82,-45 A82,66 0 1 1 82,-45 Q82,-10 60,4 Q40,-4 30,-6 Q46,-22 30,-30 Q0,-40 -30,-30 Q-46,-22 -30,-6 Q-40,-4 -60,4 Q-82,-10 -82,-45Z M-52,-50 A22,22 0 1 0 -8,-50 A22,22 0 1 0 -52,-50Z M8,-50 A22,22 0 1 0 52,-50 A22,22 0 1 0 8,-50Z" fill="#4F8FD6" fill-rule="evenodd" stroke="${PAL.ink}" stroke-width="4"/>`
+      + L('M-56,-74 Q-50,-92 -40,-80 Q-34,-98 -24,-80 Q-16,-92 -8,-74 M8,-74 Q16,-92 24,-80 Q34,-98 40,-80 Q50,-92 56,-74', 5, PAL.gold) + L('M0,-108 L0,-66', 9, PAL.red) + L('M-58,-50 Q-60,-26 -40,-22 M58,-50 Q60,-26 40,-22', 4, PAL.cream) },
+  dino: { pal: { suit: '#7CC26A', suitDk: '#5FA05A', boot: '#5FA05A', arm: '#7CC26A' },
+    atras: () => S('M30,70 Q140,110 176,30 Q130,70 40,46Z', '#7CC26A', 4) + [[150, 58], [126, 76], [100, 86]].map(([x, y]) => S(`M${x - 10},${y} L${x},${y - 22} L${x + 10},${y}Z`, '#F29B3A', 3)).join(''),
+    cuerpo: () => S('M-30,30 Q0,20 30,30 Q36,70 0,94 Q-36,70 -30,30Z', '#C8E68A', 3.5) + L('M-24,48 Q0,54 24,48 M-24,68 Q0,74 24,68', 3, '#9EC86A'),
+    cabeza: () => S('M-88,-40 Q-98,-172 0,-178 Q98,-172 88,-40 Q72,-82 0,-94 Q-72,-82 -88,-40Z', '#7CC26A', 4)
+      + Array.from({ length: 8 }, (_, i) => { const x = -66 + i * 19, y = -86 + Math.pow(x / 76, 2) * 36; return S(`M${x - 8},${y.toFixed(1)} L${x},${(y + 14).toFixed(1)} L${x + 8},${y.toFixed(1)}Z`, PAL.cream, 2.5); }).join('')
+      + [-50, -18, 18, 50].map((x, i) => S(`M${x - 13},${-170 + Math.abs(x) * .32} L${x},${-196 + Math.abs(x) * .32} L${x + 13},${-170 + Math.abs(x) * .32}Z`, '#F29B3A', 3)).join('') + E(-32, -140, 10, 10, PAL.cream, 3) + E(32, -140, 10, 10, PAL.cream, 3) + E(-30, -140, 4, 5, PAL.ink, 0) + E(34, -140, 4, 5, PAL.ink, 0) },
+  robot: { pal: { suit: '#C9CBD3', suitDk: '#9EA3B5', boot: '#5E6475', arm: '#9EA3B5' },
+    cuerpo: () => `<rect x="-26" y="34" width="52" height="38" rx="6" fill="#3A3046" stroke="${PAL.ink}" stroke-width="3"/>` + ['#D9645A', PAL.gold, '#6DB37A'].map((c, i) => `<circle cx="${-14 + i * 14}" cy="46" r="5" fill="${c}"/>`).join('') + L('M-18,62 L-6,62 L0,56 L6,66 L18,62', 3, '#7FD4F5') + [[-42, 20], [42, 20], [-42, 86], [42, 86]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#9EA3B5" stroke="${PAL.ink}" stroke-width="2"/>`).join(''),
+    cabeza: () => L('M-80,-80 Q0,-140 80,-80', 12) + L('M-80,-80 Q0,-140 80,-80', 7, '#9EA3B5') + `<rect x="-100" y="-80" width="32" height="60" rx="10" fill="#C9CBD3" stroke="${PAL.ink}" stroke-width="4"/><rect x="68" y="-80" width="32" height="60" rx="10" fill="#C9CBD3" stroke="${PAL.ink}" stroke-width="4"/>` + E(-84, -50, 6, 6, '#7FD4F5', 2) + E(84, -50, 6, 6, '#7FD4F5', 2) + L('M0,-110 L0,-150', 4) + E(0, -156, 10, 10, PAL.red, 3) },
+  faraon: { pal: { suit: '#F4F1EA', suitDk: '#D9D3C6', boot: PAL.gold },
+    cuerpo: () => L('M-46,12 Q0,52 46,12', 10, '#4F8FD6') + L('M-48,16 Q0,64 48,16', 6, PAL.gold) + L('M-48,22 Q0,74 48,22', 6, PAL.red) + L('M-50,72 Q0,78 50,72', 8, PAL.gold) + S('M-16,76 L16,76 L10,98 L-10,98Z', PAL.gold, 3),
+    cabeza: () => S('M-72,-96 Q-62,-166 0,-170 Q62,-166 72,-96 L104,22 L74,32 L62,-58 Q0,-80 -62,-58 L-74,32 L-104,22Z', PAL.gold, 4) + [-56, -28, 0, 28, 56].map(x => L(`M${x},${-160 + Math.abs(x) * .3} L${x * 1.1},${-82 - Math.abs(x) * .1}`, 6, '#4F8FD6')).join('') + L('M-80,-30 L-96,14 M80,-30 L96,14 M-70,-60 L-86,0 M70,-60 L86,0', 6, '#4F8FD6') + L('M-66,-92 Q0,-108 66,-92', 8, '#4F8FD6') + S('M-6,-100 Q0,-126 8,-120 Q14,-108 6,-100Z', PAL.gold, 3) },
+  surfista: { pal: { suit: '#5FC9C0', suitDk: '#3FA9A0', boot: PAL.gold },
+    cuerpo: () => _florHaw(-28, 46, 14, PAL.cream) + _florHaw(24, 74, 12, PAL.pink) + _florHaw(28, 30, 9, PAL.cream) + S('M-30,6 L-8,28 L-18,32Z M30,6 L8,28 L18,32Z', '#3FA9A0', 3) + [-40, -20, 0, 20, 40].map((x, i) => E(x, 12 + Math.abs(x) * .12, 9, 9, [PAL.pink, PAL.gold, PAL.red, PAL.gold, PAL.pink][i], 2.5)).join(''),
+    cabeza: () => `<rect x="-60" y="-118" width="50" height="30" rx="12" fill="#3A3046" stroke="${PAL.ink}" stroke-width="4"/><rect x="10" y="-118" width="50" height="30" rx="12" fill="#3A3046" stroke="${PAL.ink}" stroke-width="4"/>` + L('M-10,-104 L10,-104', 5) + `<path d="M-50,-110 L-36,-110 M20,-110 L34,-110" stroke="#7FD4F5" stroke-width="4"/>` },
+};
+
 // ---------- Personaje ----------
 // look: 'astro', 'doctor', 'cosmic', 'explorer' (animales), 'scientist' (ciencia), 'pajamas' (sueño),
 //       'detective' (mitos), 'diver' (mar), 'chef' (comida), 'sport' (ejercicio), 'winter' (frío y clima)
+//       v4 (TRAJES2): pirata, bombero, mago, vaquero, ninja, rey, caballero, superheroe, piloto, mecanico, granjero, profesor,
+//       arqueologo, obrero, artista, mariachi, luchador, dino, robot, faraon, surfista
 export function cat({ look = 'astro', eye = 'open', mouthT = 'w', brow = '', arms = 'down', emoteT = '', tilt = 0, filter = 'wob1', helmet, fur, steth = false } = {}) {
   const L_ = {
     astro: { fur: PAL.orange, furDk: PAL.orangeDk, suit: PAL.cream, suitDk: '#DCCFB8', boot: PAL.teal, helmet: true },
@@ -113,20 +197,22 @@ export function cat({ look = 'astro', eye = 'open', mouthT = 'w', brow = '', arm
     chef: { fur: PAL.orange, furDk: PAL.orangeDk, suit: '#F4F1EA', suitDk: '#D9D3C6', boot: '#5E6475', helmet: false },
     sport: { fur: PAL.orange, furDk: PAL.orangeDk, suit: '#D9645A', suitDk: '#B04A44', boot: '#FBF4E6', helmet: false },
     winter: { fur: PAL.orange, furDk: PAL.orangeDk, suit: '#4F8FD6', suitDk: '#3A6FAE', boot: '#5E4A3A', helmet: false },
-  }[look];
+  }[look] || Object.assign({ fur: PAL.orange, furDk: PAL.orangeDk, suit: PAL.cream, suitDk: '#DCCFB8', boot: PAL.teal, helmet: false }, (TRAJES2[look] || {}).pal || {});
+  const TR = TRAJES2[look] || {};
   const FUR = { orange: [PAL.orange, PAL.orangeDk], bluegrey: [PAL.blueGrey, PAL.blueGreyDk], indigo: [PAL.indigo, PAL.indigoDk] };
   const furKey = fur || { astro: 'orange', doctor: 'bluegrey', cosmic: 'indigo' }[look] || 'orange';
   L_.fur = FUR[furKey][0]; L_.furDk = FUR[furKey][1];
   if (look === 'cosmic') { L_.suit = L_.fur; L_.suitDk = L_.furDk; L_.boot = L_.furDk; }
   const useHelmet = helmet ?? L_.helmet;
   const paw = furKey === 'indigo' ? '#5B679C' : PAL.cream;
-  const armCol = look === 'cosmic' ? L_.fur : L_.suit;
+  const armCol = look === 'cosmic' ? L_.fur : (L_.arm || L_.suit);
   const [aL, aR] = ARMS[arms] || ARMS.down;
   let g = '';
 
   // sombra
   const shadow = `<ellipse cx="0" cy="116" rx="92" ry="13" fill="#7E6F93" opacity=".22"/>`;
 
+  if (TR.atras) g += TR.atras(L_);
   // cola
   const tailD = 'M38,78 C118,92 132,22 100,-8';
   g += L(tailD, 24) + L(tailD, 15, L_.fur);
@@ -197,6 +283,7 @@ export function cat({ look = 'astro', eye = 'open', mouthT = 'w', brow = '', arm
     for (const [x, y, r] of [[-30, 36, 5], [26, 30, 4], [-18, 78, 4], [32, 70, 5]]) g += sparkle(x, y, r, PAL.cream);
     for (const y of [36, 56, 76]) g += `<circle cx="0" cy="${y}" r="4" fill="${PAL.cream}" stroke="${PAL.ink}" stroke-width="2"/>`;
   }
+  if (TR.cuerpo) g += TR.cuerpo(L_);
   // cabeza
   const furHead = (look === 'cosmic') ? L_.fur : L_.fur;
   g += S('M-62,-80 L-74,-146 L-18,-104Z', furHead, 4) + S('M-58,-92 L-66,-132 L-32,-106Z', PAL.pink, 0);
@@ -292,6 +379,8 @@ export function cat({ look = 'astro', eye = 'open', mouthT = 'w', brow = '', arm
     g += E(-104, -96, 12, 12, PAL.pink, 3.5) + `<ellipse cx="-104" cy="-96" rx="20" ry="5" fill="none" stroke="${PAL.ink}" stroke-width="3" transform="rotate(-20 -104 -96)"/>`;
   }
 
+  if (TR.cabeza) g += TR.cabeza(L_);
+
   // brazo derecho al frente
   if (aL > 90) g += arm(-1, aL, armCol, paw);
   g += arm(1, aR, armCol, paw);
@@ -326,3 +415,18 @@ export function overlay(w, h) {
 }
 export const label = (x, y, t, size = 30, col = '#4A4048') =>
   `<text x="${x}" y="${y}" text-anchor="middle" font-family="Comic Relief" font-weight="700" font-size="${size}" letter-spacing="3" fill="${col}">${t}</text>`;
+
+// Trajes v4 para catálogos: [look, nombre · uso, pose de muestra]
+export const TRAJES_V4 = [
+  ['pirata', 'PIRATA · tesoros y mares', { eye: 'wink', mouthT: 'smirk', arms: 'hips' }], ['bombero', 'BOMBERO · fuego y seguridad', { eye: 'big', mouthT: 'open', arms: 'point' }],
+  ['mago', 'MAGO · trucos y misterios', { eye: 'star', mouthT: 'open', arms: 'up', emoteT: 'sparkles' }], ['vaquero', 'VAQUERO · desierto y caballos', { eye: 'happy', arms: 'wave' }],
+  ['ninja', 'NINJA · velocidad y sigilo', { eye: 'half', brow: 'angry', arms: 'hips' }], ['rey', 'REY · historia', { eye: 'closed', mouthT: 'smirk', arms: 'hips' }],
+  ['caballero', 'CABALLERO · Edad Media', { eye: 'open', brow: 'angry', arms: 'point' }], ['superheroe', 'SUPERHÉROE · poderes del cuerpo', { eye: 'big', mouthT: 'open', arms: 'up' }],
+  ['piloto', 'PILOTO · aviones y vuelo', { eye: 'happy', mouthT: 'open', arms: 'wave' }], ['mecanico', 'MECÁNICO · máquinas y autos', { eye: 'open', arms: 'chin', emoteT: 'idea' }],
+  ['granjero', 'GRANJERO · plantas y animales', { eye: 'happy', arms: 'wave' }], ['profesor', 'PROFESOR · clases y datos', { eye: 'open', mouthT: 'open', arms: 'point' }],
+  ['arqueologo', 'ARQUEÓLOGO · fósiles e historia', { eye: 'up', arms: 'chin', emoteT: 'question' }], ['obrero', 'OBRERO · construcción y fuerza', { eye: 'big', arms: 'hips' }],
+  ['artista', 'ARTISTA · colores y arte', { eye: 'happy', mouthT: 'open', arms: 'wave', emoteT: 'sparkles' }], ['mariachi', 'MARIACHI · México y música', { eye: 'happy', mouthT: 'open', arms: 'up' }],
+  ['luchador', 'LUCHADOR · fuerza y músculos', { eye: 'big', brow: 'angry', mouthT: 'open', arms: 'up' }], ['dino', 'DINO · dinosaurios', { eye: 'big', mouthT: 'open', arms: 'up', emoteT: 'exclaim' }],
+  ['robot', 'ROBOT · tecnología e IA', { eye: 'open', mouthT: 'flat', arms: 'point' }], ['faraon', 'FARAÓN · Egipto antiguo', { eye: 'half', mouthT: 'smirk', arms: 'hips' }],
+  ['surfista', 'SURFISTA · playa y olas', { eye: 'happy', mouthT: 'tongue', arms: 'wave' }],
+];

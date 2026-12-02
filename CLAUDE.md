@@ -82,6 +82,16 @@ Plantilla corta (30–45 s): `episodios/_plantilla_dato_rapido/`. Demo de todo: 
 - **Revisión automática**: `node ../../herramientas/render_ep.mjs --revisar` → avisa si el primer cuadro no tiene gancho o gato grande, si hay tramos de más de 5 s sin cambios y textos de menos de 40 px. Correrla antes del render y dejarla sin avisos.
 - **Fluidez**: `--video --fps=60` (o `--hasta=15 --fps=60`) anima a 60 cuadros por segundo; tarda el doble (≈4 min por cada 30 s en la nube).
 
+## Kit v4 (diciembre 2026): mundos, trajes, vehículos, objetos y efectos nuevos
+Se carga solo con `render_ep.mjs` (orden: …kit_v3 → `escenarios_v4.js` → `utileria_v4.js` → `vehiculos.js` → `kit_v4.js`). Catálogo completo: `node herramientas/catalogo_v4.mjs` (o `--solo=escenarios,utileria,trajes,vehiculos,efectos,propuestas`). Demo de 30 s: `episodios/_demo_v4/`.
+- **50 escenarios** (`compartido/escenarios_v4.js`, lista `ESCENARIOS_V4`; hojas `compartido/muestras/v4_escenarios_01–05.jpg`). Suelo en y≈1500. Naturaleza: `bosquePinos, playa, arrecife, abismo, cueva, volcan, glaciar, cuevaHielo, montanas, sabana, dunas, tormenta, arcoiris, campoFlores, granja, cascada, pantano, bosqueOtono, bosqueNoche, sobreNubes`. Lugares: `ciudadDia, ciudadNoche, salonClases, biblioteca, museo, hospital (cruz verde), gimnasio, estadio, supermercado, parqueJuegos, taller, observatorio, carretera (se desplaza), calleMexicana, escenarioShow (ideal ¿Verdad o mentira?), prehistoria`. Cuerpo: `alveolos, estomagoDentro, redNeuronal, intestinoDentro, bocaDentro, huesoDentro, celulaDentro, arteriaTunel, vistaMicroscopio`. Espacio: `lunaSuperficie, estacionInterior, anillosSaturno, superficieSol, rejillaFuturo`.
+- **21 trajes nuevos** (en `personaje/gato.mjs`, objeto `TRAJES2`; hoja `personaje/out/v4_trajes.png`): `pirata, bombero, mago, vaquero, ninja, rey, caballero, superheroe, piloto, mecanico, granjero, profesor, arqueologo, obrero, artista, mariachi, luchador, dino, robot, faraon, surfista`. Se usan igual: `cat({ look: 'mariachi', ... })` o `EP.look`. **No uses `constructor` como nombre de traje** (choca con una propiedad interna de JavaScript; por eso se llama `obrero`).
+- **+160 objetos** (`compartido/utileria_v4.js`, lista `UTILERIA_V4`; hojas `v4_utileria_<grupo>.png`): cuerpo (`manoHD, pieHD, orejaHD, labiosHD, lenguaHD, rodillaHD, columnaHD, pancreasHD, vejigaHD, tiroidesHD, huellaDactilar, bostezoBoca`…), salud (`estetoscopioHD, curitaHD, botiquinHD, cubrebocasHD, cepilloDientes, jabonEspuma, termometroHD`…), herramientas, ciencia y tecnología (`laptopHD, celularHD, robotProp, adnHelice, moleculaCO2, prismaLuz, iman2Polos`…), frutas, verduras, comida mexicana y general (`tacoHD, tamalHD, panConcha, eloteHD, chileHD`…), objetos, animales y naturaleza. Muchos se animan con `t`.
+- **13 vehículos** (`compartido/vehiculos.js`; hoja `v4_vehiculos.png`): `carrito, convertible, avioneta, cohete, ovni, submarino, globo, helicoptero, velero, patineta, scooter, tren, jetpack`. `enVehiculo(t, tipo, gestos)` dibuja el vehículo con el gato montado (sigue gesticulando). `viaje(t, [[t0,x,y,escala],[t1,x,y,escala]], tipo, gestos)` lo cruza por la pantalla, lo voltea según la dirección y lo inclina. Mientras el gato va en vehículo, no dibujes `gatoVivo` (ver `_demo_v4`).
+- **Efectos** (`compartido/kit_v4.js`; hoja `v4_efectos.jpg`): clima y partículas `lluvia, nevada, confeti, hojasCaen, burbujasSuben, corazonesFlotan, polvoMagico, humoPuff`; énfasis `lineasVelocidad, ondaExpansiva, onomatopeya('¡ZAS!'), resaltar, subrayar, flechaAnimada, estrellasMareo, chispaElectrica, flashPantalla, vinetaColor, rayosFondo`; datos `temporizador, barrasComparar, pantallaDividida (VS), lupaZoom, contadorGrande`; transiciones `irisCierre, persiana, zoomGiro, cortinaDiagonal` (dibújalas al final, encima de todo).
+- **10 propuestas de estilo** para un posible gato nuevo (`personaje/propuestas_v4.mjs`; hoja `personaje/out/v4_propuestas_estilo.png`): bolita chibi, anime, plano geométrico, acuarela, pixel art, peluche tejido, caricatura retro, línea continua, plastilina 3D y semirealista. Son solo propuestas: el gato oficial no cambia hasta que Señor Alex elija.
+- Comprobación de nombres: antes de agregar funciones compartidas, revisa que no choquen con nombres declarados en `episodios/*/` (por ejemplo, `iris` ya existía en `episodio.js`; la transición nueva se llama `irisCierre`).
+
 ## Flujo de cada episodio
 1. **Tema y datos.** Verifica cada dato con fuentes (web) antes de escribir. Nada de consejos de tratamiento. Si una cifra varía entre fuentes, usa una formulación prudente.
 2. **Guion para ElevenLabs** (`guiones/epNN_..._eleven_v3_v4.txt`): **solo la versión v3/v4** con etiquetas de expresión en inglés (`[excited]`, `[curious]`, `[serious]`, `[playful]`, `[laughs]`, `[whispers]`, `[short pause]`, `[pause]`). Números escritos con letra. Unas 200–220 palabras (la voz va a unas 2.35–2.55 palabras/s: 220 palabras dieron 94 s en el ep14). **Pasarse unos segundos de 90 s no importa** (lo confirmó Señor Alex); lo importante es que todo quede bien sincronizado con el audio real.
@@ -97,12 +107,12 @@ Plantilla corta (30–45 s): `episodios/_plantilla_dato_rapido/`. Demo de todo: 
 ## Estructura
 ```
 lib/chrome.mjs           localiza puppeteer-core y Chrome (o la variable de entorno CHROME_PATH)
-herramientas/            analizar_audio.mjs, subtitulos.mjs, render_ep.mjs, catalogo.mjs
+herramientas/            analizar_audio.mjs, subtitulos.mjs, render_ep.mjs, catalogo.mjs, catalogo_v4.mjs
 lib/audio.mjs            lectura del MP3 (amplitud por cuadro y pausas)
 compartido/sfx/          efectos de sonido .wav (sí se versionan)
 episodios/_plantilla/    plantilla del kit v3 (y _plantilla_dato_rapido/ para 30–45 s)
-personaje/               gato.mjs, hojas.mjs (propuestas y emociones), vestuario.mjs, perfil.mjs, out/
-compartido/              base.js, escenarios.js, utileria.js, utileria_hd.js, episodio.js, kit_v3.js, bg.png, grain.png, muestras/
+personaje/               gato.mjs (incluye TRAJES2), hojas.mjs (propuestas y emociones), propuestas_v4.mjs (10 estilos), vestuario.mjs, perfil.mjs, out/
+compartido/              base.js, escenarios.js, utileria.js, utileria_hd.js, episodio.js, kit_v3.js, escenarios_v4.js, utileria_v4.js, vehiculos.js, kit_v4.js, bg.png, grain.png, muestras/
 guiones/                 guiones v3/v4 de cada episodio
 episodios/epNN_*/        epNN.js|escena.js, render.mjs, portada.mjs, amp.json, narracion.mp3, out/
 ```
