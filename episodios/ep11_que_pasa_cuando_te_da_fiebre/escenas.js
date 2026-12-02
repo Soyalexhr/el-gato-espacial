@@ -6,7 +6,7 @@ function cerebroSimple(t, brillo = 0) {
 }
 function escudo() { return `<path d="M0,-110 L90,-70 Q90,50 0,110 Q-90,50 -90,-70Z" fill="#5FA8A0" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/><path d="M-40,0 L-8,32 L46,-30" stroke="#FBF4E6" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`; }
 function barraTemp(v, max = 42, min = 35, col = '#D9645A', lab = '') { const k = cl((v - min) / (max - min));
-  return `<rect x="-40" y="-260" width="80" height="320" rx="40" fill="#FBF4E6" stroke="${INK}" stroke-width="7"/><rect x="-22" y="${(40 - 280 * k).toFixed(1)}" width="44" height="${(280 * k).toFixed(1)}" rx="20" fill="${col}"/>${big(v.toFixed(0) + ' °C', 0, 140, 60, col, 8)}${hand(lab, 0, 200, 40, '#FBF4E6')}`; }
+  return `<rect x="-40" y="-260" width="80" height="320" rx="40" fill="#FBF4E6" stroke="${INK}" stroke-width="7"/><rect x="-22" y="${(40 - 280 * k).toFixed(1)}" width="44" height="${(280 * k).toFixed(1)}" rx="20" fill="${col}"/>${big(v.toFixed(0) + ' °C', 0, 140, 60, col, 8)}${hand(lab, 0, 200, 30, '#FBF4E6')}`; }
 const dormi = t => dormitorio(t);
 
 window.EP = {

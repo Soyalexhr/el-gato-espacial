@@ -74,22 +74,31 @@ episodios/epNN_*/        epNN.js|escena.js, render.mjs, portada.mjs, amp.json, n
 - Fuentes **Archivo Black** y **Comic Relief** instaladas (son gratuitas en Google Fonts). Sin ellas, los textos cambian de aspecto.
 - Rendimiento medido en la nube: unos 150–200 ms por cuadro; 1 worker (`--workers=1`) fue lo más estable.
 
-## Episodios publicados
+## Episodios producidos
 | # | Serie | Tema | Duración |
 |---|---|---|---|
-| 1 | ¿Verdad o mentira? | 10 % del cerebro (mentira), tronarse los dedos (mentira), el frío enferma (a medias) | 85.1 s |
-| 2 | Misión: dentro del cuerpo | Qué pasa cuando te cortas (4 sistemas de emergencia) | 80.5 s |
-| 3 | Misión: espacio | Qué te pasa en el espacio sin traje (caso Jim LeBlanc, NASA 1966) | 82.7 s |
+| 1 | ¿Verdad o mentira? | 10 % del cerebro, tronarse los dedos, el frío enferma | 85.1 s |
+| 2 | Misión: dentro del cuerpo | Qué pasa cuando te cortas | 80.5 s |
+| 3 | Misión: espacio | El espacio sin traje (Jim LeBlanc, 1966) | 82.7 s |
+| 4 | Misión: animales | ¿Por qué los gatos caen de pie? | 79.2 s |
+| 5 | Misión: espacio | En Venus un día dura más que un año | 74.7 s |
+| 6 | Misión: dentro del cuerpo | ¿Por qué nos da hipo? | 80.2 s |
+| 7 | ¿Verdad o mentira? | Edición animales (peces, avestruz, pulpo) | 84.5 s |
+| 8 | Dato rápido | Más alto en la mañana | 33.6 s |
+| 9 | Misión: animales | ¿Por qué ronronean los gatos? | 73.2 s |
+| 10 | Misión: espacio | ¿A qué huele el espacio? | 68.4 s |
+| 11 | Misión: dentro del cuerpo | ¿Qué pasa cuando te da fiebre? | 71.8 s |
+| 12 | Misión: espacio | Cielo azul y atardecer azul en Marte | 70.8 s |
+| 13 | Misión: dentro del cuerpo | ¿Qué pasa si no duermes? | 65.4 s |
 
-Los MP4 finales no van en esta carpeta, porque pesan unos 60 MB cada uno: Señor Alex ya los tiene. Se pueden regenerar con `render.mjs --video`.
-
-## Guiones listos para producir
-Los episodios 4 a 13 ya tienen guion verificado en `guiones/` (índice con serie, escenario, traje y hashtags: `guiones/00_INDICE_GUIONES_EP04-EP13.md`). Falta que Señor Alex genere los audios en ElevenLabs.
+Los MP4 finales no van en el repositorio (unos 60 MB cada uno): Señor Alex ya los tiene. Se regeneran desde la carpeta del episodio con su `narracion.mp3`.
+- Episodios 1–3: `node render.mjs --video` (render propio de cada uno).
+- **Episodios 4+:** `node ../../herramientas/render_ep.mjs --video` (también `--stills=` y `--portada`). Usan `compartido/episodio.js` y un `escenas.js` por episodio que define `window.EP` y `window.portada`. Para un episodio nuevo, copia el `escenas.js` del que más se parezca.
 
 ## Ideas pendientes
 - Verdad o mentira: el chicle se queda 7 años (mentira), rasurarse engrosa el vello (mentira), los bebés tienen más huesos (verdad). También: sangre azul, leer con poca luz.
-- Dentro del cuerpo: fiebre, hipo, estornudos.
-- Espacio: astronautas que crecen, el día de Venus es más largo que su año, a qué huele el espacio, atardeceres azules en Marte, ¿Verdad o mentira? espacial.
+- Dentro del cuerpo: estornudos, bostezos, sueños.
+- Espacio: agujeros negros, auroras, ¿Verdad o mentira? espacial.
 - Formato corto «Dato rápido del Gato» (20–30 s) para llegar a unos 3 videos por semana.
 
 ## Limitaciones conocidas
