@@ -34,6 +34,7 @@ Canal de TikTok **@el_gatoespacial**: videos verticales de 60 a 90 s donde un ga
   - Espacio: `cometa(t, r)`, `asteroide(semilla, r, t)`, `galaxia(t, r)`, `nebulosa(t, r)`, `estrellaHD(t, r, col)`, `telescopio(ang)`, `roverMarte(t)`, `constelacion(k, t)` (las líneas se dibujan con k de 0 a 1; por defecto, la Osa Mayor).
   - Cuerpo: `corazonHD(t, lpm)` (late), `pulmonesHD(t, periodo)` (respira, con bronquios), `cerebroHD(t, foco, colores)` (lóbulos; `foco` = frontal, parietal, occipital, temporal, cerebelo o tronco, y el resto se pone gris), `ojoHD(t, mirada, pupila, color)`, `ojoCorte(t, luz)`, `rinon()`, `higado()`, `digestivo(t)` (un bocado recorre el tubo), `craneo()`, `esqueleto(t)`, `neurona(t)` (señal que viaja), `musculo(c)` (0 relajado → 1 contraído), `pielCapas(t)`, `oidoHD(t)` (ondas de sonido), `dienteCorte(caries)`, `vasoSanguineo(t, w)` (los glóbulos fluyen), `virusProp(t, r)`, `anticuerpo()`, `celulaHD(t)`, `siluetaHumana(t, foco)` (órganos en su lugar; foco = cerebro, pulmones, corazon, higado, estomago, intestinos, rinones o vejiga).
   - Ciencia: `atomo(t, n)`, `moleculaAgua(t)`, `prismaHD(t)`, `ondaHD(t, 'luz'|'sonido', w, col)`.
+  - Agujero negro (ep14): `agujeroNegroHD(t, r, { disco, luz, horizonte, tilt })` (disco que gira y se curva por encima; `luz` = rayos que caen; `horizonte` = borde marcado), `maniqui(t, estira, rojo, mareado)` (maniquí de prueba: 0→1 se estira como espagueti y se pone rojo), `mallaEspacio(t, prof)` (espacio-tiempo que se hunde), `espagueti(t)` y `ciudadProp(w)`.
   - **`rotulo(t, a, b, x0, y0, x1, y1, 'TEXTO', color, tamaño)`**: línea que señala una parte en (x0,y0) y escribe el nombre en (x1,y1), en coordenadas de pantalla; el texto nunca se sale del cuadro.
   - Catálogo: `compartido/muestras/00_hd_planetas.png`, `00_hd_espacio.png`, `00_hd_cuerpo.png`, `00_hd_cuerpo_ciencia.png` y dos ejemplos a tamaño real (`00_hd_ejemplo_cuerpo.png`, `00_hd_ejemplo_espacio.png`). `node herramientas/catalogo.mjs --solo-hd` regenera solo estas hojas.
 - Para usarlos en un episodio, carga en el HTML de `render.mjs`, en este orden: `gato.mjs` (sin export) → `base.js` → `escenarios.js` → `utileria.js` → `epNN.js`.
@@ -115,6 +116,7 @@ episodios/epNN_*/        epNN.js|escena.js, render.mjs, portada.mjs, amp.json, n
 | 11 | Misión: dentro del cuerpo | ¿Qué pasa cuando te da fiebre? | 71.8 s |
 | 12 | Misión: espacio | Cielo azul y atardecer azul en Marte | 70.8 s |
 | 13 | Misión: dentro del cuerpo | ¿Qué pasa si no duermes? | 65.4 s |
+| 14 | Misión: espacio | ¿Qué pasa si caes en un agujero negro? | en preparación: guion y escenas listos, falta el audio |
 
 Los MP4 finales no van en el repositorio (unos 60 MB cada uno): Señor Alex ya los tiene. Se regeneran desde la carpeta del episodio con su `narracion.mp3`.
 - Episodios 1–3: `node render.mjs --video` (render propio de cada uno).

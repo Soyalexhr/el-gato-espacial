@@ -484,3 +484,71 @@ function ondaHD(t = 0, tipo = 'luz', w = 700, col = '#F2C14E') {
   let p = ''; for (let x = -w / 2; x <= w / 2; x += 8) p += `${p ? 'L' : 'M'}${x},${_f(Math.sin(x * .025 - t * 5) * 90)}`;
   return _tubo(p, 14, col) + `<path d="M${-w / 2},0 L${w / 2},0" stroke="#CFD3EA" stroke-width="4" stroke-dasharray="10 12" opacity=".6"/>`;
 }
+
+// ---------- Ep14 · Agujero negro ----------
+const _hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const _mixCol = (a, b, k) => '#' + _hex(a).map((v, i) => Math.round(v + (_hex(b)[i] - v) * cl(k)).toString(16).padStart(2, '0')).join('');
+// agujeroNegroHD(t, r, { disco, luz, horizonte, tilt }): sombra, anillo de fotones, disco que gira (parte de atrás curvada
+// por encima, como en las simulaciones de la NASA) y, opcionales, rayos de luz que caen y el horizonte marcado.
+function agujeroNegroHD(t = 0, r = 140, o = {}) {
+  const disco = o.disco !== false, tilt = o.tilt ?? -8, idB = _uid('ab'), idF = _uid('af');
+  const C = ['#FBF4E6', '#F7E3A8', '#F2C14E', '#E9914F', '#D9645A', '#B5504A'];
+  const anillos = () => C.map((c, i) => { const k = 1.32 + i * .25, rx = r * k * 1.04, ry = r * k * .22;
+    return `<ellipse rx="${_f(rx)}" ry="${_f(ry)}" fill="none" stroke="${c}" stroke-width="${_f(r * .23)}" opacity="${(1 - i * .08).toFixed(2)}"/>`
+      + `<ellipse rx="${_f(rx)}" ry="${_f(ry)}" fill="none" stroke="#FBF4E6" stroke-width="${_f(r * .05)}" stroke-dasharray="${_f(r * .7)} ${_f(r * .5)}" stroke-dashoffset="${_f(-t * r * (2.4 - i * .3))}" opacity=".45"/>`; }).join('')
+    + `<ellipse rx="${_f(r * 2.72)}" ry="${_f(r * .6)}" fill="none" stroke="${INK}" stroke-width="${_f(r * .03)}" opacity=".6"/>`;
+  let s = `<circle r="${_f(r * 3.3)}" fill="url(#glow)" opacity="${disco ? .6 : .25}"/>`
+    + `<clipPath id="${idB}"><rect x="${-r * 4}" y="${-r * 4}" width="${r * 8}" height="${r * 4}"/></clipPath><clipPath id="${idF}"><rect x="${-r * 4}" y="0" width="${r * 8}" height="${r * 4}"/></clipPath>`;
+  if (disco) s += `<g transform="rotate(${tilt})"><g clip-path="url(#${idB})">${anillos()}</g></g>`
+    + [[1.24, .2, '#F7E3A8'], [1.42, .15, '#F2C14E'], [1.58, .1, '#E9914F']].map(([k, w, c]) => `<path d="M${_f(-r * k)},0 A${_f(r * k)},${_f(r * k)} 0 0,1 ${_f(r * k)},0" transform="rotate(${tilt})" stroke="${c}" stroke-width="${_f(r * w)}" fill="none" stroke-linecap="round"/>`).join('')
+    + `<path d="M${_f(-r * 1.16)},0 A${_f(r * 1.16)},${_f(r * 1.16)} 0 0,0 ${_f(r * 1.16)},0" transform="rotate(${tilt})" stroke="#F7E3A8" stroke-width="${_f(r * .06)}" fill="none" opacity=".85"/>`;
+  if (o.luz) for (const [y0, d] of [[-.9, 0], [-.35, .33], [.4, .66]]) { const k = ((t * .7 + d) % 1);
+    s += `<path d="M${_f(-r * 6)},${_f(r * y0)} Q${_f(-r * 2)},${_f(r * y0 * .9)} ${_f(-r * .7)},${_f(r * y0 * .25)}" stroke="#F2C14E" stroke-width="${_f(r * .07)}" fill="none" stroke-linecap="round" stroke-dasharray="${_f(r * .6)} ${_f(r * .35)}" stroke-dashoffset="${_f(-k * r * .95 * 6)}"/>`; }
+  s += `<circle r="${_f(r * 1.06)}" fill="none" stroke="#FBF4E6" stroke-width="${_f(r * .045)}" opacity=".9"/><circle r="${r}" fill="#14132A" stroke="${INK}" stroke-width="${_f(r * .04)}"/>`;
+  if (o.horizonte) s += `<circle r="${_f(r * .99)}" fill="none" stroke="#9EC9F0" stroke-width="${_f(r * .05)}" stroke-dasharray="${_f(r * .18)} ${_f(r * .12)}" stroke-dashoffset="${_f(-t * r * .4)}"/>`;
+  if (disco) s += `<g transform="rotate(${tilt})"><g clip-path="url(#${idF})">${anillos()}</g></g>`;
+  return s;
+}
+// Maniquí de prueba (para todo lo peligroso: nunca el gato). estira 0→1 = espaguetificación; rojo 0→1 = corrimiento al rojo.
+function maniqui(t = 0, estira = 0, rojo = 0, mareado = false) {
+  const base = _mixCol('#EDE3D0', '#C9503F', rojo), ama = _mixCol('#F2C14E', '#B8483A', rojo), e = cl(estira), sx = 1 - .55 * e, sy = 1 + 2.3 * e, sk = Math.sin(t * 7) * 6 * e;
+  const ojos = mareado || e > .45 ? [-28, 28].map(x => `<path d="M${x},-118 m-12,0 a12,12 0 1,1 12,12 a7,7 0 1,1 -7,-7" stroke="${INK}" stroke-width="5" fill="none" transform="rotate(${_f(t * 300)} ${x} -118)"/>`).join('')
+    : `<circle cx="-28" cy="-118" r="9" fill="${INK}"/><circle cx="28" cy="-118" r="9" fill="${INK}"/>`;
+  const boca = e > .2 ? `<ellipse cx="0" cy="-84" rx="12" ry="${_f(8 + 6 * e)}" fill="${INK}"/>` : `<path d="M-14,-88 Q0,-78 14,-88" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  let lineas = ''; if (e > .15) for (const x of [-150, -125, 125, 150]) lineas += `<path d="M${x},${_f(-160 * sy)} L${x},${_f(160 * sy)}" stroke="#FBF4E6" stroke-width="6" stroke-linecap="round" stroke-dasharray="30 26" stroke-dashoffset="${_f(t * 160)}" opacity="${(e * .8).toFixed(2)}"/>`;
+  return lineas + `<g transform="skewX(${_f(sk)}) scale(${_f(sx)},${_f(sy)})">
+    <rect x="-82" y="60" width="56" height="90" rx="26" fill="${base}" stroke="${INK}" stroke-width="6"/><rect x="26" y="60" width="56" height="90" rx="26" fill="${base}" stroke="${INK}" stroke-width="6"/>
+    <rect x="-150" y="-40" width="70" height="44" rx="22" fill="${base}" stroke="${INK}" stroke-width="6" transform="rotate(-20 -115 -18)"/><rect x="80" y="-40" width="70" height="44" rx="22" fill="${base}" stroke="${INK}" stroke-width="6" transform="rotate(20 115 -18)"/>
+    <rect x="-95" y="-60" width="190" height="150" rx="60" fill="${base}" stroke="${INK}" stroke-width="6"/>
+    <circle cx="0" cy="12" r="30" fill="${ama}" stroke="${INK}" stroke-width="5"/><path d="M0,-18 L0,42 M-30,12 L30,12" stroke="${INK}" stroke-width="5"/><path d="M0,-18 A30,30 0 0,1 30,12 L0,12Z M0,42 A30,30 0 0,1 -30,12 L0,12Z" fill="${INK}"/>
+    <circle cx="0" cy="-112" r="70" fill="${base}" stroke="${INK}" stroke-width="6"/>${ojos}${boca}</g>`;
+}
+// Malla del espacio-tiempo que se hunde (prof 0 = plana → 1 = embudo profundo)
+function mallaEspacio(t = 0, prof = 1, w = 900, h = 560, col = '#5F9FE0') {
+  const N = 14, P = (u, v) => { const d = Math.hypot(u, v * 1.4); let z = 1.25 * Math.tanh(Math.max(0, prof * .42 / (d + .16) - prof * .3) / 1.25); z += .015 * Math.sin(t * 3 - d * 10) * prof;
+    return [u * w / 2 * (1 - .18 * v), v * h * .3 + Math.max(0, z) * h * .55]; };
+  let s = '';
+  for (let i = 0; i <= N; i++) { const a = -1 + 2 * i / N; let p1 = '', p2 = '';
+    for (let j = 0; j <= 40; j++) { const b = -1 + 2 * j / 40, [x1, y1] = P(b, a), [x2, y2] = P(a, b); p1 += `${j ? 'L' : 'M'}${_f(x1)},${_f(y1)}`; p2 += `${j ? 'L' : 'M'}${_f(x2)},${_f(y2)}`; }
+    s += `<path d="${p1}" stroke="${col}" stroke-width="3.5" fill="none" opacity=".85"/><path d="${p2}" stroke="${col}" stroke-width="3.5" fill="none" opacity=".85"/>`; }
+  const [cx, cy] = P(0, 0); return s + (prof > .2 ? `<circle cx="${_f(cx)}" cy="${_f(cy)}" r="${_f(20 + 30 * prof)}" fill="#14132A" stroke="#FBF4E6" stroke-width="4"/>` : '');
+}
+// Plato de espagueti (para el chiste de la espaguetificación)
+function espagueti(t = 0) {
+  const id = _uid('es'), mont = 'M-150,10 C-150,-70 -80,-95 0,-95 C80,-95 150,-70 150,10 Z';
+  let fid = ''; for (let i = 0; i < 9; i++) { const y = -85 + i * 12; fid += `<path d="M-160,${y} q20,-14 40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0" stroke="${i % 2 ? '#E9B77A' : '#F7D9A4'}" stroke-width="7" fill="none"/>`; }
+  return `<ellipse cx="0" cy="20" rx="210" ry="60" fill="#E6E9F4" stroke="${INK}" stroke-width="7"/><ellipse cx="0" cy="14" rx="160" ry="40" fill="#D8DCEA"/>`
+    + `<clipPath id="${id}"><path d="${mont}"/></clipPath><path d="${mont}" fill="#F2C98A"/><g clip-path="url(#${id})">${fid}</g><path d="${mont}" fill="none" stroke="${INK}" stroke-width="6"/>`
+    + `<path d="M-150,5 q-15,25 5,40 M140,0 q25,20 5,45" stroke="#F2C98A" stroke-width="8" fill="none" stroke-linecap="round"/>`
+    + `<path d="M-70,-62 C-50,-100 50,-100 70,-62 C40,-44 -40,-44 -70,-62Z" fill="#D9645A" stroke="${INK}" stroke-width="5"/><circle cx="-20" cy="-70" r="9" fill="#B5483F"/><circle cx="25" cy="-62" r="7" fill="#B5483F"/><ellipse cx="20" cy="-88" rx="22" ry="10" fill="#7CC26A" stroke="${INK}" stroke-width="4" transform="rotate(-20 20 -88)"/>`
+    + `<g transform="translate(150,-60) rotate(${_f(25 + Math.sin(t * 3) * 4)})"><rect x="-8" y="-20" width="16" height="170" rx="8" fill="#B3ABB0" stroke="${INK}" stroke-width="5"/><path d="M-22,-20 L-22,-80 M-8,-20 L-8,-85 M8,-20 L8,-85 M22,-20 L22,-80" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M-22,-20 L-22,-80 M-8,-20 L-8,-85 M8,-20 L8,-85 M22,-20 L22,-80" stroke="#B3ABB0" stroke-width="6" stroke-linecap="round"/><path d="M-26,-20 L26,-20" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><path d="M-26,-20 L26,-20" stroke="#B3ABB0" stroke-width="8" stroke-linecap="round"/></g>`;
+}
+// Silueta de ciudad (para comparar tamaños: "del tamaño de una ciudad")
+function ciudadProp(w = 520) {
+  const R = rnd(44); let s = '', x = -w / 2;
+  while (x < w / 2 - 20) { const bw = 40 + R() * 40, bh = 80 + R() * 200, c = ['#5E86C9', '#8E8494', '#6B5A6E', '#4F8FD6'][Math.floor(R() * 4)];
+    s += `<rect x="${_f(x)}" y="${_f(-bh)}" width="${_f(bw)}" height="${_f(bh)}" fill="${c}" stroke="${INK}" stroke-width="5"/>`;
+    for (let yy = -bh + 18; yy < -14; yy += 28) for (let xx = x + 10; xx < x + bw - 14; xx += 20) s += `<rect x="${_f(xx)}" y="${_f(yy)}" width="9" height="12" fill="#F7E3A8" opacity="${(.4 + .6 * R()).toFixed(2)}"/>`;
+    x += bw + 6; }
+  return s + `<path d="M${-w / 2 - 20},0 L${w / 2 + 20},0" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`;
+}

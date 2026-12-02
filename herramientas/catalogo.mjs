@@ -71,9 +71,11 @@ window.hojaPlanetas = () => hojaHD('PLANETAS HD', 1300, [
   [planetaHD('sol', 150, 1), 'sol'], [planetaHD('mercurio', 150, 1), 'mercurio'], [planetaHD('venus', 150, 1), 'venus'], [planetaHD('tierra', 150, 1), 'tierra (gira con t)'],
   [planetaHD('luna', 150, 1), 'luna'], [planetaHD('marte', 150, 1), 'marte'], [planetaHD('jupiter', 150, 1), 'júpiter'], [planetaHD('saturno', 110, 1), 'saturno'],
   [planetaHD('urano', 130, 1), 'urano'], [planetaHD('neptuno', 150, 1), 'neptuno'], [planetaHD('pluton', 150, 1), 'plutón'], [lunaFase(.2, 150, 1), 'lunaFase(.2)'] ], 4, 480, 390, 260);
-window.hojaEspacio = () => hojaHD('ESPACIO HD', 1080, [
+window.hojaEspacio = () => hojaHD('ESPACIO HD', 1700, [
   [cometa(1, 40), 'cometa'], [asteroide(2, 90, 1), 'asteroide'], [galaxia(1, 220), 'galaxia'], [nebulosa(1, 220), 'nebulosa'],
-  [estrellaHD(1), 'estrellaHD'], [telescopio(), 'telescopio'], [roverMarte(1), 'roverMarte'], [constelacion(1, 1), 'constelacion (Osa Mayor)'] ], 4, 480, 440, 300);
+  [estrellaHD(1), 'estrellaHD'], [telescopio(), 'telescopio'], [roverMarte(1), 'roverMarte'], [constelacion(1, 1), 'constelacion (Osa Mayor)'],
+  [agujeroNegroHD(1, 140), 'agujeroNegroHD'], [agujeroNegroHD(1, 140, { luz: true, horizonte: true }), 'con luz y horizonte'], [mallaEspacio(1, 1), 'mallaEspacio'], [maniqui(1, 0, 0), 'maniqui'],
+  [maniqui(1, .7, 0), 'maniqui estirado'], [maniqui(1, 0, .8), 'maniqui rojo'], [espagueti(1), 'espagueti'], [ciudadProp(), 'ciudadProp'] ], 4, 480, 370, 290);
 window.hojaCuerpo = () => hojaHD('CUERPO HUMANO HD', 1400, [
   [corazonHD(.06), 'corazonHD (late)'], [pulmonesHD(2), 'pulmonesHD (respira)'], [cerebroHD(1), 'cerebroHD (lóbulos)'], [cerebroHD(1, 'frontal'), 'cerebroHD foco frontal'], [ojoHD(1, .2, .4), 'ojoHD'], [ojoCorte(1), 'ojoCorte (luz)'],
   [rinon(), 'riñón'], [higado(), 'hígado + vesícula'], [digestivo(1), 'digestivo (bocado)'], [craneo(), 'cráneo'], [esqueleto(1), 'esqueleto'], [neurona(1), 'neurona (señal)'],
@@ -101,7 +103,7 @@ const shot = async (w, h, js, out) => { await p.setViewport({ width: w, height: 
   await p.evaluate((w, h, js) => { const s = document.getElementById('s'); s.setAttribute('width', w); s.setAttribute('height', h); s.innerHTML = eval(js); window.ajustar(); }, w, h, js);
   await p.screenshot({ path: out }); console.log('ok', out); };
 await shot(1920, 1300, 'hojaPlanetas()', 'compartido/muestras/00_hd_planetas.png');
-await shot(1920, 1080, 'hojaEspacio()', 'compartido/muestras/00_hd_espacio.png');
+await shot(1920, 1700, 'hojaEspacio()', 'compartido/muestras/00_hd_espacio.png');
 await shot(1920, 1400, 'hojaCuerpo()', 'compartido/muestras/00_hd_cuerpo.png');
 await shot(1920, 1100, 'hojaCuerpo2()', 'compartido/muestras/00_hd_cuerpo_ciencia.png');
 await shot(1080, 1920, 'ejemploCuerpo()', 'compartido/muestras/00_hd_ejemplo_cuerpo.png');
