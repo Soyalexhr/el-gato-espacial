@@ -11,3 +11,4 @@ episodios/*/out/tmp_*
 episodios/*/out/still_*
 episodios/*/out/lista.txt
 *.log
+.en_cola_hecho
