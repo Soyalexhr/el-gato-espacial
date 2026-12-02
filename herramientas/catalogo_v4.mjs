@@ -1,17 +1,16 @@
-// Catálogo del kit v4: escenarios, utilería, vehículos, trajes, efectos y propuestas de estilo.
-// Uso (desde la raíz):  node herramientas/catalogo_v4.mjs [--solo=escenarios,utileria,trajes,vehiculos,efectos,propuestas] [--t=3]
+// Catálogo del kit v4: escenarios, utilería, vehículos, trajes y efectos.
+// Uso (desde la raíz):  node herramientas/catalogo_v4.mjs [--solo=escenarios,utileria,trajes,vehiculos,efectos] [--t=3]
 // Sale en compartido/muestras/v4_*.png y personaje/out/v4_*.png. Si algo falla, imprime el error y el nombre de la pieza.
 import { readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { puppeteer, launchOpts } from '../lib/chrome.mjs';
 const arg = (k, d) => (process.argv.find(a => a.startsWith('--' + k + '=')) || '').split('=')[1] || d;
-const solo = arg('solo', 'escenarios,utileria,trajes,vehiculos,efectos,propuestas').split(',');
+const solo = arg('solo', 'escenarios,utileria,trajes,vehiculos,efectos').split(',');
 const T = +arg('t', 3);
 const gato = readFileSync('personaje/gato.mjs', 'utf8').replace(/^export /gm, '');
 const LIBS = ['base.js', 'escenarios.js', 'utileria.js', 'utileria_hd.js', 'episodio.js', 'kit_v3.js', 'escenarios_v4.js', 'utileria_v4.js', 'vehiculos.js', 'kit_v4.js'];
 const libs = LIBS.filter(f => existsSync('compartido/' + f)).map(f => readFileSync('compartido/' + f, 'utf8')).join('\n');
-const props = existsSync('personaje/propuestas_v4.mjs') ? readFileSync('personaje/propuestas_v4.mjs', 'utf8').replace(/^export /gm, '') : '';
 mkdirSync('compartido/muestras', { recursive: true }); mkdirSync('personaje/out', { recursive: true });
-const html = `<html><body style="margin:0"><svg id="s" xmlns="http://www.w3.org/2000/svg"></svg><script>window.AMP=[];window.SUBS=[];</script><script>${gato}</script><script>${libs}</script><script>${props}</script><script>
+const html = `<html><body style="margin:0"><svg id="s" xmlns="http://www.w3.org/2000/svg"></svg><script>window.AMP=[];window.SUBS=[];</script><script>${gato}</script><script>${libs}</script><script>
 const lbl = (x, y, t, size = 30, col = '#FBF4E6') => hand(t, x, y, size, col);
 const tituloHoja = (w, txt) => big(txt, w / 2, 86, 60, '#F2C14E', 10);
 // Hoja de escenarios: 10 por hoja (5 x 2), cada uno con el gato parado para ver escala y suelo
@@ -68,9 +67,6 @@ if (solo.includes('trajes') && await p.evaluate(() => typeof TRAJES_V4 !== 'unde
   await p.evaluate(() => { window.COL_LBL = '#3B3240'; });
   await hojaCeldas(`hojaCeldas('TRAJES NUEVOS DEL GATO (' + TRAJES_V4.length + ')', TRAJES_V4.map(([look, n, o], i) => [cat({ look, fur: 'orange', filter: 'wob' + (1 + i % 4), ...o }), n]), 5, 384, 470, 1920, '#EEE7D7')`, 'personaje/out/v4_trajes.png');
   await p.evaluate(() => { window.COL_LBL = '#FBF4E6'; });
-}
-if (solo.includes('propuestas') && props) {
-  await shot(1920, 2300, `hojaPropuestas()`, 'personaje/out/v4_propuestas_estilo.png');
 }
 await b.close();
 process.exit(fallo ? 1 : 0);
