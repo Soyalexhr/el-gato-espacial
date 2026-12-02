@@ -164,3 +164,38 @@ function consultorio(t) {
   s += `<rect x="740" y="1060" width="260" height="180" rx="16" fill="#2E3250" stroke="${INK}" stroke-width="7"/><path d="${p}" stroke="#7CC26A" stroke-width="6" fill="none"/>`;
   return s;
 }
+
+// ---- Ep15 · Cielos con aurora (noche polar y desierto de México) ----
+// cortina de aurora: rayos verticales que ondulan; abajo un color y arriba otro
+function _cortinaAurora(t, yBase, h, colBajo, colAlto, seed = 1, amp = 60, op = 1) {
+  let s = ''; const ph = seed * 1.7;
+  for (let x = -20; x <= W + 20; x += 13) {
+    const y = yBase + Math.sin(x * .006 + t * .5 + ph) * amp + Math.sin(x * .017 - t * .9 + ph) * amp * .35;
+    const k = .55 + .45 * Math.sin(x * .03 + t * 1.6 + ph), hh = h * (.6 + .4 * k);
+    s += `<path d="M${x},${y.toFixed(1)} L${x},${(y - hh * .55).toFixed(1)}" stroke="${colBajo}" stroke-width="15" stroke-linecap="round" opacity="${(.55 * k * op).toFixed(2)}"/>`
+      + `<path d="M${x},${(y - hh * .5).toFixed(1)} L${x},${(y - hh).toFixed(1)}" stroke="${colAlto}" stroke-width="15" stroke-linecap="round" opacity="${(.35 * k * op).toFixed(2)}"/>`;
+  }
+  let p = ''; for (let x = -20; x <= W + 20; x += 30) p += `${p ? 'L' : 'M'}${x},${(yBase + Math.sin(x * .006 + t * .5 + ph) * amp + Math.sin(x * .017 - t * .9 + ph) * amp * .35).toFixed(1)}`;
+  return s + `<path d="${p}" stroke="#E6FBE0" stroke-width="7" fill="none" opacity="${(.5 * op).toFixed(2)}" stroke-linecap="round"/>`;
+}
+function _estrellasNoche(t, n = 70, y1 = 1100, seed = 52) {
+  const r = rnd(seed); let s = '';
+  for (let i = 0; i < n; i++) { const x = r() * W, y = r() * y1, k = .4 + .6 * (.5 + .5 * Math.sin(t * (1 + r() * 2) + i)); s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.5 + r() * 2.5).toFixed(1)}" fill="#FBF4E6" opacity="${k.toFixed(2)}"/>`; }
+  return s;
+}
+// Noche polar con aurora verde (y un toque rojo arriba)
+function polarNoche(t) {
+  let s = _bandas(['#121838', '#16204A', '#1B2A57', '#213563', '#28406E'], 0, 1300) + _estrellasNoche(t);
+  s += _cortinaAurora(t, 620, 420, '#7CE0A0', '#C9506F', 1, 70) + _cortinaAurora(t, 860, 300, '#5FD0B0', '#9B7AD9', 3, 50, .8);
+  s += _colina(1150, 160, '#C9D8EA', 2.2) + _colina(1320, 110, '#DCE6F2', 4.1) + `<rect x="-20" y="1450" width="${W + 40}" height="490" fill="#E6EEF7"/>`;
+  for (const [x, y, k] of [[170, 1310, 1], [910, 1270, .8], [790, 1330, .6]]) s += G(x, y, k, `<path d="M0,-260 L-110,0 L110,0Z" fill="#2E5A5E" stroke="${INK}" stroke-width="5"/><path d="M0,-260 L-40,-170 L40,-170Z" fill="#E6EEF7"/><path d="M0,0 L0,40" stroke="#5E4A3A" stroke-width="22"/>`);
+  return s;
+}
+// Desierto del norte de México de noche, con aurora roja y rosa (como en mayo de 2024)
+function desiertoNoche(t) {
+  let s = _bandas(['#1A1638', '#241A46', '#33204F', '#472556', '#5A2B58'], 0, 1300) + _estrellasNoche(t, 60, 900, 61);
+  s += _cortinaAurora(t, 700, 520, '#E8637A', '#B079C9', 2, 80) + _cortinaAurora(t, 900, 300, '#F2A7B5', '#C9506F', 5, 40, .7);
+  s += _colina(1080, 140, '#3E2A4A', 1.4, t, false) + _colina(1220, 120, '#4E3350', 2.7) + `<rect x="-20" y="1400" width="${W + 40}" height="540" fill="#3A2840"/>`;
+  const saguaro = (x, y, k) => G(x, y, k, `<path d="M0,0 L0,-260 M0,-120 Q-70,-120 -70,-190 L-70,-210 M0,-160 Q60,-160 60,-220 L60,-240" stroke="${INK}" stroke-width="44" fill="none" stroke-linecap="round"/><path d="M0,0 L0,-260 M0,-120 Q-70,-120 -70,-190 L-70,-210 M0,-160 Q60,-160 60,-220 L60,-240" stroke="#2C3A3A" stroke-width="34" fill="none" stroke-linecap="round"/>`);
+  return s + saguaro(150, 1420, 1.1) + saguaro(930, 1380, .8) + saguaro(760, 1300, .45);
+}

@@ -552,3 +552,69 @@ function ciudadProp(w = 520) {
     x += bw + 6; }
   return s + `<path d="M${-w / 2 - 20},0 L${w / 2 + 20},0" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`;
 }
+
+// ---------- Ep15 · Auroras ----------
+// Chorro de viento solar: partículas que viajan hacia la derecha en una franja de ancho w y alto h
+function vientoSolar(t, w = 700, h = 300, n = 26, vel = 260) {
+  const R = rnd(71); let s = '';
+  for (let i = 0; i < n; i++) { const y = (R() - .5) * h, x = ((R() * w + t * vel * (.8 + .4 * R())) % w) - w / 2;
+    s += `<circle cx="${_f(x)}" cy="${_f(y)}" r="16" fill="url(#glow)"/><circle cx="${_f(x)}" cy="${_f(y)}" r="6" fill="${i % 3 ? '#F2C14E' : '#F7E3A8'}"/>`; }
+  return s;
+}
+// Magnetosfera: la Tierra con su campo magnético; el viento solar llega por la izquierda y lo rodea.
+// k (0→1): cuántas partículas se cuelan por los polos y encienden los óvalos de aurora.
+function magnetosfera(t, R = 110, k = 0) {
+  let s = '';
+  const borde = x => x < -3.1 * R ? 0 : Math.min(4.6 * R, 3.0 * R * Math.sqrt((x + 3.1 * R) / (2.4 * R)));
+  { let up = '', dn = ''; for (let x = -3.1 * R; x <= 6 * R; x += R * .2) { up += `${up ? 'L' : 'M'}${_f(x)},${_f(-borde(x))}`; dn += `${dn ? 'L' : 'M'}${_f(x)},${_f(borde(x))}`; }
+    let fillP = up; for (let x = 6 * R; x >= -3.1 * R; x -= R * .2) fillP += `L${_f(x)},${_f(borde(x))}`;
+    s += `<path d="${fillP}Z" fill="#5F9FE0" opacity=".1"/><path d="${up}" stroke="#9EC9F0" stroke-width="5" fill="none" stroke-dasharray="14 12"/><path d="${dn}" stroke="#9EC9F0" stroke-width="5" fill="none" stroke-dasharray="14 12"/>`; }
+  for (const L of [1.7, 2.3, 3.0]) for (const sg of [-1, 1]) { let p = '';
+    for (let th = .12; th <= 3.03; th += .06) { const r = L * R * Math.sin(th) ** 2, x0 = r * Math.sin(th), y = -r * Math.cos(th), x = sg * x0 * (sg < 0 ? .78 : 1.5); p += `${p ? 'L' : 'M'}${_f(x)},${_f(y)}`; }
+    s += `<path d="${p}" stroke="#9EC9F0" stroke-width="5" fill="none" opacity=".8"/>`; }
+  const Rr = rnd(81);
+  for (let i = 0; i < 26; i++) { const y0 = (Rr() - .5) * 9 * R, ph = Rr(), x = -7 * R + ((ph * 13 + t * 2.4) % 1.3) / 1.3 * 13 * R, yy = Math.sign(y0 || 1) * Math.max(Math.abs(y0), borde(x) + 14);
+    if (Math.abs(yy) < 5.2 * R) s += `<circle cx="${_f(x)}" cy="${_f(yy)}" r="13" fill="url(#glow)"/><circle cx="${_f(x)}" cy="${_f(yy)}" r="5.5" fill="#F2C14E"/>`; }
+  if (k > 0) for (const sg of [-1, 1]) { const P0 = [-2.6 * R, sg * 2.9 * R], P1 = [-1.4 * R, sg * 1.2 * R], P2 = [-.2 * R, sg * .98 * R];
+    s += `<path d="M${_f(P0[0])},${_f(P0[1])} Q${_f(P1[0])},${_f(P1[1])} ${_f(P2[0])},${_f(P2[1])}" stroke="#F7E3A8" stroke-width="5" fill="none" stroke-dasharray="10 10" stroke-dashoffset="${_f(-t * 60)}" opacity="${(.8 * k).toFixed(2)}"/>`;
+    for (let i = 0; i < 3; i++) { const u = (t * .45 + i / 3) % 1, x = (1 - u) ** 2 * P0[0] + 2 * (1 - u) * u * P1[0] + u * u * P2[0], y = (1 - u) ** 2 * P0[1] + 2 * (1 - u) * u * P1[1] + u * u * P2[1];
+      s += `<circle cx="${_f(x)}" cy="${_f(y)}" r="${_f(26 * k)}" fill="url(#glow)"/><circle cx="${_f(x)}" cy="${_f(y)}" r="${_f(9 * k)}" fill="#F7E3A8" stroke="${INK}" stroke-width="2"/>`; } }
+  s += planetaHD('tierra', R, t * 3);
+  if (k > 0) s += [-1, 1].map(sg => auroraPolar(t, R, sg, '#7CE0A0', .45)).join('').replace(/<ellipse/g, `<ellipse opacity-k="1"`).replace(/opacity-k="1"/g, '');
+  return s;
+}
+// Óvalo de aurora para ponerlo sobre un planeta (polo norte o sur). r = radio del planeta; tam = 0.3 normal → 0.8 tormenta fuerte
+function auroraPolar(t, r = 150, polo = -1, col = '#7CE0A0', tam = .35) {
+  const cy = polo * r * Math.cos(Math.asin(cl(tam, .05, .95))) * .98, rx = r * tam, ry = r * tam * .3;
+  let s = ''; for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283 + t * .8, x = Math.cos(a) * rx, y = cy + Math.sin(a) * ry, h = r * .12 * (.6 + .4 * Math.sin(t * 5 + i * 2));
+    s += `<path d="M${_f(x)},${_f(y)} L${_f(x)},${_f(y - polo * -h)}" stroke="${col}" stroke-width="${_f(r * .035)}" stroke-linecap="round" opacity=".55"/>`; }
+  return `<ellipse cx="0" cy="${_f(cy)}" rx="${_f(rx)}" ry="${_f(ry)}" fill="none" stroke="${col}" stroke-width="${_f(r * .2)}" opacity=".25"/><ellipse cx="0" cy="${_f(cy)}" rx="${_f(rx)}" ry="${_f(ry)}" fill="none" stroke="${col}" stroke-width="${_f(r * .07)}" opacity="${(.8 + .2 * Math.sin(t * 4)).toFixed(2)}"/><ellipse cx="0" cy="${_f(cy)}" rx="${_f(rx)}" ry="${_f(ry)}" fill="none" stroke="#F2FBEF" stroke-width="${_f(r * .02)}" opacity=".8"/>` + s;
+}
+// Altura de la aurora: suelo abajo, verde (oxígeno) 100–200 km, rojo (oxígeno) arriba de 200 km, borde azul-morado (nitrógeno)
+function capasAtmosfera(t, w = 860, h = 700, fase = 1) {
+  const y0 = h / 2, yk = km => y0 - (km / 320) * h, id = _uid('ca');
+  let s = `<clipPath id="${id}"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="30"/></clipPath><g clip-path="url(#${id})"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" fill="#141A3A"/>`;
+  const R = rnd(9); for (let i = 0; i < 40; i++) s += `<circle cx="${_f((R() - .5) * w)}" cy="${_f((R() - .5) * h)}" r="2.5" fill="#FBF4E6" opacity=".6"/>`;
+  for (let x = -w / 2 + 20; x < w / 2; x += 18) { const k = .6 + .4 * Math.sin(x * .04 + t * 1.8), b = yk(100) - 10 * Math.sin(x * .02 + t);
+    if (fase >= 1) s += `<path d="M${x},${_f(b)} L${x},${_f(yk(195))}" stroke="#7CE0A0" stroke-width="13" stroke-linecap="round" opacity="${(.6 * k).toFixed(2)}"/>`;
+    if (fase >= 2) s += `<path d="M${x},${_f(yk(205))} L${x},${_f(yk(290))}" stroke="#E8637A" stroke-width="13" stroke-linecap="round" opacity="${(.45 * k).toFixed(2)}"/>`;
+    if (fase >= 3) s += `<path d="M${x},${_f(b + 4)} L${x},${_f(b - 28)}" stroke="#9B7AD9" stroke-width="13" stroke-linecap="round" opacity="${(.75 * k).toFixed(2)}"/>`; }
+  s += `<path d="M${-w / 2},${y0 - 30} Q${-w / 4},${y0 - 70} 0,${y0 - 40} T${w / 2},${y0 - 50} L${w / 2},${y0} L${-w / 2},${y0}Z" fill="#2E5A5E"/>`;
+  for (const km of [100, 200, 300]) s += `<path d="M${-w / 2 + 120},${_f(yk(km))} L${w / 2},${_f(yk(km))}" stroke="#CFD3EA" stroke-width="3" stroke-dasharray="10 12" opacity=".5"/>` + big(`${km} km`, -w / 2 + 16, yk(km) + 14, 36, '#CFD3EA', 6, 'start');
+  return s + `</g><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="30" fill="none" stroke="${INK}" stroke-width="8"/>`;
+}
+// Letrero de neón que parpadea (la comparación de la aurora)
+function letreroNeon(t, txt = 'AURORA', col = '#7CE0A0') {
+  const on = Math.sin(t * 23) > -.85 ? 1 : .35, wd = txt.length * 62 + 80;
+  return `<rect x="${-wd / 2}" y="-80" width="${wd}" height="160" rx="30" fill="#1E2242" stroke="${INK}" stroke-width="8"/><rect x="${-wd / 2 + 14}" y="-66" width="${wd - 28}" height="132" rx="22" fill="none" stroke="#5E556B" stroke-width="5"/>`
+    + `<text x="0" y="30" text-anchor="middle" font-family="Archivo Black" font-size="84" fill="none" stroke="${col}" stroke-width="20" opacity="${(.3 * on).toFixed(2)}" stroke-linejoin="round">${txt}</text>`
+    + `<text x="0" y="30" text-anchor="middle" font-family="Archivo Black" font-size="84" fill="none" stroke="${col}" stroke-width="7" opacity="${on}" stroke-linejoin="round">${txt}</text>`
+    + `<text x="0" y="30" text-anchor="middle" font-family="Archivo Black" font-size="84" fill="none" stroke="#F2FBEF" stroke-width="2.5" opacity="${on}">${txt}</text>`;
+}
+// Tormenta solar: nube de partículas que sale del Sol (k = 0 → 1 recorre la distancia d)
+function eyeccionSolar(t, k = 0, d = 600) {
+  const R = rnd(91), x = d * eo(cl(k)); let s = '';
+  for (let i = 0; i < 40; i++) { const a = (R() - .5) * 1.6, q = 40 + R() * 110 * (.4 + k), px = x + Math.cos(a) * q * .8, py = Math.sin(a) * q;
+    s += `<circle cx="${_f(px)}" cy="${_f(py)}" r="${_f(5 + 4 * R())}" fill="${i % 3 ? '#F2C14E' : '#E9914F'}" opacity="${(.9 - .3 * R()).toFixed(2)}"/>`; }
+  return `<ellipse cx="${_f(x)}" cy="0" rx="${_f(90 + 120 * k)}" ry="${_f(80 + 150 * k)}" fill="url(#glow)" opacity=".8"/>` + s;
+}
