@@ -1,0 +1,98 @@
+# El Gato Espacial: instrucciones para Claude Code
+
+Responde en español claro y directo, y llama al usuario **"Señor Alex"**. Distingue lo comprobado de lo propuesto. No afirmes renders, pruebas ni archivos sin evidencia. Trabajas en su PC con Windows.
+
+## Qué es este proyecto
+Canal de TikTok **@el_gatoespacial**: videos verticales de 60 a 90 s donde un gato astronauta explica datos y curiosidades. Empezó con medicina, pero **no es solo de medicina**: el canal abarca cualquier tema (espacio, cuerpo, ciencia, etc.).
+
+- Biografía: «🐱🚀 Gato astronauta que resuelve tus dudas / Datos y curiosidades de todo el universo 👇»
+- Voz: ElevenLabs, voz «Brian CM – Young LATAM Spanish Narrator», modelo **Eleven v4** (o v3).
+
+## Personaje (`personaje/gato.mjs`)
+- Gatito atigrado **naranja** (`#E9914F`), estilo pintado a mano: contorno de tinta `#2B2530` que "hierve" (filtros `wob1`–`wob4`, que cambian 10 veces por segundo), colores planos y nada de negro o blanco puros.
+- `cat({ look, fur:'orange', eye, mouthT, brow, arms, emoteT, steth, tilt, filter })`
+  - **look**: `astro` (traje base con casco de burbuja), `doctor` (bata, espejo frontal y estetoscopio), `cosmic` (sin traje, con pelaje de estrellas), `explorer` (salacot, chaleco y binoculares → Misión: animales), `scientist` (bata blanca, goggles y tubo de ensayo → ciencia) o `pajamas` (pijama de estrellas y gorro de dormir → sueño y noche). `steth:true` añade el estetoscopio al astronauta («misión médica»). Usa `fur:'orange'` con `doctor` y `cosmic`.
+  - **eye**: open, happy, closed, big, up, wink, star, half
+  - **mouthT**: w, open, o, flat, sad, smirk, wavy, tongue
+  - **brow**: angry, sad, raised, skeptic
+  - **arms**: down, up, chin, wave, hips, shrug
+  - **emoteT**: sparkles, idea, question, exclaim, dots, sweat, hearts, zzz, check, cross, half
+- Siempre es el **mismo gato naranja**; solo cambia el traje según el tema. El gato gris azulado del diseño B queda reservado como posible personaje secundario.
+- Para demostraciones peligrosas se usa un **maniquí de prueba**, nunca el gato sufriendo (ver `dummy()` en el episodio 3).
+
+## Series
+- **¿Verdad o mentira?**: 3 mitos por episodio, con sellos ¡MENTIRA! / ¡VERDAD! / ¡A MEDIAS!. Mezclar las respuestas para que no sea predecible.
+- **Misión: dentro del cuerpo**: cómo funciona el cuerpo. Fondo rojo con transición circular para "entrar".
+- **Misión: espacio**: datos del espacio. Traje de astronauta.
+- Cierre fijo: «¿Qué otra misión quieres ver? Déjalo en los comentarios. ¡Miau y fuera!» con el gato saliendo volando.
+
+## Escenarios y utilería listos (`compartido/`)
+- `escenarios.js` tiene fondos de 1080x1920 que son funciones del tiempo: `selva(t)`, `oceano(t)`, `dormitorio(t)`, `marte(t, atardecer0a1)`, `venus(t)` y `cieloTierra(t, atardecer0a1)`. El fondo espacial y el del cuerpo están en `base.js` y en `episodios/ep02.../ep02.js` (`cuerpo(t)`).
+- `utileria.js` tiene: `gatoPerfil(t,pose)`, `pez(col,t)`, `avestruz(t,cabezaEnTierra)`, `pulpo(t,corazones)`, `pulmonesDiafragma(inflado,hipo)`, `termometro(nivel)`, `termostatoCerebro(valor)`, `despertador(hora,t,sonando)`, `cama()`, `regla(marca)`, `columna(comprimida)`, `planeta('tierra'|'venus'|'marte'|'sol'|'luna', r, t)`, `filete(t)`, `nariz(t)` y `lupa()`.
+- Para usarlos en un episodio, carga en el HTML de `render.mjs`, en este orden: `gato.mjs` (sin export) → `base.js` → `escenarios.js` → `utileria.js` → `epNN.js`.
+- Catálogo visual: `node herramientas/catalogo.mjs` (desde la raíz) regenera `personaje/out/05_vestuario_completo.png`, `compartido/muestras/00_escenarios.png`, `00_utileria.png` y un escenario de muestra por fondo.
+
+| Idea | Escenario | Traje | Utilería |
+|---|---|---|---|
+| ¿Por qué los gatos caen de pie? | selva | explorer | gatoPerfil |
+| ¿Por qué ronronean? | selva o dormitorio | explorer | gatoPerfil, nariz/lupa |
+| ¿Verdad o mentira? Animales | oceano / selva | explorer | pez, avestruz, pulpo |
+| ¿Por qué nos da hipo? | cuerpo (ep02) | doctor | pulmonesDiafragma |
+| ¿Qué pasa cuando te da fiebre? | dormitorio | pajamas → doctor | termostatoCerebro, termometro |
+| ¿Qué pasa si no duermes? | dormitorio | pajamas | cama, despertador |
+| Un día en Venus dura más que un año | venus | astro | planeta(venus/sol) |
+| ¿A qué huele el espacio? | espacio (base) | astro | filete, nariz |
+| Cielo azul / atardecer azul en Marte | cieloTierra + marte | scientist → astro | planeta(sol/marte) |
+| Más alto en la mañana | dormitorio | pajamas | columna, regla |
+
+## Flujo de cada episodio
+1. **Tema y datos.** Verifica cada dato con fuentes (web) antes de escribir. Nada de consejos de tratamiento. Si una cifra varía entre fuentes, usa una formulación prudente.
+2. **Guion para ElevenLabs** (`guiones/epNN_..._eleven_v3_v4.txt`): **solo la versión v3/v4** con etiquetas de expresión en inglés (`[excited]`, `[curious]`, `[serious]`, `[playful]`, `[laughs]`, `[whispers]`, `[short pause]`, `[pause]`). Números escritos con letra. Unas 200–215 palabras para durar 80–90 s (la voz va a unas 2.55 palabras/s). Intro: «¡Hola, terrícolas! Aquí el Gato Espacial».
+3. **Audio.** Señor Alex genera el MP3 en ElevenLabs y lo pasa. Cópialo como `episodios/epNN_.../narracion.mp3`. **Los audios y los videos no se suben a Git** (`.gitignore` los excluye); se guardan en Drive u OneDrive. `amp.json` sí se versiona, así que las escenas y las portadas se pueden regenerar sin el audio, pero para el MP4 final hace falta volver a poner `narracion.mp3`.
+4. **Tiempos.** Desde la carpeta del episodio: `node ../../herramientas/analizar_audio.mjs narracion.mp3`. Escribe `amp.json` (boca sincronizada) e imprime las pausas. Asigna cada frase del guion a su tramo entre pausas.
+5. **Escenas** (`epNN.js`): copia la estructura de un episodio anterior. `STAGE` (posición y escala del gato en el tiempo), `MOOD` (emoción por tramo) y `draw(t)` como **función pura del tiempo**. El gato va al centro en la intro, las preguntas y el cierre, y abajo a la izquierda `(190,1610,.9)` durante los diagramas. Los textos clave deben quedar dentro de la zona segura de TikTok (y entre 200 y 1400, lejos del borde derecho bajo).
+6. **Revisión.** `node render.mjs --stills=t1,t2,...` en los momentos con más elementos; mira los cuadros y corrige encimados o cosas pequeñas.
+7. **Render.** `node render.mjs --video --chunks=6 --workers=1`. Sale `out/gato_espacial_epNN_....mp4` en 1080x1920, 30 fps, H.264 + AAC. Verifica con ffprobe (duración igual al audio, número de cuadros) y que se decodifique completo (`ffmpeg -v error -i X -f null -`). Revisa una tira de cuadros del MP4 final.
+8. **Portada** (`portada.mjs`, 1080x1920): etiqueta de la serie arriba, título grande y el gato. Revisa el recorte central 3:4 (y 240–1680) de la cuadrícula de TikTok.
+9. **Descripción**: máximo **5 hashtags**, siempre `#ElGatoEspacial` + el de la serie + el del tema + uno específico + `#DatosCuriosos`.
+
+## Estructura
+```
+lib/chrome.mjs           localiza puppeteer-core y Chrome (o la variable de entorno CHROME_PATH)
+herramientas/            analizar_audio.mjs, catalogo.mjs
+personaje/               gato.mjs, hojas.mjs (propuestas y emociones), vestuario.mjs, perfil.mjs, out/
+compartido/              base.js, escenarios.js, utileria.js, bg.png, grain.png, muestras/
+guiones/                 guiones v3/v4 de cada episodio
+episodios/epNN_*/        epNN.js|escena.js, render.mjs, portada.mjs, amp.json, narracion.mp3, out/
+```
+`render.mjs` y `portada.mjs` se ejecutan **desde la carpeta del episodio**.
+
+## Requisitos (Windows)
+- Node 18 o superior; `npm install` en la raíz (instala puppeteer-core).
+- Google Chrome instalado (o `CHROME_PATH`).
+- `ffmpeg` en el PATH.
+- Fuentes **Archivo Black** y **Comic Relief** instaladas (son gratuitas en Google Fonts). Sin ellas, los textos cambian de aspecto.
+- Rendimiento medido en la nube: unos 150–200 ms por cuadro; 1 worker (`--workers=1`) fue lo más estable.
+
+## Episodios publicados
+| # | Serie | Tema | Duración |
+|---|---|---|---|
+| 1 | ¿Verdad o mentira? | 10 % del cerebro (mentira), tronarse los dedos (mentira), el frío enferma (a medias) | 85.1 s |
+| 2 | Misión: dentro del cuerpo | Qué pasa cuando te cortas (4 sistemas de emergencia) | 80.5 s |
+| 3 | Misión: espacio | Qué te pasa en el espacio sin traje (caso Jim LeBlanc, NASA 1966) | 82.7 s |
+
+Los MP4 finales no van en esta carpeta, porque pesan unos 60 MB cada uno: Señor Alex ya los tiene. Se pueden regenerar con `render.mjs --video`.
+
+## Guiones listos para producir
+Los episodios 4 a 13 ya tienen guion verificado en `guiones/` (índice con serie, escenario, traje y hashtags: `guiones/00_INDICE_GUIONES_EP04-EP13.md`). Falta que Señor Alex genere los audios en ElevenLabs.
+
+## Ideas pendientes
+- Verdad o mentira: el chicle se queda 7 años (mentira), rasurarse engrosa el vello (mentira), los bebés tienen más huesos (verdad). También: sangre azul, leer con poca luz.
+- Dentro del cuerpo: fiebre, hipo, estornudos.
+- Espacio: astronautas que crecen, el día de Venus es más largo que su año, a qué huele el espacio, atardeceres azules en Marte, ¿Verdad o mentira? espacial.
+- Formato corto «Dato rápido del Gato» (20–30 s) para llegar a unos 3 videos por semana.
+
+## Limitaciones conocidas
+- El estilo imita ClaudeAnimationBase (p5.brush) con SVG y filtros, porque en la nube no había red para instalar p5.brush. Con red, se puede evaluar migrar al starter real.
+- No hay música ni efectos de sonido; la música se agrega desde TikTok.
+- `amp.json` de los episodios 1 a 3 se calculó con un salto de 533 muestras por cuadro, que acumula un desfase de unos 0.05 s al final. `analizar_audio.mjs` usa el salto exacto, así que úsalo para episodios nuevos y no hace falta rehacer los anteriores.

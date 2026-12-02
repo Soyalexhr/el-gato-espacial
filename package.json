@@ -1,0 +1,10 @@
+{
+  "name": "el-gato-espacial",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Videos de TikTok de El Gato Espacial: personaje en SVG pintado, render cuadro por cuadro con Chrome y ffmpeg",
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

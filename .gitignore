@@ -1,0 +1,13 @@
+node_modules/
+# Videos y audios: se guardan fuera del repositorio (Drive/OneDrive)
+*.mp4
+*.mp3
+*.wav
+*.webm
+*.mov
+# Temporales de render
+episodios/*/out/parte_*
+episodios/*/out/tmp_*
+episodios/*/out/still_*
+episodios/*/out/lista.txt
+*.log
