@@ -1,0 +1,5 @@
+[curious] ¡Eso es fácil! Bostezamos porque nos falta oxígeno.
+[pause]
+[confused] ¿Entonces para qué sirve?
+[pause]
+[sleepy] Aaah... perdón.

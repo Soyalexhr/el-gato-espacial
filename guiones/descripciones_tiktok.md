@@ -51,3 +51,11 @@ El 10 de mayo de 2024 el cielo de México se pintó de rojo… ¿y el culpable? 
 ## EP16 · ¿Verdad o mentira? Edición cuerpo humano
 ¿Un chicle se queda 7 años en tu estómago? ¿Los bebés tienen más huesos que tú? ¿Rasurarte hace que el vello salga más grueso? 🕵️‍♂️🦴 Juega con el Gato Espacial: ¿cuántas acertaste? 👇
 #ElGatoEspacial #VerdadOMentira #CuerpoHumano #Mitos #DatosCuriosos
+
+## EP17 · ¿Por qué bostezamos? (con Cometa) — fuentes del guion
+- Oxígeno no explica el bostezo: Provine, Tate y Geldmacher (1987), citado en Gallup (2013), *Frontiers in Neuroscience*: https://www.frontiersin.org/articles/10.3389/fnins.2012.00188/full
+- Hipótesis de enfriamiento del cerebro: Gallup, *Frontiers for Young Minds* (2017): https://kids.frontiersin.org/article/10.3389/frym.2017.00052
+- Contagio al ver, oír o leer sobre bostezos: Gallup y Gallup (2007), *Evolutionary Psychology*: https://journals.sagepub.com/doi/10.1177/147470490700500109
+- Los perros pescan bostezos humanos (72 % en el estudio): National Geographic (2008): https://www.nationalgeographic.com/science/article/dogs-catch-yawns-from-humans
+- Fetos que «pescan» el bostezo de la mamá: D'Adamo et al., *Current Biology*, reseñado por Science News: https://www.sciencenews.org/article/yawning-contagious-in-womb-fetus-muscle
+- Fuente para mostrar en pantalla: «Frontiers in Neuroscience».
