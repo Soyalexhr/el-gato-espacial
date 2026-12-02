@@ -118,7 +118,7 @@ function subtitulos(t, y) {
 }
 // ---- Barra de progreso (arriba, discreta) y contador para ¿Verdad o mentira? ----
 function progreso(t, y = 205) { const k = cl(t / (window.DUR || 60)); return `<rect x="140" y="${y}" width="800" height="14" rx="7" fill="#1E2242" fill-opacity=".55"/><rect x="140" y="${y}" width="${(800 * k).toFixed(1)}" height="14" rx="7" fill="#F2C14E"/>`; }
-function contador(t, a, b, n, total = 3) { return G(900, 400, pop(t, a, b), `<rect x="-70" y="-40" width="140" height="80" rx="40" fill="#F2C14E" stroke="${INK}" stroke-width="6"/>${big(`${n}/${total}`, 0, 18, 46, '#FBF4E6', 6)}`, 6); }
+function contador(t, a, b, n, total = 3, x = 900, y = 400) { return G(x, y, pop(t, a, b), `<rect x="-70" y="-40" width="140" height="80" rx="40" fill="#F2C14E" stroke="${INK}" stroke-width="6"/>${big(`${n}/${total}`, 0, 18, 46, '#FBF4E6', 6)}`, 6); }
 // ---- Panel oscuro detrás de diagramas (contraste sobre fondos claros) ----
 function panel(t, a, b, y0 = 420, y1 = 1150) { const p = Math.min(lin(t, a, a + .35), 1 - lin(t, b - .3, b)); return p > 0 ? `<rect x="60" y="${y0}" width="960" height="${y1 - y0}" rx="50" fill="#232848" fill-opacity="${(.86 * p).toFixed(2)}" stroke="${INK}" stroke-width="7" stroke-opacity="${p.toFixed(2)}"/>` : ''; }
 // ---- Cámara: acercamientos y paneos suaves. K = [[t, zoom, cx, cy], ...] (cx, cy = punto que queda al centro) ----

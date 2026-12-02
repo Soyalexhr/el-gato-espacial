@@ -64,6 +64,7 @@ Copia `episodios/_plantilla/` como `episodios/epNN_tema/` y rellena lo marcado c
 - **Efectos de sonido**: `EP.sfx = [[t, 'nombre', volumen], ...]` con `compartido/sfx/`: pop, whoosh, sello, ding, brillo, boing, tic, acierto, error (sintetizados, sin licencias). `render_ep.mjs` los mezcla por debajo de la voz.
 - **Vista previa rápida**: `node ../../herramientas/render_ep.mjs --hasta=15` → `out/preview.mp4` (con subtítulos y efectos) antes del render completo.
 Los ep04–13 no usan v2 y se ven igual que antes.
+- **Demo de todo el kit**: `episodios/_demo_kit/escenas.js` (30 s sin narración: trajes, escenarios, planetas, cuerpo, ciencia, ¿Verdad o mentira?, cierre). Es el mejor ejemplo para copiar. Para renderizarlo hace falta un `narracion.mp3` mudo de 30 s (`ffmpeg -f lavfi -i anullsrc=r=44100:cl=mono -t 30 narracion.mp3`); su `amp.json` y `subs.json` son de prueba. `contador()` acepta posición: `contador(t, a, b, n, 3, x, y)`.
 
 ## Flujo de cada episodio
 1. **Tema y datos.** Verifica cada dato con fuentes (web) antes de escribir. Nada de consejos de tratamiento. Si una cifra varía entre fuentes, usa una formulación prudente.
