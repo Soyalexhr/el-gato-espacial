@@ -1,0 +1,11 @@
+[excited] ¿Leer con poca luz te arruina la vista? [short pause] Hoy lo comprobamos.
+[playful] ¡Hola, terrícolas! Aquí el Gato Espacial, con un ¿Verdad o mentira? de mitos de casa.
+[curious] Primero: leer con poca luz daña tus ojos.
+[serious] ¡Mentira! Los ojos se cansan y se resecan, pero no hay pruebas de que se dañen para siempre.
+[curious] Segundo: dentro de tus venas, la sangre es azul.
+[excited] ¡Mentira! Tu sangre siempre es roja. Las venas se ven azules por cómo tu piel refleja la luz.
+[curious] Tercero: comer zanahoria te da súper vista de noche. [short pause] ¿Verdad o mentira? Comenta tu respuesta.
+[pause]
+[playful] ¡A medias! Tu cuerpo convierte la zanahoria en vitamina A, y sin esa vitamina se ve mal de noche. Pero si ya tienes suficiente, no te da súper vista.
+[excited] ¡Por mis bigotes! El mito se hizo famoso en la Segunda Guerra Mundial, para esconder que los pilotos ingleses usaban radar.
+[curious] ¿Cuántas acertaste? Déjalo en los comentarios. [excited] ¡Miau y fuera!

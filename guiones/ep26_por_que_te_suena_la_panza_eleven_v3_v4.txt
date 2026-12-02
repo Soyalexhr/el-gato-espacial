@@ -1,0 +1,7 @@
+[curious] ¿Tu panza ruge en plena clase? [short pause] Tranquilo, no siempre es hambre.
+[excited] ¡Hola, terrícolas! Aquí el Gato Espacial, en una misión dentro de tu panza.
+[curious] Ese ruido tiene un nombre rarísimo: borborigmos. Viene del griego y suena igual que el ruido.
+[serious] Tu estómago y tus intestinos son tubos con músculos que se aprietan en olas para empujar comida, líquido y aire. Ese movimiento hace el gruñido.
+[excited] ¡Por mis bigotes! Dato miau-ravilloso: unas dos horas después de que tu estómago se vacía, hace limpieza con olas fuertes.
+[playful] Y sin comida adentro, nada amortigua el sonido. ¡Por eso se oye más cuando tienes hambre!
+[curious] ¿Te ha rugido la panza en el peor momento? Cuéntalo en los comentarios. [excited] ¡Miau y fuera!

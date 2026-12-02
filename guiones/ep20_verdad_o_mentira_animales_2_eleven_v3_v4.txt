@@ -1,0 +1,10 @@
+[excited] ¿Un toro se enoja si ve el color rojo? [short pause] Prepárate, porque hoy caen mitos.
+[playful] ¡Hola, terrícolas! Aquí el Gato Espacial, con un ¿Verdad o mentira? de animales.
+[curious] Primero: los murciélagos son ciegos.
+[serious] ¡Mentira! Todos los murciélagos pueden ver. Muchos cazan de noche con ecos, pero también usan los ojos.
+[curious] Segundo: los flamencos son rosas por lo que comen.
+[excited] ¡Verdad! Nacen grises y se pintan de rosa con los pigmentos de las algas y los camaroncitos que comen. [laughs] Con todo el atún que como, yo ya estaría rosa.
+[curious] Tercero: el color rojo de la capa hace enojar al toro. [short pause] ¿Verdad o mentira? Comenta tu respuesta.
+[pause]
+[playful] ¡Mentira! Los toros casi no distinguen el rojo. Lo que los provoca es el movimiento: en pruebas, atacaban telas de cualquier color si se movían.
+[curious] ¿Cuántas acertaste? Déjalo en los comentarios. [excited] ¡Miau y fuera!

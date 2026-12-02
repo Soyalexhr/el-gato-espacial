@@ -171,6 +171,7 @@ Los MP4 finales no van en el repositorio (unos 60 MB cada uno): Señor Alex ya l
 - **Episodios 4+:** `node ../../herramientas/render_ep.mjs --video` (también `--stills=` y `--portada`). Usan `compartido/episodio.js` y un `escenas.js` por episodio que define `window.EP` y `window.portada`. Para un episodio nuevo, copia el `escenas.js` del que más se parezca.
 
 ## Ideas pendientes
+- **Guiones listos, falta el audio (solo el gato):** ep19 dedos arrugados · ep20 ¿Verdad o mentira? animales 2 · ep21 gatos en la oscuridad · ep22 cosquillas · ep23 astronautas más altos · ep24 ¿Verdad o mentira? mitos de casa · ep25 dato rápido nutrias · ep26 la panza suena · ep27 la cola del perro · ep28 congelamiento cerebral. Todos en `guiones/GUIONES_EP19-EP28.md`; fuentes y descripciones en `descripciones_tiktok.md`.
 - Verdad o mentira: sangre azul, leer con poca luz (el chicle, los huesos del bebé y rasurarse ya salieron en el ep16).
 - Dentro del cuerpo: estornudos, bostezos, sueños.
 - Espacio: agujeros negros, auroras, ¿Verdad o mentira? espacial.

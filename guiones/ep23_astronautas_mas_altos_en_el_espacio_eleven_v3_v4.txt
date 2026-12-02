@@ -1,0 +1,8 @@
+[excited] Si te vas al espacio, ¡regresas más alto! [short pause] Bueno... por un ratito.
+[playful] ¡Hola, terrícolas! Aquí el Gato Espacial, en una nueva misión espacial.
+[curious] En la Tierra, la gravedad aplasta tu columna todo el día.
+[serious] Tu columna es una torre de huesos con cojines en medio. En el espacio no hay nada que la apriete, así que los cojines se relajan y la columna se estira.
+[excited] ¡Por mis bigotes! Según la NASA, un astronauta puede crecer hasta un tres por ciento. Si mides un metro ochenta, son unos cinco centímetros: ¡más que una lata de atún parada!
+[playful] Dato miau-ravilloso: al volver, la gravedad los aprieta otra vez y en poco tiempo regresan a su estatura.
+[curious] Por cierto, ¡tú también eres más alto en la mañana!
+[curious] ¿Qué otra misión quieres ver? Déjalo en los comentarios. [excited] ¡Miau y fuera!
