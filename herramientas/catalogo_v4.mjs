@@ -7,7 +7,7 @@ const arg = (k, d) => (process.argv.find(a => a.startsWith('--' + k + '=')) || '
 const solo = arg('solo', 'escenarios,utileria,trajes,vehiculos,efectos').split(',');
 const T = +arg('t', 3);
 const gato = readFileSync('personaje/gato.mjs', 'utf8').replace(/^export /gm, '');
-const LIBS = ['base.js', 'escenarios.js', 'utileria.js', 'utileria_hd.js', 'episodio.js', 'kit_v3.js', 'escenarios_v4.js', 'utileria_v4.js', 'vehiculos.js', 'kit_v4.js'];
+const LIBS = ['base.js', 'escenarios.js', 'utileria.js', 'utileria_hd.js', 'episodio.js', 'kit_v3.js', 'escenarios_v4.js', 'utileria_v4.js', 'vehiculos.js', 'kit_v4.js', 'kit_v5.js'];
 const libs = LIBS.filter(f => existsSync('compartido/' + f)).map(f => readFileSync('compartido/' + f, 'utf8')).join('\n');
 mkdirSync('compartido/muestras', { recursive: true }); mkdirSync('personaje/out', { recursive: true });
 const html = `<html><body style="margin:0"><svg id="s" xmlns="http://www.w3.org/2000/svg"></svg><script>window.AMP=[];window.SUBS=[];</script><script>${gato}</script><script>${libs}</script><script>

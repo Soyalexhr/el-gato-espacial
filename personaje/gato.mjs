@@ -59,6 +59,11 @@ function mouth(type) {
     case 'open': return S(`M-16,${y - 2} Q0,${y + 2} 16,${y - 2} Q14,${y + 22} 0,${y + 22} Q-14,${y + 22} -16,${y - 2}Z`, PAL.mouth, 3.5)
       + `<path d="M-8,${y + 16} Q0,${y + 8} 8,${y + 16} Q6,${y + 21} 0,${y + 21} Q-6,${y + 21} -8,${y + 16}Z" fill="${PAL.pink}"/>`;
     case 'o': return E(0, y + 8, 7, 9, PAL.mouth, 3.5);
+    // vocales para la boca sincronizada (kit v5): 'e' abierta y ancha, 'i' sonrisa con dientes, 'u' trompita, 'mm' labios juntos
+    case 'e': return S(`M-18,${y} Q0,${y + 4} 18,${y} Q14,${y + 14} 0,${y + 15} Q-14,${y + 14} -18,${y}Z`, PAL.mouth, 3.5) + `<path d="M-13,${y + 2.5} Q0,${y + 5.5} 13,${y + 2.5} L12,${y + 6} Q0,${y + 8.5} -12,${y + 6}Z" fill="${PAL.cream}"/>`;
+    case 'i': return S(`M-17,${y - 1} Q0,${y + 3} 17,${y - 1} Q12,${y + 9} 0,${y + 9} Q-12,${y + 9} -17,${y - 1}Z`, PAL.cream, 3.5) + L(`M-12,${y + 3.5} Q0,${y + 6} 12,${y + 3.5}`, 2.5);
+    case 'u': return E(0, y + 6, 5.5, 6.5, PAL.mouth, 3.5) + L(`M-9,${y + 1} Q-11,${y + 6} -9,${y + 11} M9,${y + 1} Q11,${y + 6} 9,${y + 11}`, 2.5);
+    case 'mm': return L(`M-11,${y + 3} Q0,${y + 6} 11,${y + 3}`, 4.5);
     case 'flat': return L(`M-9,${y + 4} L9,${y + 4}`, 4);
     case 'sad': return L(`M-12,${y + 10} Q0,${y} 12,${y + 10}`, 4);
     case 'smirk': return L(`M-10,${y + 2} Q4,${y + 10} 14,${y - 2}`, 4);

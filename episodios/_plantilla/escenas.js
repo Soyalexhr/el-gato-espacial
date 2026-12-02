@@ -1,4 +1,7 @@
-// PLANTILLA de episodio (kit v3, desde el ep16). Copia esta carpeta como episodios/epNN_tema/ y cambia lo marcado con ►.
+// PLANTILLA LARGA de episodio (75–90 s; kit v3 + v5). Para la mayoría de videos usa mejor _plantilla_corta (45–60 s).
+// Kit v5 activado (boca por vocales). Puedes agregar: companero (Cometa), globoDialogo, comentaTuRespuesta, REACCION + efectoReaccion,
+// fuente(t, a, b, 'NASA') antes del cierre y etiquetaMision(t, a, b, serie, número, color). Ver _plantilla_corta y _demo_v5.
+// (kit v3) Copia esta carpeta como episodios/epNN_tema/ y cambia lo marcado con ►.
 // Pasos: narracion.mp3 → node ../../herramientas/analizar_audio.mjs narracion.mp3 → node ../../herramientas/subtitulos.mjs
 //        → llena T con frases.txt → node ../../herramientas/render_ep.mjs --revisar (primer cuadro, tramos quietos, textos chicos)
 //        → --hasta=15 (vista previa) → --stills=... → --video --fps=60 (más fluido; tarda el doble) → --portada
@@ -38,7 +41,7 @@ const cuadro = (t, E) => {
 };
 
 window.EP = {
-  v2: true, v3: true,                            // v3: gato vivo, subtítulos karaoke, audio normalizado a −14 LUFS
+  v2: true, v3: true, v5: true,                            // v3: gato vivo, subtítulos karaoke, audio normalizado a −14 LUFS
   claves: ['► palabra', '► clave'],               // ► palabras que se pintan de otro color en los subtítulos
   look: () => 'astro',                            // ► traje
   stage: [[0, ...POS.intro], [T.pregunta - .3, ...POS.intro], [T.pregunta + .2, ...POS.centro], [T.parte1 - .2, ...POS.centro], [T.parte1 + .3, ...POS.presentador],

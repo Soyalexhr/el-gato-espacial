@@ -25,7 +25,8 @@ function gatoVivo(t, E) {
       if (tt > r0 && tt < r0 + d) p = p.map((v, j) => mix(v, POS[pose][j], cl(k, 0, 1.2))); } return p; };
   let [x, y, s] = pos(t);
   for (const [r0, d, , mood] of (E.reacciones || [])) if (t > r0 + .1 && t < r0 + d - .15 && mood) Object.assign(o, mood);
-  if (amp > .14) o.mouthT = amp > .62 ? 'open' : amp > .36 ? 'o' : 'w';
+  const callado = E.companero && (E.companero.habla || []).some(([a, b]) => t >= a && t < b); // kit v5: mientras habla el compañero, el gato no mueve la boca
+  if (amp > .14 && !callado) o.mouthT = (E.v5 && typeof bocaVocal === 'function') ? bocaVocal(t, amp) : amp > .62 ? 'open' : amp > .36 ? 'o' : 'w';
   // parpadeo irregular, cejas en preguntas, saltito en los picos de voz
   const kb = Math.floor(t / 3.9), ph = (kb * 7919 % 100) / 100 * 2.4, local = t - kb * 3.9 - ph;
   if (['open', 'big', 'up'].includes(o.eye) && local > 0 && local < .12) o.eye = 'closed';
@@ -36,6 +37,7 @@ function gatoVivo(t, E) {
   const est = cl(v / 2600, 0, .16), resp = Math.sin(t * 2.4);
   const sx = (1 - est * .6) * (1 - .008 * resp), sy = (1 + est) * (1 + .012 * resp);
   y += Math.sin(t * 2.1) * 8 * s - pico * 110 * s;
+  for (const [s0, d, f2 = 1] of (E.sacudidas || [])) if (t > s0 && t < s0 + d) x += Math.sin(t * 95) * 16 * f2 * (1 - (t - s0) / d); // kit v5: sacudida (susto, golpe)
   window._gatoS = s;
   const rot = cl(vx / 45, -12, 12) + Math.sin(t * 1.3) * 2.5 + (o.tilt || 0);
   let out = `<g class="gato" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${(s * sx).toFixed(4)},${(s * sy).toFixed(4)})">${cat(o)}</g>`;

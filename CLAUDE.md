@@ -13,11 +13,11 @@ Canal de TikTok **@el_gatoespacial**: videos verticales de 60 a 90 s donde un ga
 - `cat({ look, fur:'orange', eye, mouthT, brow, arms, emoteT, steth, tilt, filter })`
   - **look**: `astro` (traje base con casco de burbuja), `doctor` (bata, espejo frontal y estetoscopio), `cosmic` (sin traje, con pelaje de estrellas), `explorer` (salacot, chaleco y binoculares → Misión: animales), `scientist` (bata blanca, goggles y tubo de ensayo → ciencia) o `pajamas` (pijama de estrellas y gorro de dormir → sueño y noche). `steth:true` añade el estetoscopio al astronauta («misión médica»). Usa `fur:'orange'` con `doctor` y `cosmic`. Nuevos (kit v2): `detective` (gorra de cazador y gabardina → ¿Verdad o mentira?), `diver` (visor, snorkel y aletas → océano), `chef` (gorro y filipina → comida), `sport` (cinta y camiseta 1 → músculos y ejercicio) y `winter` (gorro de pompón, bufanda y chamarra → frío y polos).
   - **eye**: open, happy, closed, big, up, wink, star, half
-  - **mouthT**: w, open, o, flat, sad, smirk, wavy, tongue
+  - **mouthT**: w, open, o, flat, sad, smirk, wavy, tongue (y para la boca sincronizada: e, i, u, mm)
   - **brow**: angry, sad, raised, skeptic
   - **arms**: down, up, chin, wave, hips, shrug, point (señala hacia arriba a la derecha), pointL (señala a la izquierda)
   - **emoteT**: sparkles, idea, question, exclaim, dots, sweat, hearts, zzz, check, cross, half
-- Siempre es el **mismo gato naranja**; solo cambia el traje según el tema. El gato gris azulado del diseño B queda reservado como posible personaje secundario.
+- Siempre es el **mismo gato naranja**; solo cambia el traje según el tema. El gato gris azulado del diseño B es **Cometa**, el compañero (kit v5).
 - Para demostraciones peligrosas se usa un **maniquí de prueba**, nunca el gato sufriendo (ver `dummy()` en el episodio 3).
 
 ## Series
@@ -68,7 +68,7 @@ Copia `episodios/_plantilla/` como `episodios/epNN_tema/` y rellena lo marcado c
 Los ep04–13 no usan v2 y se ven igual que antes.
 - **Demo de todo el kit**: `episodios/_demo_kit/escenas.js` (30 s sin narración: trajes, escenarios, planetas, cuerpo, ciencia, ¿Verdad o mentira?, cierre). Es el mejor ejemplo para copiar. Para renderizarlo hace falta un `narracion.mp3` mudo de 30 s (`ffmpeg -f lavfi -i anullsrc=r=44100:cl=mono -t 30 narracion.mp3`); su `amp.json` y `subs.json` son de prueba. `contador()` acepta posición: `contador(t, a, b, n, 3, x, y)`.
 
-## Kit v3 (desde el ep16) — USAR ESTE para videos nuevos: `episodios/_plantilla/escenas.js`
+## Kit v3 (desde el ep16): `episodios/_plantilla/escenas.js` (base de todo lo nuevo; se usa junto con el kit v5)
 Plantilla corta (30–45 s): `episodios/_plantilla_dato_rapido/`. Demo de todo: `episodios/_demo_v3/` (render: `--video --fps=60`). `compartido/kit_v3.js` (se carga solo).
 - **Gato vivo** `gatoVivo(t, EP)`: llega con rebote, se estira al moverse, se inclina hacia donde va, respira, parpadea, sube cejas en preguntas y salta en los picos de voz. `EP.reacciones = [[t, dur, 'primerPlano', {eye, mouthT, arms, emoteT}]]` = reacción en primer plano (1–2 por video, cuando no hay diagrama).
 - **Subtítulos karaoke** `subtitulosKaraoke(t)`: la palabra que se dice se pinta de amarillo y las de `EP.claves` en azul. `subtitulos.mjs` ahora corta en bloques de ≤5 palabras, en comas y nunca después de «de, la, un, que...» (`--max=N`).
@@ -92,6 +92,24 @@ Se carga solo con `render_ep.mjs` (orden: …kit_v3 → `escenarios_v4.js` → `
 - **Estilo del gato:** Señor Alex revisó 10 propuestas de estilo (dic 2026) y decidió **quedarse con el gato actual**. No cambiar su diseño; solo se agregan trajes.
 - Comprobación de nombres: antes de agregar funciones compartidas, revisa que no choquen con nombres declarados en `episodios/*/` (por ejemplo, `iris` ya existía en `episodio.js`; la transición nueva se llama `irisCierre`).
 
+## Kit v5 (diciembre 2026): mejoras de contenido — USAR EN TODO VIDEO NUEVO (`EP.v5 = true`)
+`compartido/kit_v5.js` (se carga solo). Demo: `episodios/_demo_v5/` (25 s; necesita un `narracion.mp3` mudo de 25 s: `ffmpeg -f lavfi -i anullsrc=r=44100:cl=mono -t 25 narracion.mp3`). Los episodios anteriores no cambian (todo depende de `v5: true`).
+- **Plantillas:** `_plantilla_corta/` (**45–60 s, la de uso normal**), `_plantilla_respuesta/` (20–30 s, para «Responder con video» a un comentario; deja libre la franja y 250–620 para la burbuja que pone TikTok), `_plantilla/` (larga, 75–90 s, ocasional) y `_plantilla_dato_rapido/` (30–40 s).
+- **Boca por vocales:** con `v5` la boca forma a/e/i/o/u y cierra en m/b/p usando los tiempos de `subs.json` (formas nuevas en `gato.mjs`: `mouthT` `e`, `i`, `u`, `mm`).
+- **Cometa (compañero):** gato gris azulado (`fur: 'bluegrey'`) que pregunta y se cree los mitos. `EP.companero = { stage, look, mood, habla: [[a,b]], mira: 'izq', nombreDesde, nombreHasta }` y `companeroVivo(t, EP)` antes de `gatoVivo`. Mientras habla Cometa, el gato naranja cierra la boca. `globoDialogo(t, a, b, 'texto', x, y, px, py)` = globo de cómic con cola hacia (px, py); cabe ~15 letras por renglón.
+- **Participación:** `comentaTuRespuesta(t, a, b, y)` («¡COMENTA TU RESPUESTA!» con cuenta 3-2-1) y `...ticsCuenta(a, b)` en `sfx`. En ¿Verdad o mentira? va entre la pregunta y el sello (2–3 s); en los cortos, al final con una pregunta al público.
+- **Reacciones exageradas:** `REACCION.sorpresa|mente|risa|asco|susto|duda|orgullo|amor` (gestos para `mood` o `reacciones`), `efectoReaccion(t, t0, tipo, x, y)` (¡¿QUÉ?!, ¡BOOM!, JA JA, ¡GUÁCALA!, ¡AAAH!, ¿EH?, brillos, corazones) y `EP.sacudidas = [[t, dur]]` (el gato tiembla).
+- **Credibilidad y series:** `fuente(t, a, b, 'NASA')` (pastilla «Fuente: …» unos 2 s antes del cierre) y `etiquetaMision(t, a, b, 'MISIÓN: ESPACIO', 17, color)` → «MISIÓN: ESPACIO #17» (y en la portada: `portadaBase(fondo, 'MISIÓN: ESPACIO #17', …)`).
+
+### Personalidad del gato (para guiones)
+- Curioso, exagerado y entusiasta; explica como amigo, no como maestro. Le encanta el atún.
+- Frases fijas: saludo «¡Hola, terrícolas! Aquí el Gato Espacial» · sorpresa **«¡Por mis bigotes!»** · dato clave **«Dato miau-ravilloso:»** · cierre «¡Miau y fuera!».
+- Chiste recurrente: medir cosas en **latas de atún** («pesa como trescientas latas de atún»).
+- **Cometa** se cree todos los mitos y hace la pregunta que haría el público; el gato lo corrige con cariño. Sus líneas van en otra voz de ElevenLabs. En el guion, cada línea de Cometa empieza con `[cometa]` (minúsculas, para que `subtitulos.mjs` la ignore) y Señor Alex genera esas líneas con la otra voz y une el audio.
+- Formatos y largo del guion: corto 45–60 s ≈ **110–140 palabras** (por defecto); respuesta a comentario 20–30 s ≈ 50–70; dato rápido 30–40 s ≈ 70–90; largo 75–90 s ≈ 200–220 (solo temas que lo pidan).
+- Temas: dar más peso a cuerpo, animales y vida diaria (son los que más vistas tienen), sin dejar el espacio.
+- Fuentes: anotarlas en `guiones/descripciones_tiktok.md` junto a la descripción, no dentro del guion (el guion lo lee `subtitulos.mjs`), y mostrar la principal con `fuente()`.
+
 ## Flujo de cada episodio
 1. **Tema y datos.** Verifica cada dato con fuentes (web) antes de escribir. Nada de consejos de tratamiento. Si una cifra varía entre fuentes, usa una formulación prudente.
 2. **Guion para ElevenLabs** (`guiones/epNN_..._eleven_v3_v4.txt`): **solo la versión v3/v4** con etiquetas de expresión en inglés (`[excited]`, `[curious]`, `[serious]`, `[playful]`, `[laughs]`, `[whispers]`, `[short pause]`, `[pause]`). Números escritos con letra. Unas 200–220 palabras (la voz va a unas 2.35–2.55 palabras/s: 220 palabras dieron 94 s en el ep14). **Pasarse unos segundos de 90 s no importa** (lo confirmó Señor Alex); lo importante es que todo quede bien sincronizado con el audio real.
@@ -110,9 +128,9 @@ lib/chrome.mjs           localiza puppeteer-core y Chrome (o la variable de ento
 herramientas/            analizar_audio.mjs, subtitulos.mjs, render_ep.mjs, catalogo.mjs, catalogo_v4.mjs
 lib/audio.mjs            lectura del MP3 (amplitud por cuadro y pausas)
 compartido/sfx/          efectos de sonido .wav (sí se versionan)
-episodios/_plantilla/    plantilla del kit v3 (y _plantilla_dato_rapido/ para 30–45 s)
+episodios/_plantilla*/   _plantilla_corta (45–60 s, por defecto), _plantilla_respuesta (20–30 s), _plantilla (larga) y _plantilla_dato_rapido
 personaje/               gato.mjs (incluye TRAJES2), hojas.mjs (propuestas y emociones), vestuario.mjs, perfil.mjs, out/
-compartido/              base.js, escenarios.js, utileria.js, utileria_hd.js, episodio.js, kit_v3.js, escenarios_v4.js, utileria_v4.js, vehiculos.js, kit_v4.js, bg.png, grain.png, muestras/
+compartido/              base.js, escenarios.js, utileria.js, utileria_hd.js, episodio.js, kit_v3.js, escenarios_v4.js, utileria_v4.js, vehiculos.js, kit_v4.js, kit_v5.js, bg.png, grain.png, muestras/
 guiones/                 guiones v3/v4 de cada episodio
 episodios/epNN_*/        epNN.js|escena.js, render.mjs, portada.mjs, amp.json, narracion.mp3, out/
 ```
