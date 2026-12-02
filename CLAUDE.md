@@ -116,7 +116,7 @@ episodios/epNN_*/        epNN.js|escena.js, render.mjs, portada.mjs, amp.json, n
 | 11 | Misión: dentro del cuerpo | ¿Qué pasa cuando te da fiebre? | 71.8 s |
 | 12 | Misión: espacio | Cielo azul y atardecer azul en Marte | 70.8 s |
 | 13 | Misión: dentro del cuerpo | ¿Qué pasa si no duermes? | 65.4 s |
-| 14 | Misión: espacio | ¿Qué pasa si caes en un agujero negro? | en preparación: guion y escenas listos, falta el audio |
+| 14 | Misión: espacio | ¿Qué pasa si caes en un agujero negro? (primer episodio con kit v2) | 94.4 s |
 
 Los MP4 finales no van en el repositorio (unos 60 MB cada uno): Señor Alex ya los tiene. Se regeneran desde la carpeta del episodio con su `narracion.mp3`.
 - Episodios 1–3: `node render.mjs --video` (render propio de cada uno).
