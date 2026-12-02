@@ -199,3 +199,35 @@ function desiertoNoche(t) {
   const saguaro = (x, y, k) => G(x, y, k, `<path d="M0,0 L0,-260 M0,-120 Q-70,-120 -70,-190 L-70,-210 M0,-160 Q60,-160 60,-220 L60,-240" stroke="${INK}" stroke-width="44" fill="none" stroke-linecap="round"/><path d="M0,0 L0,-260 M0,-120 Q-70,-120 -70,-190 L-70,-210 M0,-160 Q60,-160 60,-220 L60,-240" stroke="#2C3A3A" stroke-width="34" fill="none" stroke-linecap="round"/>`);
   return s + saguaro(150, 1420, 1.1) + saguaro(930, 1380, .8) + saguaro(760, 1300, .45);
 }
+
+// ---- Kit v3 · fondos con profundidad (capas de estrellas que se desplazan a distinta velocidad) ----
+// Dejan libre la esquina de abajo a la derecha, donde TikTok pone sus botones.
+function _capasEstrellas(t, vel = 1, seed = 70) {
+  let s = ''; [[60, 2, 6, .45], [35, 3.2, 16, .7], [14, 4.6, 34, 1]].forEach(([n, r0, v, op], c) => {
+    const R = rnd(seed + c * 13); for (let i = 0; i < n; i++) { const x = ((R() * (W + 60) - t * v * vel) % (W + 60) + W + 60) % (W + 60) - 30, y = R() * H, tw = .6 + .4 * Math.sin(t * (1.5 + R() * 2) + i);
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r0 * (.6 + .5 * R())).toFixed(1)}" fill="#FBF4E6" opacity="${(op * tw).toFixed(2)}"/>`; } });
+  return s;
+}
+// variante: 'nebulosa' (nubes de color), 'galaxia' (espiral que gira al fondo), 'orbita' (la curva de la Tierra abajo, vista desde órbita)
+function espacioProfundo(t, variante = 'nebulosa') {
+  const cols = { nebulosa: ['#141634', '#1B1A44', '#241D52', '#2C2059'], galaxia: ['#0F1636', '#132045', '#182A55', '#1E3363'], orbita: ['#0E1430', '#121B3E', '#16244D', '#1B2D5C'] }[variante];
+  let s = _bandas(cols, 0, H);
+  if (variante === 'nebulosa') s += G(700, 520, 1.6, nebulosa(t, 300), 0, .9) + G(260, 1250, 1.1, nebulosa(t + 7, 260), 0, .55);
+  if (variante === 'galaxia') s += G(720, 560, 1.3, galaxia(t * .5, 300), -18, .8);
+  s += _capasEstrellas(t);
+  if (variante === 'orbita') {
+    s += `<circle cx="300" cy="3150" r="1700" fill="#9EC9F0" opacity=".25"/><circle cx="300" cy="3150" r="1660" fill="#4F8FD6"/>`;
+    const R = rnd(5); for (let i = 0; i < 5; i++) { const a = -1.9 + i * .16 + t * .004, q = 1660; s += `<g transform="translate(${(300 + Math.cos(a) * q * .97).toFixed(1)},${(3150 + Math.sin(a) * q * .97).toFixed(1)}) rotate(${(a * 57.3 + 90).toFixed(1)})">${_mancha(0, 30, 120 + R() * 80, 40, i + 2, '#7CC26A')}</g>`; }
+    s += `<path d="M-200,1560 Q300,1420 1280,1640" stroke="#F4F1EA" stroke-width="16" fill="none" opacity=".35" stroke-linecap="round"/>`
+      + `<circle cx="300" cy="3150" r="1660" fill="none" stroke="#CFEAF8" stroke-width="10" opacity=".8"/>`;
+  }
+  return s;
+}
+// Torrente sanguíneo: el fondo "dentro del cuerpo" con glóbulos que pasan en tres capas (da movimiento constante)
+function cuerpoVivo(t) {
+  let s = _bandas(['#5A1E2A', '#6A2230', '#7A2836', '#86303C'], 0, H);
+  [[10, .5, 26, .35], [8, .8, 60, .6], [5, 1.3, 120, .9]].forEach(([n, k, v, op], c) => { const R = rnd(40 + c * 7);
+    for (let i = 0; i < n; i++) { const x = ((R() * (W + 300) + t * v) % (W + 300)) - 150, y = R() * H, rot = R() * 180 + t * 20 * (R() - .5);
+      s += `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${k})" opacity="${op}"><ellipse rx="46" ry="34" fill="#C9534A" stroke="${INK}" stroke-width="4"/><ellipse rx="22" ry="14" fill="#A93D37"/></g>`; } });
+  return s;
+}

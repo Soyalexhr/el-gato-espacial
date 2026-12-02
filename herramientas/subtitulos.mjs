@@ -1,4 +1,4 @@
-// Genera subs.json (subtítulos por bloques de ≤ 6 palabras) y frases.txt (tiempo de cada frase) a partir del guion y del audio.
+// Genera subs.json (subtítulos por bloques cortos, de ≤ 5 palabras por defecto; --max=N para cambiarlo) y frases.txt (tiempo de cada frase) a partir del guion y del audio.
 // Uso (desde la carpeta del episodio):  node ../../herramientas/subtitulos.mjs [ruta del guion]
 //   Si no se da el guion, busca en guiones/ el archivo que empieza con el nombre de la carpeta (epNN_...).
 // Revisa frases.txt: es la referencia para sincronizar las escenas. Los subtítulos se pueden corregir a mano en subs.json.
@@ -6,7 +6,9 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import { analizar } from '../lib/audio.mjs';
 const ep = basename(resolve('.'));
-const gFile = process.argv[2] || '../../guiones/' + readdirSync('../../guiones').find(f => f.startsWith(ep.split('_')[0] + '_') && f.endsWith('.txt'));
+const MAXW = Number((process.argv.find(x => x.startsWith('--max=')) || '--max=5').split('=')[1]);
+const DEBILES = new Set('de del la las el los un una unos unas y o en a al que con por para su sus mi tu se lo le les te me nos no es más muy tan cada como sin sobre entre hasta desde cuando donde pero si ni ya'.split(' '));
+const gFile = process.argv.slice(2).find(x => !x.startsWith('--')) || '../../guiones/' + readdirSync('../../guiones').find(f => f.startsWith(ep.split('_')[0] + '_') && f.endsWith('.txt'));
 const txt = readFileSync(gFile, 'utf8').replace(/\[[a-z ]+\]/g, ' ').replace(/\s+/g, ' ').trim();
 const frases = txt.split(/(?<=[.?!])\s+|(?<=\.\.\.)\s+/).map(s => s.trim()).filter(Boolean);
 const { dur, pausas } = analizar('narracion.mp3');
@@ -27,9 +29,13 @@ const subs = [], tabla = [];
 frases.forEach((f, k) => {
   const [a, b] = span[k], S = segs.slice(a, b + 1), vozF = S.reduce((s, [x, y]) => s + y - x, 0);
   const at = v => { let acc = 0; for (const [x, y] of S) { if (acc + (y - x) >= v) return x + (v - acc); acc += y - x; } return S[S.length - 1][1]; };
+  // bloques cortos (máx. MAXW palabras) que cortan en comas/dos puntos y nunca terminan en palabra "débil" (de, la, un, que...)
   const w = f.split(' '), bl = []; let cur = [];
-  w.forEach((p, i) => { cur.push(p); const resto = w.length - i - 1; if ((cur.length >= 6 || (cur.length >= 3 && /,$/.test(p))) && resto > 1) { bl.push(cur.join(' ')); cur = []; } });
-  if (cur.length) bl.push(cur.join(' '));
+  w.forEach((p, i) => { cur.push(p); const resto = w.length - i - 1, punt = /[,;:]$/.test(p);
+    if ((cur.length >= MAXW || (cur.length >= 2 && punt)) && resto > 1) {
+      let corte = cur.length; while (corte > 1 && DEBILES.has(cur[corte - 1].toLowerCase().replace(/[¡¿]/g, ''))) corte--;
+      bl.push(cur.slice(0, corte).join(' ')); cur = cur.slice(corte); } });
+  if (cur.length) { if (cur.length === 1 && bl.length && bl[bl.length - 1].split(' ').length < MAXW + 1) bl[bl.length - 1] += ' ' + cur[0]; else bl.push(cur.join(' ')); }
   let cum = 0; const n = w.length;
   bl.forEach(x => { const m = x.split(' ').length; let t0 = at(vozF * cum / n); cum += m; const t1 = at(vozF * cum / n);
     const near = S.find(([sx]) => Math.abs(sx - t0) < .35); if (near) t0 = near[0];

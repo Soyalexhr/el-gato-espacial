@@ -2,7 +2,7 @@
 import { readFileSync, mkdirSync } from 'node:fs';
 import { puppeteer, launchOpts } from '../lib/chrome.mjs';
 const gato = readFileSync('personaje/gato.mjs', 'utf8').replace(/^export /gm, '');
-const libs = ['compartido/base.js', 'compartido/escenarios.js', 'compartido/utileria.js', 'compartido/utileria_hd.js'].map(f => readFileSync(f, 'utf8')).join('\n');
+const libs = ['compartido/base.js', 'compartido/escenarios.js', 'compartido/utileria.js', 'compartido/utileria_hd.js', 'compartido/episodio.js', 'compartido/kit_v3.js'].map(f => readFileSync(f, 'utf8')).join('\n');
 const html = `<html><body style="margin:0"><svg id="s" xmlns="http://www.w3.org/2000/svg"></svg><script>window.AMP=[];</script><script>${gato}</script><script>${libs}</script><script>
 const lbl = (x, y, t, size = 34, col = '#FBF4E6') => hand(t, x, y, size, col);
 const ESC = [
@@ -17,13 +17,19 @@ const ESC = [
   ['nieve', t => nieve(t), { look:'winter', eye:'open', mouthT:'wavy', arms:'down', emoteT:'' }, 'Frío, hielo, polos'],
   ['sistema_solar', t => sistemaSolar(t), { look:'astro', eye:'big', mouthT:'open', arms:'point', emoteT:'' }, 'Planetas y escalas'],
   ['consultorio', t => consultorio(t), { look:'doctor', eye:'open', mouthT:'w', arms:'point', emoteT:'check' }, 'Salud y cuerpo'],
+  ['polar_noche', t => polarNoche(t), { look:'winter', eye:'star', mouthT:'open', arms:'up', emoteT:'sparkles' }, 'Auroras, polos'],
+  ['desierto_noche', t => desiertoNoche(t), { look:'astro', eye:'up', mouthT:'o', arms:'up', emoteT:'exclaim' }, 'México de noche'],
+  ['espacio_nebulosa', t => espacioProfundo(t, 'nebulosa'), { look:'astro', eye:'big', mouthT:'open', arms:'wave', emoteT:'' }, 'v3: espacio con capas'],
+  ['espacio_galaxia', t => espacioProfundo(t, 'galaxia'), { look:'astro', eye:'happy', mouthT:'w', arms:'point', emoteT:'' }, 'v3: galaxia al fondo'],
+  ['espacio_orbita', t => espacioProfundo(t, 'orbita'), { look:'astro', eye:'open', mouthT:'w', arms:'hips', emoteT:'' }, 'v3: la Tierra desde órbita'],
+  ['cuerpo_vivo', t => cuerpoVivo(t), { look:'doctor', eye:'big', mouthT:'o', arms:'point', emoteT:'' }, 'v3: torrente sanguíneo'],
 ];
 window.escena = i => { const [n, f, o] = ESC[i]; return defs() + f(3) + G(540, 1560, 1.9, cat({ fur:'orange', filter:'wob1', ...o })); };
-window.hojaEscenas = () => { let s = defs() + '<rect width="1920" height="1560" fill="#1E2242"/>' + big('ESCENARIOS (' + ESC.length + ')', 960, 80, 56, '#F2C14E', 9);
-  ESC.forEach(([n, f, o, uso], i) => { const c = i % 6, r = Math.floor(i / 6), x = 20 + c * 315 + (r ? 157 : 0), y = 130 + r * 730, sc = 300 / 1080;
+window.hojaEscenas = () => { let s = defs() + '<rect width="1920" height="2300" fill="#1E2242"/>' + big('ESCENARIOS (' + ESC.length + ')', 960, 80, 56, '#F2C14E', 9);
+  ESC.forEach(([n, f, o, uso], i) => { const c = i % 6, r = Math.floor(i / 6), x = 20 + c * 315, y = 130 + r * 730, sc = 300 / 1080;
     s += '<clipPath id="c'+i+'"><rect x="0" y="0" width="1080" height="1920" rx="40"/></clipPath>';
     s += '<g transform="translate('+x+','+y+') scale('+sc+')"><g clip-path="url(#c'+i+')">' + f(3) + G(540, 1560, 1.9, cat({ fur:'orange', filter:'wob1', ...o })) + '</g><rect width="1080" height="1920" rx="40" fill="none" stroke="#2B2530" stroke-width="12"/></g>';
-    s += lbl(x + 150, y + 590, n.replace('_',' ').toUpperCase(), 30) + lbl(x + 150, y + 632, uso, 24, '#CFD3EA'); });
+    s += lbl(x + 150, y + 590, n.replace(/_/g,' ').toUpperCase(), 24) + lbl(x + 150, y + 632, uso, 24, '#CFD3EA'); });
   return s; };
 window.hojaVestuario = () => { let s = defs() + paper(1920, 1600) + lbl(960, 80, 'EL GATO ESPACIAL · VESTUARIO COMPLETO (11)', 44, '#3B3240');
   const L = [['astro','ASTRONAUTA','espacio, intros',{arms:'wave'}],['doctor','DOCTOR','cuerpo y salud',{arms:'hips'}],['cosmic','CÓSMICO','historia, especiales',{arms:'up',eye:'happy',mouthT:'open'}],
@@ -110,10 +116,10 @@ await shot(1080, 1920, 'ejemploCuerpo()', 'compartido/muestras/00_hd_ejemplo_cue
 await shot(1080, 1920, 'ejemploEspacio()', 'compartido/muestras/00_hd_ejemplo_espacio.png');
 if (process.argv.includes('--solo-hd')) { await b.close(); process.exit(0); }
 await shot(1920, 1600, 'hojaVestuario()', 'personaje/out/05_vestuario_completo.png');
-await shot(1920, 1560, 'hojaEscenas()', 'compartido/muestras/00_escenarios.png');
+await shot(1920, 2300, 'hojaEscenas()', 'compartido/muestras/00_escenarios.png');
 await shot(1920, 1080, 'hojaUtileria()', 'compartido/muestras/00_utileria.png');
 await shot(1920, 1400, 'hojaUtileria2()', 'compartido/muestras/00_utileria_2.png');
 await shot(1920, 900, 'hojaTamanos()', 'personaje/out/06_tamanos_del_gato.png');
-const nombres = ['selva', 'oceano', 'dormitorio', 'marte', 'venus', 'cielo_tierra', 'laboratorio', 'cocina', 'nieve', 'sistema_solar', 'consultorio'];
+const nombres = ['selva', 'oceano', 'dormitorio', 'marte', 'venus', 'cielo_tierra', 'laboratorio', 'cocina', 'nieve', 'sistema_solar', 'consultorio', 'polar_noche', 'desierto_noche', 'espacio_nebulosa', 'espacio_galaxia', 'espacio_orbita', 'cuerpo_vivo'];
 for (let i = 0; i < nombres.length; i++) await shot(1080, 1920, `escena(${i})`, `compartido/muestras/escenario_${nombres[i]}.png`);
 await b.close();

@@ -27,7 +27,7 @@ Canal de TikTok **@el_gatoespacial**: videos verticales de 60 a 90 s donde un ga
 - Cierre fijo: «¿Qué otra misión quieres ver? Déjalo en los comentarios. ¡Miau y fuera!» con el gato saliendo volando.
 
 ## Escenarios y utilería listos (`compartido/`)
-- `escenarios.js` tiene fondos de 1080x1920 que son funciones del tiempo: `selva(t)`, `oceano(t)`, `dormitorio(t)`, `marte(t, atardecer0a1)`, `venus(t)`, `cieloTierra(t, atardecer0a1)`, `laboratorio(t)`, `cocina(t)`, `nieve(t)`, `sistemaSolar(t)`, `consultorio(t)`, `polarNoche(t)` (noche polar con aurora verde) y `desiertoNoche(t)` (desierto del norte de México con aurora roja) (cruz verde de primeros auxilios: no usar la cruz roja, es un emblema protegido). El fondo espacial y el del cuerpo están en `base.js` (`fondo(t)`) y en `compartido/episodio.js` (`cuerpo(t)`).
+- `escenarios.js` tiene fondos de 1080x1920 que son funciones del tiempo: `selva(t)`, `oceano(t)`, `dormitorio(t)`, `marte(t, atardecer0a1)`, `venus(t)`, `cieloTierra(t, atardecer0a1)`, `laboratorio(t)`, `cocina(t)`, `nieve(t)`, `sistemaSolar(t)`, `consultorio(t)`, `espacioProfundo(t, variante)` y `cuerpoVivo(t)` (kit v3), `polarNoche(t)` (noche polar con aurora verde) y `desiertoNoche(t)` (desierto del norte de México con aurora roja) (cruz verde de primeros auxilios: no usar la cruz roja, es un emblema protegido). El fondo espacial y el del cuerpo están en `base.js` (`fondo(t)`) y en `compartido/episodio.js` (`cuerpo(t)`).
 - `utileria.js` tiene: `gatoPerfil(t,pose)`, `pez(col,t)`, `avestruz(t,cabezaEnTierra)`, `pulpo(t,corazones)`, `pulmonesDiafragma(inflado,hipo)`, `termometro(nivel)`, `termostatoCerebro(valor)`, `despertador(hora,t,sonando)`, `cama()`, `regla(marca)`, `columna(comprimida)`, `planeta('tierra'|'venus'|'marte'|'sol'|'luna', r, t)`, `filete(t)`, `nariz(t)` y `lupa()`. Nuevos: cuerpo → `globuloRojo(r)`, `plaqueta(r,seed)`, `globuloBlanco(r,t)`, `bacteriaProp(r,t)`, `cerebroProp(brillo)`, `corazonProp(latido)`, `estomagoProp(lleno)`, `ojoProp(mirada)`, `diente(sano)`, `hueso()`, `estornudo(t,k)`; ciencia → `microscopio()`, `matraz(col,t)`, `adn(t,h)`, `celula()`, `iman()`, `foco(encendido)`; espacio → `cohete(t,fuego)`, `agujeroNegro(t)`, `aurora(t,w)`, `estacionEspacial()`, `satelite(t)`; objetos → `relojProp(t,vel)`, `celularProp()`, `libro(col)`, `manzana()`, `vasoAgua(nivel)`. Los nombres con «Prop» evitan choques con funciones de episodios anteriores: **no declares en un episodio un `const` con el nombre de una función compartida** (da SyntaxError).
 - **`utileria_hd.js` (utilería detallada, se carga sola con `render_ep.mjs`)**. Todas centradas en (0,0); muchas se animan con `t`:
   - Planetas: `planetaHD(nombre, r, t)` con `sol`, `mercurio`, `venus`, `tierra` (los continentes giran), `luna`, `marte`, `jupiter` (la Gran Mancha Roja gira), `saturno` (anillos por delante y por detrás), `urano`, `neptuno`, `pluton` (con su corazón). `lunaFase(f, r, t)`: 0 nueva, .25 cuarto creciente, .5 llena, .75 menguante.
@@ -68,6 +68,20 @@ Copia `episodios/_plantilla/` como `episodios/epNN_tema/` y rellena lo marcado c
 Los ep04–13 no usan v2 y se ven igual que antes.
 - **Demo de todo el kit**: `episodios/_demo_kit/escenas.js` (30 s sin narración: trajes, escenarios, planetas, cuerpo, ciencia, ¿Verdad o mentira?, cierre). Es el mejor ejemplo para copiar. Para renderizarlo hace falta un `narracion.mp3` mudo de 30 s (`ffmpeg -f lavfi -i anullsrc=r=44100:cl=mono -t 30 narracion.mp3`); su `amp.json` y `subs.json` son de prueba. `contador()` acepta posición: `contador(t, a, b, n, 3, x, y)`.
 
+## Kit v3 (desde el ep16) — USAR ESTE para videos nuevos: `episodios/_plantilla/escenas.js`
+Plantilla corta (30–45 s): `episodios/_plantilla_dato_rapido/`. Demo de todo: `episodios/_demo_v3/` (render: `--video --fps=60`). `compartido/kit_v3.js` (se carga solo).
+- **Gato vivo** `gatoVivo(t, EP)`: llega con rebote, se estira al moverse, se inclina hacia donde va, respira, parpadea, sube cejas en preguntas y salta en los picos de voz. `EP.reacciones = [[t, dur, 'primerPlano', {eye, mouthT, arms, emoteT}]]` = reacción en primer plano (1–2 por video, cuando no hay diagrama).
+- **Subtítulos karaoke** `subtitulosKaraoke(t)`: la palabra que se dice se pinta de amarillo y las de `EP.claves` en azul. `subtitulos.mjs` ahora corta en bloques de ≤5 palabras, en comas y nunca después de «de, la, un, que...» (`--max=N`).
+- **Cámara viva** `camaraViva(t, K, escena)`: deriva lenta continua + pequeño acercamiento al inicio de cada frase.
+- **Bloques** `bloque(t, a, b, contenido, y0, y1)`: recuadro y contenido entran y salen juntos con rebote (adiós recuadros vacíos). `flotar(t, prop)` mantiene la utilería en movimiento; `estallido(t, t0, x, y)` chispas al aparecer algo; `destello(t, t0)` para el dato sorprendente; `contarNumero(t, ta, tb, de, a)` números que cuentan.
+- **Textos legibles**: `etiquetaGrande` (mínimo 56 px, con fondo) y `nota` (mínimo 44 px, con fondo); `tituloVivo` con rebote.
+- **Fondos con profundidad**: `espacioProfundo(t, 'nebulosa'|'galaxia'|'orbita')` y `cuerpoVivo(t)` (capas que se mueven; dejan libre la esquina de los botones de TikTok). Ya no usar `fondo(t)` en todo el video.
+- **Cierre corto** `cierreCorto(t, t0, fin, ...)` (≈3 s) y **bucle** `bucle(t, fin, cuadro(0))`: el final se funde con el primer cuadro para que el video se repita sin corte.
+- **Efectos automáticos** `sfxAuto({ barridos, pops, dings, brillos, tics, sellos, boings })`.
+- **Audio**: con `EP.v3`, `render_ep.mjs` normaliza a **−14 LUFS y picos de −1 dB** (antes salía a −21/−22). `EP.normalizar = false` lo desactiva (por ejemplo, sin voz).
+- **Revisión automática**: `node ../../herramientas/render_ep.mjs --revisar` → avisa si el primer cuadro no tiene gancho o gato grande, si hay tramos de más de 5 s sin cambios y textos de menos de 40 px. Correrla antes del render y dejarla sin avisos.
+- **Fluidez**: `--video --fps=60` (o `--hasta=15 --fps=60`) anima a 60 cuadros por segundo; tarda el doble (≈4 min por cada 30 s en la nube).
+
 ## Flujo de cada episodio
 1. **Tema y datos.** Verifica cada dato con fuentes (web) antes de escribir. Nada de consejos de tratamiento. Si una cifra varía entre fuentes, usa una formulación prudente.
 2. **Guion para ElevenLabs** (`guiones/epNN_..._eleven_v3_v4.txt`): **solo la versión v3/v4** con etiquetas de expresión en inglés (`[excited]`, `[curious]`, `[serious]`, `[playful]`, `[laughs]`, `[whispers]`, `[short pause]`, `[pause]`). Números escritos con letra. Unas 200–220 palabras (la voz va a unas 2.35–2.55 palabras/s: 220 palabras dieron 94 s en el ep14). **Pasarse unos segundos de 90 s no importa** (lo confirmó Señor Alex); lo importante es que todo quede bien sincronizado con el audio real.
@@ -86,9 +100,9 @@ lib/chrome.mjs           localiza puppeteer-core y Chrome (o la variable de ento
 herramientas/            analizar_audio.mjs, subtitulos.mjs, render_ep.mjs, catalogo.mjs
 lib/audio.mjs            lectura del MP3 (amplitud por cuadro y pausas)
 compartido/sfx/          efectos de sonido .wav (sí se versionan)
-episodios/_plantilla/    plantilla del kit v2
+episodios/_plantilla/    plantilla del kit v3 (y _plantilla_dato_rapido/ para 30–45 s)
 personaje/               gato.mjs, hojas.mjs (propuestas y emociones), vestuario.mjs, perfil.mjs, out/
-compartido/              base.js, escenarios.js, utileria.js, utileria_hd.js, episodio.js, bg.png, grain.png, muestras/
+compartido/              base.js, escenarios.js, utileria.js, utileria_hd.js, episodio.js, kit_v3.js, bg.png, grain.png, muestras/
 guiones/                 guiones v3/v4 de cada episodio
 episodios/epNN_*/        epNN.js|escena.js, render.mjs, portada.mjs, amp.json, narracion.mp3, out/
 ```
@@ -132,5 +146,5 @@ Los MP4 finales no van en el repositorio (unos 60 MB cada uno): Señor Alex ya l
 
 ## Limitaciones conocidas
 - El estilo imita ClaudeAnimationBase (p5.brush) con SVG y filtros, porque en la nube no había red para instalar p5.brush. Con red, se puede evaluar migrar al starter real.
-- No hay música ni efectos de sonido; la música se agrega desde TikTok.
+- No hay música; se agrega desde TikTok. Los efectos de sonido existen desde el ep14 (kit v2).
 - `amp.json` de los episodios 1 a 3 se calculó con un salto de 533 muestras por cuadro, que acumula un desfase de unos 0.05 s al final. `analizar_audio.mjs` usa el salto exacto, así que úsalo para episodios nuevos y no hace falta rehacer los anteriores.
