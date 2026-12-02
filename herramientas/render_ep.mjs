@@ -15,7 +15,7 @@ const arg = k => (process.argv.find(a => a.startsWith(`--${k}`)) || '').split('=
 mkdirSync('out', { recursive: true });
 const DUR = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', 'narracion.mp3']).toString());
 const gato = readFileSync(R + 'personaje/gato.mjs', 'utf8').replace(/^export /gm, '');
-const libs = ['base.js', 'escenarios.js', 'utileria.js', 'episodio.js'].map(f => readFileSync(R + 'compartido/' + f, 'utf8')).join('\n');
+const libs = ['base.js', 'escenarios.js', 'utileria.js', 'utileria_hd.js', 'episodio.js'].map(f => readFileSync(R + 'compartido/' + f, 'utf8')).join('\n');
 const b64 = f => readFileSync(R + 'compartido/' + f).toString('base64');
 const html = `<html><body style="margin:0;background:#000"><svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
 <image id="bg" href="data:image/png;base64,${b64('bg.png')}" width="${W}" height="${H}"/><g id="s"></g><image href="data:image/png;base64,${b64('grain.png')}" width="${W}" height="${H}"/></svg>

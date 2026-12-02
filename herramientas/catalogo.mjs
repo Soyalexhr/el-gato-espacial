@@ -2,7 +2,7 @@
 import { readFileSync, mkdirSync } from 'node:fs';
 import { puppeteer, launchOpts } from '../lib/chrome.mjs';
 const gato = readFileSync('personaje/gato.mjs', 'utf8').replace(/^export /gm, '');
-const libs = ['compartido/base.js', 'compartido/escenarios.js', 'compartido/utileria.js'].map(f => readFileSync(f, 'utf8')).join('\n');
+const libs = ['compartido/base.js', 'compartido/escenarios.js', 'compartido/utileria.js', 'compartido/utileria_hd.js'].map(f => readFileSync(f, 'utf8')).join('\n');
 const html = `<html><body style="margin:0"><svg id="s" xmlns="http://www.w3.org/2000/svg"></svg><script>window.AMP=[];</script><script>${gato}</script><script>${libs}</script><script>
 const lbl = (x, y, t, size = 34, col = '#FBF4E6') => hand(t, x, y, size, col);
 const ESC = [
@@ -63,6 +63,32 @@ window.hojaTamanos = () => { let s = defs() + '<rect width="1920" height="900" f
       + G(x, y, k, cat({ fur:'orange', filter:'wob1', ...o })) + '<rect x="160" y="'+(k > 1.5 ? 1440 : 1170)+'" width="760" height="110" rx="55" fill="#FBF4E6" fill-opacity=".35"/></g><rect width="1080" height="1920" rx="40" fill="none" stroke="#2B2530" stroke-width="12"/></g>';
     s += lbl(X + 150, 720, 'POS.' + n, 30) + lbl(X + 150, 762, u, 24, '#CFD3EA'); });
   return s + lbl(960, 860, 'franja clara = dónde caen los subtítulos · panel oscuro = zona del diagrama', 26, '#CFD3EA'); };
+
+// ---------- Utilería HD ----------
+const hojaHD = (titulo, alto, P, cols, w, h, y0, fondoCol = '#1E2242') => { let s = defs() + '<rect width="1920" height="' + alto + '" fill="' + fondoCol + '"/>' + big(titulo, 960, 80, 56, '#F2C14E', 9);
+  P.forEach(([d, n], i) => { s += celda(d, n, i, cols, w, h, y0); }); return s; };
+window.hojaPlanetas = () => hojaHD('PLANETAS HD', 1300, [
+  [planetaHD('sol', 150, 1), 'sol'], [planetaHD('mercurio', 150, 1), 'mercurio'], [planetaHD('venus', 150, 1), 'venus'], [planetaHD('tierra', 150, 1), 'tierra (gira con t)'],
+  [planetaHD('luna', 150, 1), 'luna'], [planetaHD('marte', 150, 1), 'marte'], [planetaHD('jupiter', 150, 1), 'júpiter'], [planetaHD('saturno', 110, 1), 'saturno'],
+  [planetaHD('urano', 130, 1), 'urano'], [planetaHD('neptuno', 150, 1), 'neptuno'], [planetaHD('pluton', 150, 1), 'plutón'], [lunaFase(.2, 150, 1), 'lunaFase(.2)'] ], 4, 480, 390, 260);
+window.hojaEspacio = () => hojaHD('ESPACIO HD', 1080, [
+  [cometa(1, 40), 'cometa'], [asteroide(2, 90, 1), 'asteroide'], [galaxia(1, 220), 'galaxia'], [nebulosa(1, 220), 'nebulosa'],
+  [estrellaHD(1), 'estrellaHD'], [telescopio(), 'telescopio'], [roverMarte(1), 'roverMarte'], [constelacion(1, 1), 'constelacion (Osa Mayor)'] ], 4, 480, 440, 300);
+window.hojaCuerpo = () => hojaHD('CUERPO HUMANO HD', 1400, [
+  [corazonHD(.06), 'corazonHD (late)'], [pulmonesHD(2), 'pulmonesHD (respira)'], [cerebroHD(1), 'cerebroHD (lóbulos)'], [cerebroHD(1, 'frontal'), 'cerebroHD foco frontal'], [ojoHD(1, .2, .4), 'ojoHD'], [ojoCorte(1), 'ojoCorte (luz)'],
+  [rinon(), 'riñón'], [higado(), 'hígado + vesícula'], [digestivo(1), 'digestivo (bocado)'], [craneo(), 'cráneo'], [esqueleto(1), 'esqueleto'], [neurona(1), 'neurona (señal)'],
+  [musculo(0), 'músculo relajado'], [musculo(1), 'músculo contraído'], [pielCapas(1), 'piel en capas'], [oidoHD(1), 'oído (ondas)'], [dienteCorte(true), 'diente en corte (caries)'], [vasoSanguineo(1), 'vaso sanguíneo (fluye)'] ], 6, 320, 380, 230);
+window.hojaCuerpo2 = () => hojaHD('CUERPO Y CIENCIA HD', 1100, [
+  [virusProp(1), 'virus'], [anticuerpo(), 'anticuerpo'], [celulaHD(1), 'célula detallada'], [siluetaHumana(1), 'siluetaHumana'], [siluetaHumana(1, 'corazon'), 'siluetaHumana foco'],
+  [atomo(1), 'átomo'], [moleculaAgua(1), 'molécula de agua'], [prismaHD(1), 'prismaHD'], , [ondaHD(1, 'luz'), 'ondaHD luz'], [ondaHD(1, 'sonido'), 'ondaHD sonido'] ], 5, 384, 420, 280);
+// Ejemplos a tamaño real (1080x1920) de cómo se ven en un episodio, con rótulos
+const panelEj = (y0, y1) => '<rect x="60" y="' + y0 + '" width="960" height="' + (y1 - y0) + '" rx="50" fill="#232848" fill-opacity=".88" stroke="#2B2530" stroke-width="7"/>';
+window.ejemploCuerpo = () => defs() + consultorio(2) + panelEj(330, 1180) + G(540, 760, 1.35, corazonHD(.06))
+  + rotulo(5, 0, 9, 470, 470, 760, 400, 'AORTA', '#F2C14E', 50) + rotulo(5, 0, 9, 325, 560, 180, 1100, 'VENA CAVA', '#9EC9F0', 44) + rotulo(5, 0, 9, 700, 900, 780, 1110, 'VENTRÍCULO', '#FBF4E6', 44)
+  + big('¿CÓMO LATE?', 540, 280, 96, '#FBF4E6', 12) + G(205, 1560, 1.05, cat({ look: 'doctor', fur: 'orange', filter: 'wob1', eye: 'open', arms: 'point', mouthT: 'open' }));
+window.ejemploEspacio = () => defs() + '<rect width="1080" height="1920" fill="#1E2242"/>' + fondo(2) + panelEj(330, 1180) + G(560, 760, 1.25, planetaHD('saturno', 150, 2)) + G(250, 1040, 1, planetaHD('tierra', 70, 2))
+  + rotulo(5, 0, 9, 850, 700, 880, 460, 'ANILLOS', '#F2C14E', 50) + rotulo(5, 0, 9, 300, 990, 520, 1120, 'TIERRA', '#9EC9F0', 46)
+  + big('¿QUÉ TAN GRANDE ES?', 540, 280, 70, '#FBF4E6', 11) + G(205, 1560, 1.05, cat({ look: 'astro', fur: 'orange', filter: 'wob1', eye: 'big', arms: 'point', mouthT: 'o' }));
 window.ajustar = () => { document.querySelectorAll('g.fit').forEach(g => { const b = g.getBBox(); if (!b.width) return;
   const k = Math.min(g.dataset.w / b.width, g.dataset.h / b.height, 1.6);
   g.setAttribute('transform', 'translate(' + (g.dataset.x - (b.x + b.width / 2) * k) + ',' + (g.dataset.y - (b.y + b.height / 2) * k) + ') scale(' + k + ')'); }); };
@@ -74,6 +100,13 @@ await p.setContent(html); await p.evaluate(() => document.fonts.ready);
 const shot = async (w, h, js, out) => { await p.setViewport({ width: w, height: h });
   await p.evaluate((w, h, js) => { const s = document.getElementById('s'); s.setAttribute('width', w); s.setAttribute('height', h); s.innerHTML = eval(js); window.ajustar(); }, w, h, js);
   await p.screenshot({ path: out }); console.log('ok', out); };
+await shot(1920, 1300, 'hojaPlanetas()', 'compartido/muestras/00_hd_planetas.png');
+await shot(1920, 1080, 'hojaEspacio()', 'compartido/muestras/00_hd_espacio.png');
+await shot(1920, 1400, 'hojaCuerpo()', 'compartido/muestras/00_hd_cuerpo.png');
+await shot(1920, 1100, 'hojaCuerpo2()', 'compartido/muestras/00_hd_cuerpo_ciencia.png');
+await shot(1080, 1920, 'ejemploCuerpo()', 'compartido/muestras/00_hd_ejemplo_cuerpo.png');
+await shot(1080, 1920, 'ejemploEspacio()', 'compartido/muestras/00_hd_ejemplo_espacio.png');
+if (process.argv.includes('--solo-hd')) { await b.close(); process.exit(0); }
 await shot(1920, 1600, 'hojaVestuario()', 'personaje/out/05_vestuario_completo.png');
 await shot(1920, 1560, 'hojaEscenas()', 'compartido/muestras/00_escenarios.png');
 await shot(1920, 1080, 'hojaUtileria()', 'compartido/muestras/00_utileria.png');
