@@ -108,6 +108,7 @@ Se carga solo con `render_ep.mjs` (orden: …kit_v3 → `escenarios_v4.js` → `
 - **Cometa** se cree todos los mitos y hace la pregunta que haría el público; el gato lo corrige con cariño. Sus líneas van en otra voz de ElevenLabs. En el guion, cada línea de Cometa empieza con `[cometa]` (minúsculas, para que `subtitulos.mjs` la ignore) y Señor Alex genera esas líneas con la otra voz y une el audio.
 - Formatos y largo del guion: corto 45–60 s ≈ **110–140 palabras** (por defecto); respuesta a comentario 20–30 s ≈ 50–70; dato rápido 30–40 s ≈ 70–90; largo 75–90 s ≈ 200–220 (solo temas que lo pidan).
 - Temas: dar más peso a cuerpo, animales y vida diaria (son los que más vistas tienen), sin dejar el espacio.
+- **Audio con dos voces:** sirve un solo MP3 aunque traiga primero todas las líneas del gato y luego las de Cometa (así llegó el ep17). Se reordena con `herramientas/ordenar_dialogo.mjs cortes.json` (cortes = tramos del audio original en el orden del guion, uno por renglón, tomados de las pausas de `analizar_audio.mjs`; para saber qué voz es cuál ayuda comparar el timbre con la narración de otro episodio). Escribe `narracion.mp3` ordenado y `turnos.json`; `subtitulos.mjs` alinea cada renglón dentro de su turno y los tramos «cometa» van a `EP.companero.habla`. El original queda como `narracion_original.mp3`.
 - Fuentes: anotarlas en `guiones/descripciones_tiktok.md` junto a la descripción, no dentro del guion (el guion lo lee `subtitulos.mjs`), y mostrar la principal con `fuente()`.
 
 ## Flujo de cada episodio
@@ -125,7 +126,7 @@ Se carga solo con `render_ep.mjs` (orden: …kit_v3 → `escenarios_v4.js` → `
 ## Estructura
 ```
 lib/chrome.mjs           localiza puppeteer-core y Chrome (o la variable de entorno CHROME_PATH)
-herramientas/            analizar_audio.mjs, subtitulos.mjs, render_ep.mjs, catalogo.mjs, catalogo_v4.mjs
+herramientas/            analizar_audio.mjs, subtitulos.mjs, ordenar_dialogo.mjs, render_ep.mjs, catalogo.mjs, catalogo_v4.mjs
 lib/audio.mjs            lectura del MP3 (amplitud por cuadro y pausas)
 compartido/sfx/          efectos de sonido .wav (sí se versionan)
 episodios/_plantilla*/   _plantilla_corta (45–60 s, por defecto), _plantilla_respuesta (20–30 s), _plantilla (larga) y _plantilla_dato_rapido
@@ -162,6 +163,7 @@ episodios/epNN_*/        epNN.js|escena.js, render.mjs, portada.mjs, amp.json, n
 | 14 | Misión: espacio | ¿Qué pasa si caes en un agujero negro? (primer episodio con kit v2) | 94.4 s |
 | 15 | Misión: espacio | ¿Por qué hay auroras? | 91.3 s |
 | 16 | ¿Verdad o mentira? | Edición cuerpo humano: chicle, huesos del bebé, rasurarse (primer episodio con kit v3, 60 fps) | 86.8 s |
+| 17 | Misión: dentro del cuerpo #17 | ¿Por qué bostezamos? (primer episodio con Cometa, kit v5) | 63.2 s |
 
 Los MP4 finales no van en el repositorio (unos 60 MB cada uno): Señor Alex ya los tiene. Se regeneran desde la carpeta del episodio con su `narracion.mp3`.
 - Episodios 1–3: `node render.mjs --video` (render propio de cada uno).

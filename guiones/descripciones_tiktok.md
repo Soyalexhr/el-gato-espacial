@@ -59,3 +59,7 @@ El 10 de mayo de 2024 el cielo de México se pintó de rojo… ¿y el culpable? 
 - Los perros pescan bostezos humanos (72 % en el estudio): National Geographic (2008): https://www.nationalgeographic.com/science/article/dogs-catch-yawns-from-humans
 - Fetos que «pescan» el bostezo de la mamá: D'Adamo et al., *Current Biology*, reseñado por Science News: https://www.sciencenews.org/article/yawning-contagious-in-womb-fetus-muscle
 - Fuente para mostrar en pantalla: «Frontiers in Neuroscience».
+
+## EP17 · ¿Por qué bostezamos? (descripción)
+¿Bostezamos porque nos falta oxígeno? 🥱 ¡Mentira! El Gato Espacial y Cometa te explican para qué sirve el bostezo… y por qué se contagia hasta a los perros. ¿Ya bostezaste? Comenta «sí» 👇
+#ElGatoEspacial #DentroDelCuerpo #Bostezo #CuerpoHumano #DatosCuriosos
