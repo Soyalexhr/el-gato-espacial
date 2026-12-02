@@ -47,3 +47,7 @@ Si cayeras en un agujero negro… ¿terminarías como espagueti o no sentirías 
 ## EP15 · ¿Por qué hay auroras?
 El 10 de mayo de 2024 el cielo de México se pintó de rojo… ¿y el culpable? ¡El Sol! 🌌☀️ El Gato Espacial te explica cómo nacen las auroras. ¿Qué otra misión quieres ver? 👇
 #ElGatoEspacial #MisionEspacio #Auroras #AuroraBoreal #DatosCuriosos
+
+## EP16 · ¿Verdad o mentira? Edición cuerpo humano
+¿Un chicle se queda 7 años en tu estómago? ¿Los bebés tienen más huesos que tú? ¿Rasurarte hace que el vello salga más grueso? 🕵️‍♂️🦴 Juega con el Gato Espacial: ¿cuántas acertaste? 👇
+#ElGatoEspacial #VerdadOMentira #CuerpoHumano #Mitos #DatosCuriosos

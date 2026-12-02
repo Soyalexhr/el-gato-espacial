@@ -133,13 +133,14 @@ episodios/epNN_*/        epNN.js|escena.js, render.mjs, portada.mjs, amp.json, n
 | 13 | Misión: dentro del cuerpo | ¿Qué pasa si no duermes? | 65.4 s |
 | 14 | Misión: espacio | ¿Qué pasa si caes en un agujero negro? (primer episodio con kit v2) | 94.4 s |
 | 15 | Misión: espacio | ¿Por qué hay auroras? | 91.3 s |
+| 16 | ¿Verdad o mentira? | Edición cuerpo humano: chicle, huesos del bebé, rasurarse (primer episodio con kit v3, 60 fps) | 86.8 s |
 
 Los MP4 finales no van en el repositorio (unos 60 MB cada uno): Señor Alex ya los tiene. Se regeneran desde la carpeta del episodio con su `narracion.mp3`.
 - Episodios 1–3: `node render.mjs --video` (render propio de cada uno).
 - **Episodios 4+:** `node ../../herramientas/render_ep.mjs --video` (también `--stills=` y `--portada`). Usan `compartido/episodio.js` y un `escenas.js` por episodio que define `window.EP` y `window.portada`. Para un episodio nuevo, copia el `escenas.js` del que más se parezca.
 
 ## Ideas pendientes
-- Verdad o mentira: el chicle se queda 7 años (mentira), rasurarse engrosa el vello (mentira), los bebés tienen más huesos (verdad). También: sangre azul, leer con poca luz.
+- Verdad o mentira: sangre azul, leer con poca luz (el chicle, los huesos del bebé y rasurarse ya salieron en el ep16).
 - Dentro del cuerpo: estornudos, bostezos, sueños.
 - Espacio: agujeros negros, auroras, ¿Verdad o mentira? espacial.
 - Formato corto «Dato rápido del Gato» (20–30 s) para llegar a unos 3 videos por semana.
