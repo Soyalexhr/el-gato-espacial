@@ -18,9 +18,8 @@ episodioV6({
   look: 'explorer', fondoBase: t => bosqueNoche(t),
   intro: t => G(540, 640, popVivo(t, tRen(1) + .5, T.nada - .2) * .9, ojosBrillo21(t)),
   tramos: [
-    { a: T.nada, b: T.poca, gato: 'presentador', fondo: oscuro21, mood: { eye: 'half', mouthT: 'flat', arms: 'shrug', emoteT: 'dots' }, dib: t => bloque(t, T.nada + .1, T.poca - .2,
-      G(540, 800, 1, big('?', 0, 0, 220, '#3A3646', 10)) + etiquetaGrande(t, T.nada + .3, T.poca - .3, '¡NO VE NADA!', 450, 70, '#FBF4E6')
-      + nota(t, T.niyo, T.poca - .3, '¡ni yo!', 540, 1040, 52, '#F2C14E'), 380, 1100) },
+    { a: T.nada, b: T.poca, gato: 'presentador', fondo: oscuro21, mood: { eye: 'half', mouthT: 'flat', arms: 'shrug', emoteT: 'dots' }, dib: t => bloque(t, T.nada + .1, T.niyo - .3,
+      G(540, 800, 1, big('?', 0, 0, 220, '#3A3646', 10)) + etiquetaGrande(t, T.nada + .3, T.niyo - .4, '¡NO VE NADA!', 450, 70, '#FBF4E6'), 380, 1100) },
     { a: T.poca, b: T.truco, gato: 'presentador', mood: REACCION.orgullo, dib: t => bloque(t, T.poca + .1, T.truco - .2,
       (t < T.sexta ? G(540, 780, 1.1, flotar(t, ojosBrillo21(t), 1)) :
         focos21(t, 6, 230, 1) + G(780, 775, .6, focoLed(t, 1)) + nota(t, T.sexta, T.truco - .3, 'TÚ', 325, 1040, 52, '#FBF4E6') + nota(t, T.sexta, T.truco - .3, 'GATO', 780, 1040, 52, '#F2C14E'))
