@@ -106,6 +106,7 @@ Se carga solo con `render_ep.mjs` (orden: …kit_v3 → `escenarios_v4.js` → `
 - **Revisa el cierre:** en el ep20, el ep24 y el ep28, «¡Miau y fuera!» quedó en el último tramo cuando en realidad empezaba antes (tiene una pausa en medio). Se detecta comparando el sonido del final con el «¡Miau y fuera!» de otro episodio (distancia DTW-MFCC; la mejor coincidencia gana con margen claro) y se corrige a mano en `subs.json`.
 - **`compartido/kit_v6.js`** (se carga solo; `render_ep.mjs` ahora también pasa `window.TURNOS`): `tPal('frase', n, desde)` = segundo en que se dice una palabra o frase; `tRen(i)`/`fRen(i)` = inicio/fin del renglón i (0 = gancho). `episodioV6(C)` arma `EP` y `portada` a partir de `tramos` (fondo, traje, posición, gesto y dibujo de cada parte), con gancho, etiqueta de serie, barridos, efectos, fuente, cierre y bucle automáticos. `mitoV6(t, m)` dibuja un mito completo de ¿Verdad o mentira? (tarjeta, pregunta, «¡Comenta tu respuesta!», sello y explicación). Ejemplos: ep19–ep28 (`escenas.js` de 40–80 líneas cada uno).
 - Avisos de `tPal` (palabra no encontrada) salen en el render como «AVISO».
+- **Ojo al volver a renderizar:** `render_ep.mjs --video` reutiliza las partes que ya existen (`out/parte_60fps_NN.mp4`). Si cambias `escenas.js` o `subs.json`, **borra `out/parte_*` antes**; si no, sale el video viejo (pasó con el ep21). Si un render se corta, la última parte puede quedar incompleta: bórrala o verifica el número de cuadros del MP4 final (duración × fps).
 
 ### Personalidad del gato (para guiones)
 - Curioso, exagerado y entusiasta; explica como amigo, no como maestro. Le encanta el atún.
@@ -171,14 +172,24 @@ episodios/epNN_*/        epNN.js|escena.js, render.mjs, portada.mjs, amp.json, n
 | 16 | ¿Verdad o mentira? | Edición cuerpo humano: chicle, huesos del bebé, rasurarse (primer episodio con kit v3, 60 fps) | 86.8 s |
 | 17 | Misión: dentro del cuerpo #17 | ¿Por qué bostezamos? (primer episodio con Cometa, kit v5). **Doblaje mal asignado: ese render no sirve; rehacer con audios separados** | 63.2 s |
 | 18 | ¿Verdad o mentira? | Estornudos: corazón, ojos abiertos, reflejo fótico (solo el gato, voz Brian, v4, 60 fps). Tiempos fijados con `turnos.json` (todo «gato») porque la alineación automática se corría una frase | 62.5 s |
+| 19 | Misión: dentro del cuerpo #19 | ¿Por qué se arrugan los dedos en el agua? (primer episodio con kit v6) | 51.8 s |
+| 20 | ¿Verdad o mentira? | Animales 2: murciélagos (M), flamencos (V), toro y rojo (M) | 58.7 s |
+| 21 | Misión: animales #21 | ¿Los gatos ven en la oscuridad? | 51.6 s |
+| 22 | Misión: dentro del cuerpo #22 | ¿Por qué no puedes hacerte cosquillas? | 53.2 s |
+| 23 | Misión: espacio #23 | Los astronautas crecen en el espacio | 51.5 s |
+| 24 | ¿Verdad o mentira? | Mitos de casa: poca luz (M), sangre azul (M), zanahoria (A MEDIAS) | 59.0 s |
+| 25 | Dato rápido | Las nutrias duermen tomadas de la mano | 31.0 s |
+| 26 | Misión: dentro del cuerpo #26 | ¿Por qué te suena la panza? | 45.5 s |
+| 27 | Misión: animales #27 | ¿Por qué los perros mueven la cola? | 47.1 s |
+| 28 | Misión: dentro del cuerpo #28 | ¿Por qué se congela el cerebro con el helado? | 56.6 s |
 
 Los MP4 finales no van en el repositorio (unos 60 MB cada uno): Señor Alex ya los tiene. Se regeneran desde la carpeta del episodio con su `narracion.mp3`.
 - Episodios 1–3: `node render.mjs --video` (render propio de cada uno).
 - **Episodios 4+:** `node ../../herramientas/render_ep.mjs --video` (también `--stills=` y `--portada`). Usan `compartido/episodio.js` y un `escenas.js` por episodio que define `window.EP` y `window.portada`. Para un episodio nuevo, copia el `escenas.js` del que más se parezca.
 
 ## Ideas pendientes
-- Verdad o mentira: sangre azul, leer con poca luz (el chicle, los huesos del bebé y rasurarse ya salieron en el ep16).
-- Dentro del cuerpo: estornudos, bostezos, sueños.
+- Verdad o mentira: ya salieron chicle, huesos del bebé y rasurarse (ep16), estornudos (ep18), murciélagos/flamencos/toro (ep20), poca luz/sangre azul/zanahoria (ep24).
+- Dentro del cuerpo: bostezos (rehacer el ep17 sin Cometa), sueños, piel de gallina, hipo ya salió (ep06).
 - Espacio: agujeros negros, auroras, ¿Verdad o mentira? espacial.
 - Formato corto «Dato rápido del Gato» (20–30 s) para llegar a unos 3 videos por semana.
 
